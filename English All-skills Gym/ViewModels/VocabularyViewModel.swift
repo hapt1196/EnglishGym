@@ -41,6 +41,10 @@ final class VocabularyViewModel {
 
     var sessionResults: [String: DailyWordSessionResult] = [:]
 
+    // Computed properties for backward compat with views
+    var isFinished: Bool { phase == .complete }
+    var isShowingFailContent: Bool { phase == .fail }
+
     private let modelContext: ModelContext
     private let lesson: Lesson
     private let progressService: ProgressTrackingService

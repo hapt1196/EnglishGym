@@ -41,6 +41,8 @@ final class SpeakingViewModel {
     var karaokeWords: [WordAlignmentStatus] = []
     var rawTranscript: String = ""
     var accuracyScore: Double = 0.0
+    var hasPassedCurrentStage = false
+    var hasScored = false
 
     // MARK: - Stage 4
 

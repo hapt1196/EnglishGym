@@ -240,7 +240,7 @@ struct DashboardView: View {
                 .foregroundColor(Color.App.textSecondary)
                 .tracking(1)
             
-            ForEach(vm.skillAverages, id: \.name) { skill in
+            ForEach(vm.skillAverages) { skill in
                 HStack(spacing: 12) {
                     Text(skillIcon(for: skill.name))
                         .font(.system(size: 18))

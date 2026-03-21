@@ -244,7 +244,7 @@ struct SpeakingPracticeView: View {
 // MARK: - SubViews
 
 struct WordStageView: View {
-    @ObservedObject var viewModel: SpeakingViewModel
+    let viewModel: SpeakingViewModel
     let lesson: Lesson
     @ObservedObject private var tts = TextToSpeechService.shared
     
@@ -296,7 +296,7 @@ struct WordStageView: View {
 }
 
 struct ChunkStageView: View {
-    @ObservedObject var viewModel: SpeakingViewModel
+    let viewModel: SpeakingViewModel
     let lesson: Lesson
     @ObservedObject private var tts = TextToSpeechService.shared
     
@@ -363,7 +363,7 @@ struct ChunkStageView: View {
 }
 
 struct SentenceStageView: View {
-    @ObservedObject var viewModel: SpeakingViewModel
+    let viewModel: SpeakingViewModel
     let lesson: Lesson
     @ObservedObject private var tts = TextToSpeechService.shared
     
@@ -406,7 +406,7 @@ struct SentenceStageView: View {
 }
 
 struct MonologueStageView: View {
-    @ObservedObject var viewModel: SpeakingViewModel
+    let viewModel: SpeakingViewModel
     let lesson: Lesson
     
     var body: some View {

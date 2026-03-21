@@ -150,7 +150,7 @@ struct VocabularyPracticeView: View {
 
 struct RecognitionStepView: View {
     let task: DrillTask
-    @ObservedObject var viewModel: VocabularyViewModel
+    let viewModel: VocabularyViewModel
     
     var body: some View {
         VStack(spacing: 0) {
@@ -191,7 +191,7 @@ struct RecognitionStepView: View {
 
 struct MuscleMemoryStepView: View {
     let task: DrillTask
-    @ObservedObject var viewModel: VocabularyViewModel
+    let viewModel: VocabularyViewModel
     var isFocused: FocusState<Bool>.Binding
     
     var body: some View {
@@ -230,7 +230,7 @@ struct MuscleMemoryStepView: View {
 
 struct DictationStepView: View {
     let task: DrillTask
-    @ObservedObject var viewModel: VocabularyViewModel
+    let viewModel: VocabularyViewModel
     var isFocused: FocusState<Bool>.Binding
     
     var body: some View {
@@ -290,7 +290,7 @@ struct DictationStepView: View {
 
 struct ContextStepView: View {
     let task: DrillTask
-    @ObservedObject var viewModel: VocabularyViewModel
+    let viewModel: VocabularyViewModel
     var isFocused: FocusState<Bool>.Binding
     
     var body: some View {
