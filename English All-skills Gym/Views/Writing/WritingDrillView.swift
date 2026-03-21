@@ -3,13 +3,13 @@ import SwiftUI
 // MARK: - Writing Drill View (Core Screen)
 
 struct WritingDrillView: View {
-    @StateObject private var viewModel: WritingDrillViewModel
+    @State private var viewModel: WritingDrillViewModel
     let onDismiss: () -> Void
 
     @State private var showResult = false
 
     init(exercise: WritingExercise, onDismiss: @escaping () -> Void = {}) {
-        _viewModel = StateObject(wrappedValue: WritingDrillViewModel(exercise: exercise))
+        _viewModel = State(initialValue: WritingDrillViewModel(exercise: exercise))
         self.onDismiss = onDismiss
     }
 

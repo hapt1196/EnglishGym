@@ -5,15 +5,15 @@ struct VocabularyPracticeView: View {
     let lesson: Lesson
     let modelContext: ModelContext
     
-    @StateObject private var viewModel: VocabularyViewModel
+    @State private var viewModel: VocabularyViewModel
     @Environment(\.dismiss) private var dismiss
-    
+
     @FocusState private var isInputFocused: Bool
-    
+
     init(lesson: Lesson, modelContext: ModelContext) {
         self.lesson = lesson
         self.modelContext = modelContext
-        _viewModel = StateObject(wrappedValue: VocabularyViewModel(lesson: lesson, modelContext: modelContext))
+        _viewModel = State(initialValue: VocabularyViewModel(lesson: lesson, modelContext: modelContext))
     }
     
     var body: some View {

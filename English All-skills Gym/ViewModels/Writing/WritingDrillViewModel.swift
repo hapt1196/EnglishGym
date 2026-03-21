@@ -1,12 +1,10 @@
 import SwiftUI
-import Combine
 
 // MARK: - Writing Drill ViewModel
 
 /// Quản lý toàn bộ luồng 4 trạm viết + kết quả.
-/// @MainActor: tất cả state updates đều trên main thread.
-@MainActor
-class WritingDrillViewModel: ObservableObject {
+@Observable @MainActor
+final class WritingDrillViewModel {
 
     // MARK: - Dependencies
 
@@ -14,40 +12,36 @@ class WritingDrillViewModel: ObservableObject {
 
     // MARK: - Navigation State
 
-    @Published var showQuitAlert = false
+    var showQuitAlert = false
 
     // MARK: - Station State
 
-    @Published private(set) var currentStation: WritingStationType = .translation
-    @Published var feedbackState: StationFeedbackState = .none
-    @Published private(set) var isChecking = false
+    var currentStation: WritingStationType = .translation
+    var feedbackState: StationFeedbackState = .none
+    var isChecking = false
 
     // MARK: - Station Inputs
 
-    @Published var translationInput: String = ""
-    @Published var expansionInput: String = ""
-    @Published var paraphrasingInput: String = ""
-    @Published var blockBuildingInputs: [String] = ["", "", ""]
+    var translationInput: String = ""
+    var expansionInput: String = ""
+    var paraphrasingInput: String = ""
+    var blockBuildingInputs: [String] = ["", "", ""]
 
     // MARK: - Feedback
 
-    @Published var feedbackMessage: String = ""
-    @Published var detailedFeedback: [String] = []
-    @Published var showConfetti = false
+    var feedbackMessage: String = ""
+    var detailedFeedback: [String] = []
+    var showConfetti = false
 
     // MARK: - Animation
 
-    @Published var inputBorderColor: Color = .gray
-    @Published var ctaButtonText: String = "Check"
-    @Published var isCTADisabled: Bool = true
-
-    // MARK: - Focus State (Keyboard)
-
-    @Published var focusedStation: WritingStationType? = nil
+    var inputBorderColor: Color = .gray
+    var ctaButtonText: String = "Check"
+    var isCTADisabled: Bool = true
 
     // MARK: - Drill Result
 
-    private(set) var drillResult: WritingDrillResult?
+    var drillResult: WritingDrillResult?
 
     // MARK: - Computed Properties
 
@@ -87,14 +81,10 @@ class WritingDrillViewModel: ObservableObject {
 
     func ctaButtonTapped() {
         switch currentStation {
-        case .translation:
-            checkTranslation()
-        case .expansion:
-            checkExpansion()
-        case .paraphrasing:
-            checkParaphrasing()
-        case .blockBuilding:
-            submitBlockBuilding()
+        case .translation: checkTranslation()
+        case .expansion: checkExpansion()
+        case .paraphrasing: checkParaphrasing()
+        case .blockBuilding: submitBlockBuilding()
         }
     }
 
@@ -175,9 +165,9 @@ class WritingDrillViewModel: ObservableObject {
             showConfetti = true
             WritingHaptic.success()
 
-            // Auto-dismiss confetti
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
-                self?.showConfetti = false
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                self.showConfetti = false
             }
         } else {
             feedbackState = .error(message: result.feedbackMessage)
@@ -191,9 +181,7 @@ class WritingDrillViewModel: ObservableObject {
     // MARK: - Navigation: Next Station
 
     func moveToNextStation() {
-        guard currentStation != .blockBuilding else {
-            return
-        }
+        guard currentStation != .blockBuilding else { return }
 
         WritingHaptic.medium()
 
@@ -208,9 +196,7 @@ class WritingDrillViewModel: ObservableObject {
     // MARK: - Navigation: Quit
 
     func quitButtonTapped() {
-        if hasAnyInput {
-            showQuitAlert = true
-        }
+        if hasAnyInput { showQuitAlert = true }
     }
 
     func confirmQuit() {
@@ -229,15 +215,6 @@ class WritingDrillViewModel: ObservableObject {
         )
     }
 
-    // MARK: - CTA Text for Current Station
-
-    func ctaTextForCurrentState(isCorrect: Bool) -> String {
-        if currentStation == .blockBuilding {
-            return "Assemble & Submit"
-        }
-        return isCorrect ? "Next Station" : ctaButtonText
-    }
-
     // MARK: - Private Helpers
 
     private func resetForNewStation() {
@@ -254,19 +231,15 @@ class WritingDrillViewModel: ObservableObject {
         isCTADisabled = !hasAnyInput
     }
 
-    /// Gọi mỗi khi input thay đổi để cập nhật CTA state
     func onInputChanged() {
         updateCTAState()
 
-        // Reset error state when user starts typing
         if feedbackState.isError {
             feedbackState = .none
             inputBorderColor = .gray
             ctaButtonText = "Check"
         }
     }
-
-    // MARK: - Block Building Helpers
 
     func blockBuildingBinding(at index: Int) -> Binding<String> {
         Binding(
@@ -277,20 +250,12 @@ class WritingDrillViewModel: ObservableObject {
             }
         )
     }
-
-    var allBlocksFilled: Bool {
-        blockBuildingInputs.allSatisfy { $0.trimmed.isNotEmpty }
-    }
 }
 
-// MARK: - String Extension for convenience
+// MARK: - String Extension
 
 private extension String {
     var trimmed: String {
         trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-    var isNotEmpty: Bool {
-        !trimmed.isEmpty
     }
 }

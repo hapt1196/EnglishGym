@@ -3,16 +3,15 @@ import SwiftData
 
 struct SpeakingPracticeView: View {
     let lesson: Lesson
-    @StateObject private var viewModel: SpeakingViewModel
+    @State private var viewModel: SpeakingViewModel
     @Environment(\.dismiss) private var dismiss
-    
-    // For Mic Pulsing Animation
+
     @State private var isPulsing = false
     @State private var hasAuthorization = false
-    
+
     init(lesson: Lesson, modelContext: ModelContext) {
         self.lesson = lesson
-        _viewModel = StateObject(wrappedValue: SpeakingViewModel(lesson: lesson, modelContext: modelContext))
+        _viewModel = State(initialValue: SpeakingViewModel(lesson: lesson, modelContext: modelContext))
     }
     
     var body: some View {

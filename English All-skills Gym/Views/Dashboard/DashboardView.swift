@@ -3,10 +3,10 @@ import SwiftData
 
 struct DashboardView: View {
     @Environment(\.modelContext) private var modelContext
-    @StateObject private var vm: DashboardViewModel
-    
+    @State private var vm: DashboardViewModel
+
     init(modelContext: ModelContext) {
-        _vm = StateObject(wrappedValue: DashboardViewModel(modelContext: modelContext))
+        _vm = State(initialValue: DashboardViewModel(modelContext: modelContext))
     }
     
     var body: some View {
