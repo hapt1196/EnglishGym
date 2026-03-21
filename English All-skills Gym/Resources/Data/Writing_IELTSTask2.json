@@ -1,0 +1,171 @@
+{
+  "id": "topic-ielts-task2",
+  "title": "IELTS Task 2 Essays",
+  "subtitle": "Practice structured IELTS Writing Task 2 essays with opinion, discussion, and problem-solution formats.",
+  "icon_name": "graduationcap.fill",
+  "color_hex": "#DC2626",
+  "difficulty_level": 4,
+  "estimated_minutes": 35,
+  "exercises": [
+    {
+      "id": "ex-ielts-01",
+      "topic_id": "topic-ielts-task2",
+      "title": "Opinion Essay: Technology in Education",
+      "prompt": "Discuss the view that technology has done more harm than good in education.",
+      "translation": {
+        "id": "tr-ielts-01",
+        "prompt_vietnamese": "Nhiều học sinh hiện nay dành quá nhiều thời gian cho mạng xã hội thay vì học tập nghiêm túc.",
+        "required_keywords": ["students", "social media"],
+        "acceptable_answers": [
+          "Many students nowadays spend too much time on social media instead of studying seriously.",
+          "Currently, a significant number of students devote excessive time to social media rather than engaging in serious academic study."
+        ]
+      },
+      "expansion": {
+        "id": "ep-ielts-01",
+        "basic_sentence": "Technology has improved education.",
+        "target_keywords": ["access", "resources"],
+        "hint": "Expand by giving an example of improved access."
+      },
+      "paraphrasing": {
+        "id": "pa-ielts-01",
+        "original_sentence": "It is undeniable that technology has transformed the way we learn.",
+        "prefix_text": "It is ",
+        "accepted_answers": [
+          "It is undeniable that technology has transformed the way we learn.",
+          "It is evident that technology has significantly changed how we acquire knowledge.",
+          "It is widely acknowledged that technology has reshaped the learning experience."
+        ]
+      },
+      "block_building": {
+        "id": "bb-ielts-01",
+        "topic": "Some people believe that universities should focus on providing academic knowledge, while others think they should prepare students for employment.",
+        "topic_sentence_hint": "State your overall opinion on what universities should prioritise...",
+        "explanation_hint": "Explain the reasoning behind your view and address both perspectives...",
+        "example_hint": "Give a specific example from a university or country...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "In my opinion, universities should strike a balance between providing academic knowledge and preparing students for employment, rather than focusing exclusively on one over the other. This is because graduates who possess only theoretical understanding often struggle to secure employment, while those trained purely for specific jobs may lack the critical thinking skills needed to adapt to evolving industries. For example, many Scandinavian universities have implemented dual-focus curricula that combine research-oriented courses with industry partnerships, resulting in graduate employment rates exceeding 90 percent."
+    },
+    {
+      "id": "ex-ielts-02",
+      "topic_id": "topic-ielts-task2",
+      "title": "Discussion Essay: Remote Work",
+      "prompt": "Discuss both views: Should companies allow employees to work remotely full-time?",
+      "translation": {
+        "id": "tr-ielts-02",
+        "prompt_vietnamese": "Làm việc từ xa đã trở nên phổ biến hơn kể từ đại dịch COVID-19, thay đổi cách chúng ta nghĩ về nơi làm việc.",
+        "required_keywords": ["remote work", "pandemic"],
+        "acceptable_answers": [
+          "Remote work has become more prevalent since the COVID-19 pandemic, changing how we think about the workplace.",
+          "Since the COVID-19 pandemic, remote work has grown significantly in popularity, reshaping our perception of the traditional office."
+        ]
+      },
+      "expansion": {
+        "id": "ep-ielts-02",
+        "basic_sentence": "Remote work saves commuting time.",
+        "target_keywords": ["productivity", "environment"],
+        "hint": "Expand by connecting commuting time to other benefits."
+      },
+      "paraphrasing": {
+        "id": "pa-ielts-02",
+        "original_sentence": "Some people argue that working from home reduces productivity.",
+        "prefix_text": "However, ",
+        "accepted_answers": [
+          "However, some people argue that working from home reduces productivity.",
+          "However, critics contend that home-based work may decrease productivity.",
+          "However, others maintain that remote work can negatively impact productivity."
+        ]
+      },
+      "block_building": {
+        "id": "bb-ielts-02",
+        "topic": "Some people think that parents should teach children how to be good members of society. Others believe that school is the place to learn this.",
+        "topic_sentence_hint": "Present both perspectives and state your own view...",
+        "explanation_hint": "Discuss the role of parents in teaching social skills...",
+        "example_hint": "Give an example of how schools also contribute...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "While both parents and schools play vital roles in preparing children to become responsible citizens, I believe that schools bear the primary responsibility due to their structured environment and professional educators. This is primarily because schools have established curricula specifically designed to teach civic values, teamwork, and respect for diversity through interactive activities and group projects. For instance, in countries like Finland and Singapore, character education programs in schools have been credited with producing some of the most socially cohesive societies in the world."
+    },
+    {
+      "id": "ex-ielts-03",
+      "topic_id": "topic-ielts-task2",
+      "title": "Problem-Solution Essay: Environmental Issues",
+      "prompt": "Many countries are facing environmental problems. What are the main causes and solutions?",
+      "translation": {
+        "id": "tr-ielts-03",
+        "prompt_vietnamese": "Ô nhiễm không khí đang trở thành một trong những vấn đề nghiêm trọng nhất ở các thành phố lớn trên thế giới.",
+        "required_keywords": ["air pollution", "cities"],
+        "acceptable_answers": [
+          "Air pollution has become one of the most serious problems in major cities around the world.",
+          "Air pollution is emerging as one of the most critical challenges facing major urban centres worldwide."
+        ]
+      },
+      "expansion": {
+        "id": "ep-ielts-03",
+        "basic_sentence": "Vehicles emit harmful gases.",
+        "target_keywords": ["carbon", "climate"],
+        "hint": "Expand by connecting vehicle emissions to broader impacts."
+      },
+      "paraphrasing": {
+        "id": "pa-ielts-03",
+        "original_sentence": "Governments should invest more in renewable energy sources.",
+        "prefix_text": "Therefore, ",
+        "accepted_answers": [
+          "Therefore, governments should invest more in renewable energy sources.",
+          "Therefore, authorities ought to allocate greater resources to renewable energy development.",
+          "Consequently, it is essential that governments prioritise investment in renewable energy."
+        ]
+      },
+      "block_building": {
+        "id": "bb-ielts-03",
+        "topic": "The increase in the production of consumer goods results in damage to the natural environment. What are the causes and solutions?",
+        "topic_sentence_hint": "State the main causes of environmental damage from consumerism...",
+        "explanation_hint": "Explain how consumerism leads to pollution and resource depletion...",
+        "example_hint": "Give an example of a company or country taking action...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "The primary cause of environmental degradation linked to consumerism is the over-reliance on single-use plastics and non-biodegradable packaging in the manufacturing industry. This is largely because corporations prioritise cost reduction over environmental considerations, leading to excessive waste that accumulates in landfills and oceans. For example, the European Union's ban on single-use plastics, implemented in 2021, has successfully reduced plastic waste in member states by approximately 30 percent according to recent environmental reports."
+    },
+    {
+      "id": "ex-ielts-04",
+      "topic_id": "topic-ielts-task2",
+      "title": "Advantage-Disadvantage Essay: Tourism",
+      "prompt": "Is tourism more beneficial or harmful to local communities? Discuss both sides.",
+      "translation": {
+        "id": "tr-ielts-04",
+        "prompt_vietnamese": "Du lịch có thể mang lại nguồn thu nhập đáng kể cho các cộng đồng địa phương thông qua việc tạo việc làm.",
+        "required_keywords": ["tourism", "income"],
+        "acceptable_answers": [
+          "Tourism can bring significant income to local communities through job creation.",
+          "Tourism has the potential to generate substantial revenue for local communities by creating employment opportunities."
+        ]
+      },
+      "expansion": {
+        "id": "ep-ielts-04",
+        "basic_sentence": "Tourism creates employment.",
+        "target_keywords": ["hospitality", "local"],
+        "hint": "Expand by mentioning specific job types created."
+      },
+      "paraphrasing": {
+        "id": "pa-ielts-04",
+        "original_sentence": "However, overtourism can also have negative impacts on local residents.",
+        "prefix_text": "Nevertheless, ",
+        "accepted_answers": [
+          "Nevertheless, overtourism can also have negative impacts on local residents.",
+          "Nevertheless, excessive tourism may also adversely affect the local population.",
+          "However, an influx of too many visitors can also harm local communities."
+        ]
+      },
+      "block_building": {
+        "id": "bb-ielts-04",
+        "topic": "More and more people are relying on the private car as their major means of transportation. Describe the problems this causes and suggest solutions.",
+        "topic_sentence_hint": "State the main problems caused by car dependency...",
+        "explanation_hint": "Explain the environmental and social consequences...",
+        "example_hint": "Give an example of a city that has tackled this problem...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "The increasing reliance on private vehicles as the primary mode of transportation has led to severe traffic congestion and environmental degradation in urban areas worldwide. This is primarily because individual car use is far less space-efficient than public transport, resulting in gridlocked roads during peak hours and excessive carbon emissions. For instance, the city of Copenhagen has successfully reduced car usage by investing heavily in cycling infrastructure, resulting in over 60 percent of residents commuting by bicycle daily and significantly lower carbon emissions compared to similar-sized European cities."
+    }
+  ]
+}

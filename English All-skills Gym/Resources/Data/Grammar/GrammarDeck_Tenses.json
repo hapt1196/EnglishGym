@@ -1,0 +1,332 @@
+{
+    "id": "deck_12_tenses",
+    "title": "12 Thì Cơ Bản",
+    "subtitle": "Master all English tenses",
+    "icon_name": "clock.arrow.2.circlepath",
+    "topics": [
+        {
+            "id": "present_simple_01",
+            "title": "Present Simple",
+            "subtitle": "Thói quen & sự thật hiển nhiên",
+            "estimated_minutes": 7,
+            "theory_cards": [
+                {
+                    "id": "tc_ps_01",
+                    "card_type": "formula",
+                    "title": "Công thức",
+                    "body": "**S + V** (I / You / We / They)\n**S + V(s/es)** (He / She / It)",
+                    "formula_highlights": [
+                        "V",
+                        "V(s/es)"
+                    ],
+                    "example_sentence": null
+                },
+                {
+                    "id": "tc_ps_02",
+                    "card_type": "signal",
+                    "title": "Dấu hiệu nhận biết",
+                    "body": "Trạng từ tần suất: **always**, **usually**, **often**, **sometimes**, **never**\nCụm thời gian: **every day**, **every week**, **on weekends**",
+                    "formula_highlights": [
+                        "always",
+                        "usually",
+                        "often",
+                        "sometimes",
+                        "never",
+                        "every day"
+                    ],
+                    "example_sentence": null
+                },
+                {
+                    "id": "tc_ps_03",
+                    "card_type": "example",
+                    "title": "Ví dụ",
+                    "body": "She **goes** to school every day. ✅\nShe **go** to school every day. ❌",
+                    "formula_highlights": [
+                        "goes"
+                    ],
+                    "example_sentence": "She goes to school every day."
+                },
+                {
+                    "id": "tc_ps_04",
+                    "card_type": "formula",
+                    "title": "Phủ định & Nghi vấn",
+                    "body": "Phủ định: **S + do/does + not + V**\nNghi vấn: **Do/Does + S + V?**",
+                    "formula_highlights": [
+                        "do",
+                        "does",
+                        "not"
+                    ],
+                    "example_sentence": "Does she go to school every day?"
+                }
+            ],
+            "exercises": {
+                "error_corrections": [
+                    {
+                        "id": "ec_ps_01",
+                        "sentence": "She go to school every day.",
+                        "wrong_word": "go",
+                        "wrong_word_index": 1,
+                        "correct_word": "goes",
+                        "explanation": "He/She/It cần thêm -s/-es vào động từ ở Present Simple."
+                    },
+                    {
+                        "id": "ec_ps_02",
+                        "sentence": "He don't like coffee.",
+                        "wrong_word": "don't",
+                        "wrong_word_index": 1,
+                        "correct_word": "doesn't",
+                        "explanation": "He/She/It dùng 'doesn't' trong câu phủ định, không phải 'don't'."
+                    },
+                    {
+                        "id": "ec_ps_03",
+                        "sentence": "They plays football on weekends.",
+                        "wrong_word": "plays",
+                        "wrong_word_index": 1,
+                        "correct_word": "play",
+                        "explanation": "They (số nhiều) dùng động từ nguyên mẫu, không thêm -s/-es."
+                    }
+                ],
+                "sentence_buildings": [
+                    {
+                        "id": "sb_ps_01",
+                        "vietnamese_meaning": "Anh ấy thường chơi bóng đá vào cuối tuần.",
+                        "correct_sentence": "He usually plays football on weekends ."
+                    },
+                    {
+                        "id": "sb_ps_02",
+                        "vietnamese_meaning": "Cô ấy không uống cà phê.",
+                        "correct_sentence": "She doesn't drink coffee ."
+                    },
+                    {
+                        "id": "sb_ps_03",
+                        "vietnamese_meaning": "Họ đi làm bằng xe buýt mỗi ngày.",
+                        "correct_sentence": "They go to work by bus every day ."
+                    }
+                ],
+                "transformations": [
+                    {
+                        "id": "tr_ps_01",
+                        "prompt_sentence": "She ___ (not/go) to the gym on Mondays.",
+                        "hint": "(not/go)",
+                        "accepted_answers": [
+                            "does not go",
+                            "doesn't go"
+                        ],
+                        "answer_regex": "does(n't| not) go",
+                        "explanation": "She → dùng 'doesn't' cho phủ định Present Simple."
+                    },
+                    {
+                        "id": "tr_ps_02",
+                        "prompt_sentence": "My father ___ (read) the newspaper every morning.",
+                        "hint": "(read)",
+                        "accepted_answers": [
+                            "reads"
+                        ],
+                        "answer_regex": null,
+                        "explanation": "My father (He) → thêm -s vào động từ read → reads."
+                    }
+                ]
+            }
+        },
+        {
+            "id": "present_continuous_02",
+            "title": "Present Continuous",
+            "subtitle": "Hành động đang xảy ra ngay lúc nói",
+            "estimated_minutes": 8,
+            "theory_cards": [
+                {
+                    "id": "tc_pc_01",
+                    "card_type": "formula",
+                    "title": "Công thức",
+                    "body": "**S + am/is/are + V-ing**\n• I → **am**\n• He/She/It → **is**\n• We/You/They → **are**",
+                    "formula_highlights": [
+                        "am",
+                        "is",
+                        "are",
+                        "V-ing"
+                    ],
+                    "example_sentence": null
+                },
+                {
+                    "id": "tc_pc_02",
+                    "card_type": "signal",
+                    "title": "Dấu hiệu nhận biết",
+                    "body": "**now**, **right now**, **at the moment**\n**at present**, **currently**, **Look!**, **Listen!**",
+                    "formula_highlights": [
+                        "now",
+                        "right now",
+                        "at the moment",
+                        "currently"
+                    ],
+                    "example_sentence": null
+                },
+                {
+                    "id": "tc_pc_03",
+                    "card_type": "example",
+                    "title": "Ví dụ",
+                    "body": "She **is studying** English right now. ✅\nShe **studies** English right now. ❌",
+                    "formula_highlights": [
+                        "is studying"
+                    ],
+                    "example_sentence": "She is studying English right now."
+                }
+            ],
+            "exercises": {
+                "error_corrections": [
+                    {
+                        "id": "ec_pc_01",
+                        "sentence": "He is play football now.",
+                        "wrong_word": "play",
+                        "wrong_word_index": 2,
+                        "correct_word": "playing",
+                        "explanation": "Present Continuous cần V-ing: is + playing."
+                    },
+                    {
+                        "id": "ec_pc_02",
+                        "sentence": "They are watch a movie at the moment.",
+                        "wrong_word": "watch",
+                        "wrong_word_index": 2,
+                        "correct_word": "watching",
+                        "explanation": "are + V-ing → are watching."
+                    }
+                ],
+                "sentence_buildings": [
+                    {
+                        "id": "sb_pc_01",
+                        "vietnamese_meaning": "Cô ấy đang đọc sách lúc này.",
+                        "correct_sentence": "She is reading a book right now ."
+                    },
+                    {
+                        "id": "sb_pc_02",
+                        "vietnamese_meaning": "Họ đang chờ xe buýt.",
+                        "correct_sentence": "They are waiting for the bus ."
+                    }
+                ],
+                "transformations": [
+                    {
+                        "id": "tr_pc_01",
+                        "prompt_sentence": "Look! The children ___ (play) in the garden.",
+                        "hint": "(play)",
+                        "accepted_answers": [
+                            "are playing"
+                        ],
+                        "answer_regex": null,
+                        "explanation": "Look! → dấu hiệu Present Continuous → are playing."
+                    },
+                    {
+                        "id": "tr_pc_02",
+                        "prompt_sentence": "I ___ (not/work) today. It's a holiday.",
+                        "hint": "(not/work)",
+                        "accepted_answers": [
+                            "am not working"
+                        ],
+                        "answer_regex": null,
+                        "explanation": "I + am not + V-ing = phủ định Present Continuous."
+                    }
+                ]
+            }
+        },
+        {
+            "id": "present_perfect_03",
+            "title": "Present Perfect",
+            "subtitle": "Hành động quá khứ có liên quan đến hiện tại",
+            "estimated_minutes": 9,
+            "theory_cards": [
+                {
+                    "id": "tc_pp_01",
+                    "card_type": "formula",
+                    "title": "Công thức",
+                    "body": "**S + have/has + V3 (Past Participle)**\n• I/You/We/They → **have**\n• He/She/It → **has**",
+                    "formula_highlights": [
+                        "have",
+                        "has",
+                        "V3"
+                    ],
+                    "example_sentence": null
+                },
+                {
+                    "id": "tc_pp_02",
+                    "card_type": "signal",
+                    "title": "Dấu hiệu nhận biết",
+                    "body": "**already**, **yet**, **just**, **ever**, **never**\n**recently**, **lately**, **since**, **for**",
+                    "formula_highlights": [
+                        "already",
+                        "yet",
+                        "just",
+                        "ever",
+                        "never",
+                        "since",
+                        "for"
+                    ],
+                    "example_sentence": null
+                },
+                {
+                    "id": "tc_pp_03",
+                    "card_type": "example",
+                    "title": "Ví dụ",
+                    "body": "She **has finished** her homework. ✅\nI **have never been** to Paris. ✅",
+                    "formula_highlights": [
+                        "has finished",
+                        "have never been"
+                    ],
+                    "example_sentence": "She has finished her homework already."
+                }
+            ],
+            "exercises": {
+                "error_corrections": [
+                    {
+                        "id": "ec_pp_01",
+                        "sentence": "She has finish her work yet.",
+                        "wrong_word": "finish",
+                        "wrong_word_index": 2,
+                        "correct_word": "finished",
+                        "explanation": "Present Perfect dùng V3 (Past Participle): has finished."
+                    },
+                    {
+                        "id": "ec_pp_02",
+                        "sentence": "I have saw that movie before.",
+                        "wrong_word": "saw",
+                        "wrong_word_index": 2,
+                        "correct_word": "seen",
+                        "explanation": "V3 của 'see' là 'seen', không phải 'saw' (đó là V2)."
+                    }
+                ],
+                "sentence_buildings": [
+                    {
+                        "id": "sb_pp_01",
+                        "vietnamese_meaning": "Tôi vừa mới ăn trưa xong.",
+                        "correct_sentence": "I have just had lunch ."
+                    },
+                    {
+                        "id": "sb_pp_02",
+                        "vietnamese_meaning": "Cô ấy chưa hoàn thành bài tập.",
+                        "correct_sentence": "She hasn't finished her homework yet ."
+                    }
+                ],
+                "transformations": [
+                    {
+                        "id": "tr_pp_01",
+                        "prompt_sentence": "She ___ (not/finish) her work yet.",
+                        "hint": "(not/finish)",
+                        "accepted_answers": [
+                            "has not finished",
+                            "hasn't finished"
+                        ],
+                        "answer_regex": "has(n't| not) finished",
+                        "explanation": "She + has not/hasn't + V3 = phủ định Present Perfect."
+                    },
+                    {
+                        "id": "tr_pp_02",
+                        "prompt_sentence": "I ___ (never/be) to Japan.",
+                        "hint": "(never/be)",
+                        "accepted_answers": [
+                            "have never been"
+                        ],
+                        "answer_regex": null,
+                        "explanation": "I + have + never + V3 = Present Perfect với 'never'."
+                    }
+                ]
+            }
+        }
+    ]
+}

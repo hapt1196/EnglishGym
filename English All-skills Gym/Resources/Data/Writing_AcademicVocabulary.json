@@ -1,0 +1,131 @@
+{
+  "id": "topic-academic-vocab",
+  "title": "Academic Vocabulary",
+  "subtitle": "Master high-frequency academic words used in formal writing and IELTS essays.",
+  "icon_name": "book.closed.fill",
+  "color_hex": "#7C3AED",
+  "difficulty_level": 2,
+  "estimated_minutes": 20,
+  "exercises": [
+    {
+      "id": "ex-av-01",
+      "topic_id": "topic-academic-vocab",
+      "title": "Expressing Contrast",
+      "prompt": "Practice using transition words to express contrast in academic writing.",
+      "translation": {
+        "id": "tr-av-01",
+        "prompt_vietnamese": "Mặc dù thời tiết rất xấu, họ vẫn quyết định đi tham dự buổi họp.",
+        "required_keywords": ["despite", "weather"],
+        "acceptable_answers": [
+          "Despite the bad weather, they decided to attend the meeting.",
+          "Despite the terrible weather, they still decided to attend the meeting."
+        ]
+      },
+      "expansion": {
+        "id": "ep-av-01",
+        "basic_sentence": "The graph shows the data.",
+        "target_keywords": ["illustrate", "significantly"],
+        "hint": "Expand by adding how it changes over time."
+      },
+      "paraphrasing": {
+        "id": "pa-av-01",
+        "original_sentence": "Because the weather was bad, the flight was cancelled.",
+        "prefix_text": "Due to ",
+        "accepted_answers": [
+          "Due to the bad weather, the flight was cancelled.",
+          "Due to poor weather conditions, the flight was cancelled.",
+          "Due to the terrible weather, the flight got cancelled."
+        ]
+      },
+      "block_building": {
+        "id": "bb-av-01",
+        "topic": "The impact of social media on education",
+        "topic_sentence_hint": "State your main point about social media...",
+        "explanation_hint": "Explain why or how this happens...",
+        "example_hint": "Give a specific example or evidence...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "Social media has significantly changed the way students access educational information. This is largely because platforms like YouTube and Twitter provide instant access to tutorials and expert discussions that were previously only available through formal institutions. For example, channels such as Khan Academy now have millions of student subscribers worldwide."
+    },
+    {
+      "id": "ex-av-02",
+      "topic_id": "topic-academic-vocab",
+      "title": "Cause and Effect",
+      "prompt": "Practice expressing causal relationships using formal academic vocabulary.",
+      "translation": {
+        "id": "tr-av-02",
+        "prompt_vietnamese": "Sự gia tăng dân số dẫn đến nhu cầu xây dựng thêm nhà ở.",
+        "required_keywords": ["leads to", "population"],
+        "acceptable_answers": [
+          "Population growth leads to increased demand for housing.",
+          "The increase in population leads to a greater need for housing construction."
+        ]
+      },
+      "expansion": {
+        "id": "ep-av-02",
+        "basic_sentence": "Technology changed society.",
+        "target_keywords": ["profoundly", "communication"],
+        "hint": "Expand by mentioning specific areas of impact."
+      },
+      "paraphrasing": {
+        "id": "pa-av-02",
+        "original_sentence": "The increase in urbanization caused environmental problems.",
+        "prefix_text": "The rise in ",
+        "accepted_answers": [
+          "The rise in urbanization caused environmental problems.",
+          "The rise in urbanisation resulted in environmental issues.",
+          "The rise in city populations led to environmental damage."
+        ]
+      },
+      "block_building": {
+        "id": "bb-av-02",
+        "topic": "The effects of fast food consumption",
+        "topic_sentence_hint": "State your main point about fast food...",
+        "explanation_hint": "Explain the health consequences...",
+        "example_hint": "Provide a statistic or case study...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "Fast food consumption has become a major public health concern in developed nations. This is primarily because processed foods contain high levels of sodium, sugar, and unhealthy fats that contribute to chronic diseases. For instance, a study by the World Health Organization found that countries with the highest fast food consumption rates also had elevated rates of obesity and diabetes."
+    },
+    {
+      "id": "ex-av-03",
+      "topic_id": "topic-academic-vocab",
+      "title": "Comparison and Contrast",
+      "prompt": "Compare and contrast ideas using formal academic connectors.",
+      "translation": {
+        "id": "tr-av-03",
+        "prompt_vietnamese": "Giống như các nước phát triển, các nước đang phát triển cũng đang đối mặt với vấn đề ô nhiễm.",
+        "required_keywords": ["like", "developed"],
+        "acceptable_answers": [
+          "Like developed countries, developing nations also face pollution issues.",
+          "Like developed nations, developing countries are also facing pollution problems."
+        ]
+      },
+      "expansion": {
+        "id": "ep-av-03",
+        "basic_sentence": "Online learning is popular.",
+        "target_keywords": ["flexibility", "accessible"],
+        "hint": "Expand by contrasting with traditional learning."
+      },
+      "paraphrasing": {
+        "id": "pa-av-03",
+        "original_sentence": "Traditional education and online learning both have advantages.",
+        "prefix_text": "Both ",
+        "accepted_answers": [
+          "Both traditional education and online learning have advantages.",
+          "Both conventional classrooms and e-learning platforms offer benefits.",
+          "Both traditional and remote learning approaches have their merits."
+        ]
+      },
+      "block_building": {
+        "id": "bb-av-03",
+        "topic": "Traditional vs. online education",
+        "topic_sentence_hint": "State your main comparison point...",
+        "explanation_hint": "Explain the key differences in learning experience...",
+        "example_hint": "Give an example of how each approach works...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "Online education has emerged as a viable alternative to traditional classroom learning in recent years. This is primarily because digital platforms offer greater flexibility and accessibility for learners who cannot attend physical classes. For example, university students in rural areas can now access the same quality of education as their urban counterparts through Massive Open Online Courses (MOOCs)."
+    }
+  ]
+}

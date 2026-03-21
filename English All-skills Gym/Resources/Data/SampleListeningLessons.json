@@ -1,0 +1,160 @@
+[
+  {
+    "category_id": "list_science_01",
+    "category_title": "Science & Nature",
+    "topics": [
+      {
+        "topic_id": "topic_blackholes_01",
+        "topic_title": "The Enigma of Black Holes",
+        "audio_file": "dict_blackholes.mp3",
+        "total_duration": 45.5,
+        "drills": [
+          {
+            "drill_id": "drill_bh_01",
+            "drill_type": "micro_dictation",
+            "start_time": 0.0,
+            "end_time": 15.0,
+            "exact_text": "The massive stars collapsed unexpectedly, creating a powerful gravitational pull. Scientists have observed these phenomena for decades, yet many mysteries remain unsolved. Whenever light attempts to escape, it is instantly trapped within the dark boundaries.",
+            "vietnamese_translation": "Những ngôi sao khổng lồ bất ngờ sụp đổ, tạo ra một lực hút hấp dẫn mạnh mẽ. Các nhà khoa học đã quan sát những hiện tượng này trong nhiều thập kỷ, song nhiều bí ẩn vẫn chưa được giải đáp. Bất cứ khi nào ánh sáng cố gắng thoát ra, nó ngay lập tức bị mắc kẹt bên trong những ranh giới tối tăm.",
+            "transcript_text": null,
+            "wrong_words_in_transcript": null,
+            "map_image_asset": null,
+            "drop_zones": null,
+            "labels": null,
+            "summary_text": null,
+            "answers": null
+          },
+          {
+            "drill_id": "drill_bh_02",
+            "drill_type": "transcript_detective",
+            "start_time": 15.0,
+            "end_time": 30.0,
+            "exact_text": null,
+            "vietnamese_translation": null,
+            "transcript_text": "The event horizon is the boundary where once crossed nothing returns. Astronomers detect black holes by observing the behaviour of nearby stars and gas. Some black holes are surrounded by swirling disks of matter called accretion disks. These disks glow intensely as material spirals inward at tremendous speeds.",
+            "wrong_words_in_transcript": ["behaviour", "intensely"],
+            "map_image_asset": null,
+            "drop_zones": null,
+            "labels": null,
+            "summary_text": null,
+            "answers": null
+          },
+          {
+            "drill_id": "drill_bh_03",
+            "drill_type": "visual_mapping",
+            "start_time": 30.0,
+            "end_time": 45.5,
+            "exact_text": null,
+            "vietnamese_translation": null,
+            "transcript_text": null,
+            "wrong_words_in_transcript": null,
+            "map_image_asset": "map_solar_system",
+            "drop_zones": [
+              { "id": "zone_1", "x_percent": 0.5, "y_percent": 0.35, "correct_label": "Event Horizon" },
+              { "id": "zone_2", "x_percent": 0.25, "y_percent": 0.6, "correct_label": "Accretion Disk" },
+              { "id": "zone_3", "x_percent": 0.75, "y_percent": 0.6, "correct_label": "Singularity" }
+            ],
+            "labels": [
+              { "id": "label_1", "text": "Event Horizon" },
+              { "id": "label_2", "text": "Accretion Disk" },
+              { "id": "label_3", "text": "Singularity" }
+            ],
+            "summary_text": null,
+            "answers": null
+          },
+          {
+            "drill_id": "drill_bh_04",
+            "drill_type": "summary_gap_fill",
+            "start_time": 0.0,
+            "end_time": 45.5,
+            "exact_text": null,
+            "vietnamese_translation": null,
+            "transcript_text": null,
+            "wrong_words_in_transcript": null,
+            "map_image_asset": null,
+            "drop_zones": null,
+            "labels": null,
+            "summary_text": "A {{gap_1}} is a region of spacetime where gravity is so strong that nothing, not even {{gap_2}}, can escape once it crosses the {{gap_3}}. Scientists detect them by observing nearby stars and the glowing {{gap_4}} disks surrounding them.",
+            "answers": ["black hole", "light", "event horizon", "accretion"]
+          }
+        ]
+      },
+      {
+        "topic_id": "topic_warming_01",
+        "topic_title": "Global Warming",
+        "audio_file": "dict_warming.mp3",
+        "total_duration": 45.0,
+        "drills": [
+          {
+            "drill_id": "drill_gw_01",
+            "drill_type": "micro_dictation",
+            "start_time": 0.0,
+            "end_time": 15.0,
+            "exact_text": "The greenhouse effect occurs when certain gases in the atmosphere trap heat from the sun. Without this natural process, Earth would be too cold for most life. However, human activities have intensified this effect, leading to a rise in global temperatures and dramatic changes in weather patterns.",
+            "vietnamese_translation": "Hiệu ứng nhà kính xảy ra khi các loại khí nhất định trong khí quyển giữ lại nhiệt từ mặt trời. Nếu không có quá trình tự nhiên này, Trái Đất sẽ quá lạnh cho hầu hết sự sống. Tuy nhiên, các hoạt động của con người đã làm tăng cường hiệu ứng này, dẫn đến sự gia tăng nhiệt độ toàn cầu và những thay đổi đáng kể trong các mô hình thời tiết.",
+            "transcript_text": null,
+            "wrong_words_in_transcript": null,
+            "map_image_asset": null,
+            "drop_zones": null,
+            "labels": null,
+            "summary_text": null,
+            "answers": null
+          },
+          {
+            "drill_id": "drill_gw_02",
+            "drill_type": "transcript_detective",
+            "start_time": 15.0,
+            "end_time": 30.0,
+            "exact_text": null,
+            "vietnamese_translation": null,
+            "transcript_text": "Carbon dioxide is the primary gas responsible for global warming. When we burn fossil fuels for energy and transport, we release enormous quantities of CO2 into the atmosphere. This buildup prevents heat from escaping, causing the planet to warm steadily over time.",
+            "wrong_words_in_transcript": ["enormous", "steadily"],
+            "map_image_asset": null,
+            "drop_zones": null,
+            "labels": null,
+            "summary_text": null,
+            "answers": null
+          },
+          {
+            "drill_id": "drill_gw_03",
+            "drill_type": "visual_mapping",
+            "start_time": 30.0,
+            "end_time": 45.0,
+            "exact_text": null,
+            "vietnamese_translation": null,
+            "transcript_text": null,
+            "wrong_words_in_transcript": null,
+            "map_image_asset": "map_warming_cycles",
+            "drop_zones": [
+              { "id": "zone_1", "x_percent": 0.3, "y_percent": 0.3, "correct_label": "Solar Radiation" },
+              { "id": "zone_2", "x_percent": 0.7, "y_percent": 0.3, "correct_label": "CO2 Layer" },
+              { "id": "zone_3", "x_percent": 0.5, "y_percent": 0.7, "correct_label": "Earth Surface" }
+            ],
+            "labels": [
+              { "id": "label_1", "text": "Solar Radiation" },
+              { "id": "label_2", "text": "CO2 Layer" },
+              { "id": "label_3", "text": "Earth Surface" }
+            ],
+            "summary_text": null,
+            "answers": null
+          },
+          {
+            "drill_id": "drill_gw_04",
+            "drill_type": "summary_gap_fill",
+            "start_time": 0.0,
+            "end_time": 45.0,
+            "exact_text": null,
+            "vietnamese_translation": null,
+            "transcript_text": null,
+            "wrong_words_in_transcript": null,
+            "map_image_asset": null,
+            "drop_zones": null,
+            "labels": null,
+            "summary_text": "Global warming is caused by an increase in {{gap_1}} gases like carbon dioxide and methane. These gases trap heat in the atmosphere, preventing it from escaping into space. As temperatures rise, {{gap_2}} patterns shift and sea levels begin to rise, threatening coastal communities around the world.",
+            "answers": ["greenhouse", "weather"]
+          }
+        ]
+      }
+    ]
+  }
+]

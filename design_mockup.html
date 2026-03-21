@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English All-skills Gym - UI Mockup</title>
+    <style>
+        :root {
+            --bg-color: #F2F2F7;
+            --surface-color: #FFFFFF;
+            --text-primary: #000000;
+            --text-secondary: #8E8E93;
+            --accent-blue: #007AFF;
+            --accent-green: #34C759;
+            --accent-orange: #FF9500;
+            --accent-purple: #AF52DE;
+            --accent-pink: #FF2D55;
+            --accent-yellow: #FFCC00;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ECECEC;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .phone-frame {
+            width: 393px;
+            height: 852px;
+            /* iPhone 14 Pro/15 Pro scaling */
+            background-color: var(--bg-color);
+            border-radius: 50px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15), inset 0 0 0 8px #F8F8F8;
+            border: 2px solid #E5E5E5;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Dynamic Island */
+        .dynamic-island {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 35px;
+            background-color: black;
+            border-radius: 20px;
+            z-index: 1000;
+        }
+
+        /* Header */
+        .header {
+            padding: 75px 24px 20px 24px;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        .profile-pic {
+            width: 48px;
+            height: 48px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FF9500, #FF2D55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(255, 45, 85, 0.3);
+        }
+
+        /* Scrollable Content */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 24px 24px 24px;
+            padding-bottom: 110px;
+        }
+
+        /* Daily Progress Card */
+        .progress-card {
+            background-color: var(--surface-color);
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .progress-ring {
+            position: relative;
+            width: 68px;
+            height: 68px;
+            border-radius: 34px;
+            background: conic-gradient(var(--accent-green) 75%, transparent 75%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .progress-ring::before {
+            content: "";
+            position: absolute;
+            width: 54px;
+            height: 54px;
+            border-radius: 27px;
+            background-color: var(--surface-color);
+        }
+
+        .progress-ring p {
+            position: relative;
+            margin: 0;
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .progress-info h3 {
+            margin: 0 0 6px 0;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .progress-info p {
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.3;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 18px 0;
+            color: var(--text-primary);
+        }
+
+        /* Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .skill-card {
+            background-color: var(--surface-color);
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+        }
+
+        .skill-card:active {
+            transform: scale(0.96);
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .skill-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .skill-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .skill-status {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Colors mapping for UI */
+        .bg-blue {
+            background-color: var(--accent-blue);
+            box-shadow: 0 8px 16px rgba(0, 122, 255, 0.25);
+        }
+
+        .bg-green {
+            background-color: var(--accent-green);
+            box-shadow: 0 8px 16px rgba(52, 199, 89, 0.25);
+        }
+
+        .bg-orange {
+            background-color: var(--accent-orange);
+            box-shadow: 0 8px 16px rgba(255, 149, 0, 0.25);
+        }
+
+        .bg-purple {
+            background-color: var(--accent-purple);
+            box-shadow: 0 8px 16px rgba(175, 82, 222, 0.25);
+        }
+
+        .bg-pink {
+            background-color: var(--accent-pink);
+            box-shadow: 0 8px 16px rgba(255, 45, 85, 0.25);
+        }
+
+        .bg-yellow {
+            background-color: var(--accent-yellow);
+            box-shadow: 0 8px 16px rgba(255, 204, 0, 0.3);
+        }
+
+        /* Bottom Tab Bar */
+        .tab-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 88px;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-around;
+            padding-top: 14px;
+            box-sizing: border-box;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            width: 60px;
+        }
+
+        .tab-item.active {
+            color: var(--accent-blue);
+        }
+
+        .tab-item svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+        }
+
+        .tab-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Home Bar indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 5px;
+            background-color: #000;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="phone-frame">
+        <div class="dynamic-island"></div>
+
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <div class="header-subtitle">Tuesday, Mar 7</div>
+                <div class="header-title">English Gym</div>
+            </div>
+            <div class="profile-pic">
+                ME
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Progress -->
+            <div class="progress-card">
+                <div class="progress-ring">
+                    <p>75%</p>
+                </div>
+                <div class="progress-info">
+                    <h3>Daily Goal</h3>
+                    <p>45 mins trained today.<br>Keep going strong!</p>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <h2 class="section-title">6 Core Skills</h2>
+            <div class="skills-grid">
+
+                <!-- Speaking -->
+                <a href="mockup_speaking_categories.html" style="text-decoration: none; color: inherit;">
+                    <div class="skill-card">
+                        <div class="skill-icon bg-blue">
+                            <!-- Microphone Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="skill-name">Speaking</p>
+                            <p class="skill-status">STT Match</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Listening -->
+                <a href="mockup_listening.html" style="text-decoration: none; color: inherit;">
+                    <div class="skill-card">
+                        <div class="skill-icon bg-green">
+                            <!-- Headphone Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="skill-name">Listening</p>
+                            <p class="skill-status">Dictation</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Reading -->
+                <a href="mockup_reading.html" style="text-decoration: none; color: inherit;">
+                    <div class="skill-card">
+                        <div class="skill-icon bg-orange">
+                            <!-- Book Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="skill-name">Reading</p>
+                            <p class="skill-status">Tap Lookup</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Writing -->
+                <a href="mockup_writing.html" style="text-decoration: none; color: inherit;">
+                    <div class="skill-card">
+                        <div class="skill-icon bg-purple">
+                            <!-- Pen Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="skill-name">Writing</p>
+                            <p class="skill-status">Drag & Drop</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Grammar -->
+                <a href="mockup_grammar.html" style="text-decoration: none; color: inherit;">
+                    <div class="skill-card">
+                        <div class="skill-icon bg-pink">
+                            <!-- Puzzle/Tick Icon (Using Check circle as placeholder) -->
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="skill-name">Grammar</p>
+                            <p class="skill-status">Patterns</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Vocabulary -->
+                <a href="mockup_vocabulary.html" style="text-decoration: none; color: inherit;">
+                    <div class="skill-card">
+                        <div class="skill-icon bg-yellow">
+                            <!-- Star/Cards Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H4c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h16c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1zm-3.5-3.5L14 13l-2.5 2.5-1.5-1.5L12 11.5l2.5-2.5 1.5 1.5L14 13l2.5 2.5z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="skill-name">Vocabulary</p>
+                            <p class="skill-status">SRS SM-2</p>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+            <div class="tab-item active">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                </svg>
+                <span class="tab-label">Home</span>
+            </div>
+            <div class="tab-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" />
+                </svg>
+                <span class="tab-label">Dashboard</span>
+            </div>
+            <div class="tab-item">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .43-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.49-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                </svg>
+                <span class="tab-label">Settings</span>
+            </div>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+</body>
+
+</html>

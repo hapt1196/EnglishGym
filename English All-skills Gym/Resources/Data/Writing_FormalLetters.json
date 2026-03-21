@@ -1,0 +1,131 @@
+{
+  "id": "topic-formal-letters",
+  "title": "Formal Letter Writing",
+  "subtitle": "Learn to write complaint letters, formal requests, and applications with confidence.",
+  "icon_name": "envelope.fill",
+  "color_hex": "#0891B2",
+  "difficulty_level": 3,
+  "estimated_minutes": 25,
+  "exercises": [
+    {
+      "id": "ex-fl-01",
+      "topic_id": "topic-formal-letters",
+      "title": "Complaint Letter",
+      "prompt": "Write a formal complaint letter about a defective product you purchased.",
+      "translation": {
+        "id": "tr-fl-01",
+        "prompt_vietnamese": "Tôi viết thư này để phản ánh về chiếc máy tính xách tay tôi mua tuần trước không hoạt động đúng cách.",
+        "required_keywords": ["laptop", "purchase"],
+        "acceptable_answers": [
+          "I am writing to inform you that the laptop I purchased last week is not functioning properly.",
+          "I am writing to express my concern about the laptop I purchased last week, which is not working correctly."
+        ]
+      },
+      "expansion": {
+        "id": "ep-fl-01",
+        "basic_sentence": "The product stopped working.",
+        "target_keywords": ["within", "warranty"],
+        "hint": "Expand by mentioning when the problem occurred."
+      },
+      "paraphrasing": {
+        "id": "pa-fl-01",
+        "original_sentence": "I request that you replace the product or provide a full refund.",
+        "prefix_text": "I would ",
+        "accepted_answers": [
+          "I would appreciate it if you could replace the product or provide a full refund.",
+          "I would kindly request a replacement or a complete refund for the defective item.",
+          "I would ask that you either replace the item or reimburse me in full."
+        ]
+      },
+      "block_building": {
+        "id": "bb-fl-01",
+        "topic": "Writing a complaint about poor hotel service",
+        "topic_sentence_hint": "State the purpose of your letter...",
+        "explanation_hint": "Explain the specific problems you experienced...",
+        "example_hint": "Provide dates and details of incidents...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "I am writing to express my dissatisfaction with the service I received at your hotel from March 5th to March 8th. The primary issues were that my room was not cleaned for three consecutive days and the air conditioning unit was broken throughout my stay despite reporting it twice to the front desk. For example, when I returned from a conference each evening, the room remained unserviced and the temperature inside was extremely uncomfortable."
+    },
+    {
+      "id": "ex-fl-02",
+      "topic_id": "topic-formal-letters",
+      "title": "Application Letter",
+      "prompt": "Write a formal letter of application for a job position you are interested in.",
+      "translation": {
+        "id": "tr-fl-02",
+        "prompt_vietnamese": "Tôi viết thư này để ứng tuyển vào vị trí Quản lý Marketing mà quý công ty đã đăng tuyển trên website.",
+        "required_keywords": ["marketing", "position"],
+        "acceptable_answers": [
+          "I am writing to apply for the Marketing Manager position advertised on your company website.",
+          "I am writing to express my interest in the Marketing Manager role that was advertised on your website."
+        ]
+      },
+      "expansion": {
+        "id": "ep-fl-02",
+        "basic_sentence": "I have five years of experience.",
+        "target_keywords": ["marketing", "digital"],
+        "hint": "Expand by specifying the industries you've worked in."
+      },
+      "paraphrasing": {
+        "id": "pa-fl-02",
+        "original_sentence": "My CV is attached for your review and consideration.",
+        "prefix_text": "Please find my ",
+        "accepted_answers": [
+          "Please find my CV attached for your review and consideration.",
+          "Please find my resume enclosed for your review.",
+          "Please find my CV attached for your consideration."
+        ]
+      },
+      "block_building": {
+        "id": "bb-fl-02",
+        "topic": "Writing a cover letter for a teaching position",
+        "topic_sentence_hint": "State the position you are applying for and your interest...",
+        "explanation_hint": "Explain your relevant qualifications and experience...",
+        "example_hint": "Give specific achievements or teaching methods...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "I am writing to apply for the English Teaching Position at your institution as advertised on your careers page. My five years of experience teaching English as a Foreign Language, combined with my Cambridge CELTA certification, have equipped me with the skills necessary to deliver engaging and effective lessons. For instance, my average student satisfaction rating over the past two years has been 4.8 out of 5, and I have successfully helped over 200 students achieve their target IELTS scores."
+    },
+    {
+      "id": "ex-fl-03",
+      "topic_id": "topic-formal-letters",
+      "title": "Request Letter",
+      "prompt": "Write a formal letter requesting an extension for a university assignment.",
+      "translation": {
+        "id": "tr-fl-03",
+        "prompt_vietnamese": "Tôi viết thư này để xin gia hạn thời gian nộp bài luận vì tôi đang gặp vấn đề sức khỏe nghiêm trọng.",
+        "required_keywords": ["essay", "health"],
+        "acceptable_answers": [
+          "I am writing to request an extension for my essay submission as I am currently experiencing serious health issues.",
+          "I am writing to formally request an extension for the essay deadline due to a significant health problem."
+        ]
+      },
+      "expansion": {
+        "id": "ep-fl-03",
+        "basic_sentence": "I was hospitalized last week.",
+        "target_keywords": ["doctor", "advised"],
+        "hint": "Expand by mentioning your recovery timeline."
+      },
+      "paraphrasing": {
+        "id": "pa-fl-03",
+        "original_sentence": "I understand that this request is short notice and I apologize for any inconvenience.",
+        "prefix_text": "I ",
+        "accepted_answers": [
+          "I understand this is short notice and I apologize for any inconvenience caused.",
+          "I recognise that this request comes at late notice and I am sorry for any disruption.",
+          "I am aware this request is last minute and I sincerely apologize for any inconvenience."
+        ]
+      },
+      "block_building": {
+        "id": "bb-fl-03",
+        "topic": "Writing a request letter for a library book loan extension",
+        "topic_sentence_hint": "State the purpose and the book you want to borrow...",
+        "explanation_hint": "Explain why you need more time...",
+        "example_hint": "Mention your good standing with the library...",
+        "minimum_words_per_block": 5
+      },
+      "sample_answer": "I am writing to respectfully request a loan extension for the three books I borrowed on February 28th, which are currently due for return on March 15th. Due to an unexpected work project that requires intensive research, I have not yet had sufficient time to complete reading all the materials. I have always maintained an excellent borrowing record with this library, having never returned a book late in my three years as a member, and I assure you that the books will be returned in pristine condition."
+    }
+  ]
+}

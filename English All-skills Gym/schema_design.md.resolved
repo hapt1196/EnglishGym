@@ -1,0 +1,379 @@
+# 📐 Thiết kế Database Schema v2 — English All-skills Gym
+
+## Bài học từ các App hàng đầu
+
+Sau khi nghiên cứu Duolingo, Anki, Memrise, Quizlet, ta rút ra các pattern chung:
+
+| App | Điểm mạnh cần học |
+|-----|-------------------|
+| **Duolingo** | XP + Streak + Heatmap + "Duolingo Score" (0–160 theo CEFR) |
+| **Anki** | Lưu **review history từng thẻ** (mỗi lần review = 1 event), card states: new → learning → young → mature |
+| **Memrise** | "Planting" (học mới) vs "Watering" (ôn lại) — phân biệt rõ 2 hành vi |
+| **Quizlet** | Adaptive difficulty, thống kê "words known vs words need work" |
+
+### Insight quan trọng nhất: **Ghi nhận TỪNG LẦN trả lời, không chỉ tổng điểm**
+
+> Duolingo & Anki đều lưu **event-level** — mỗi lần user trả lời 1 câu hỏi = 1 record.
+> Từ đó tổng hợp lên: accuracy theo tuần/tháng, từ nào sai nhiều nhất, kỹ năng nào yếu...
+
+---
+
+## Kiến trúc 3 Tầng Dữ liệu
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  TẦNG 1: NỘI DUNG — Bundle JSON (Read-only)            │
+│  Bài học, từ vựng, ngữ pháp, audio                     │
+└─────────────────────────────────────────────────────────┘
+                    ↕ ViewModel đọc ↑ ghi ↓
+┌─────────────────────────────────────────────────────────┐
+│  TẦNG 2: SỰ KIỆN — SwiftData (Write-heavy)             │
+│  ReviewEvent: mỗi lần trả lời = 1 record               │
+│  → Dữ liệu thô, chi tiết nhất, dùng để phân tích      │
+└─────────────────────────────────────────────────────────┘
+                    ↕ Tổng hợp lên ↑
+┌─────────────────────────────────────────────────────────┐
+│  TẦNG 3: TỔNG HỢP — SwiftData (Read-heavy)             │
+│  SkillRecord, DailyLog, UserProfile                     │
+│  → Số liệu đã xử lý, dùng cho Dashboard/Charts        │
+└─────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Sơ đồ 6 Bảng SwiftData
+
+```mermaid
+erDiagram
+    REVIEW_EVENT {
+        UUID id
+        Date timestamp
+        String skillName
+        String itemId
+        String stepType
+        Bool isCorrect
+        String userAnswer
+        Int responseTimeMs
+    }
+    
+    SKILL_RECORD {
+        UUID id
+        String skillName
+        String lessonId
+        Double score
+        Date dateCompleted
+        Int attempt
+    }
+    
+    FLASHCARD_STATE {
+        String wordId
+        String status
+        Int interval
+        Date nextReviewDate
+        Int successfulReps
+    }
+    
+    GRAMMAR_TOPIC_PROGRESS {
+        String topicId
+        Int bestScore
+        Bool isCompleted
+    }
+    
+    DAILY_LOG {
+        Date date
+        Int totalSessions
+        Int totalXP
+        Int totalTimeSeconds
+    }
+    
+    USER_PROFILE {
+        Int currentStreak
+        Int longestStreak
+        Int totalXP
+        Int level
+    }
+
+    USER_PROFILE ||--o{ DAILY_LOG : "mỗi ngày"
+    DAILY_LOG ||--o{ SKILL_RECORD : "mỗi session"
+    SKILL_RECORD ||--o{ REVIEW_EVENT : "mỗi câu trả lời"
+```
+
+---
+
+## Chi tiết từng Bảng
+
+### 🆕 Bảng 1: `ReviewEvent` — Nhật ký Từng câu trả lời (MỚI — Cốt lõi)
+
+> **Học từ Anki**: Lưu mỗi lần user trả lời. Đây là **dữ liệu thô nhất**, từ đó suy ra mọi thống kê.
+
+```swift
+@Model
+final class ReviewEvent {
+    var id: UUID = UUID()
+    var timestamp: Date = Date()      // Thời điểm trả lời
+    var skillName: String = ""        // "Vocabulary", "Speaking", "Grammar"...
+    var lessonId: String = ""         // Bài nào
+    var itemId: String = ""           // Từ/câu/topic cụ thể
+    var stepType: String = ""         // "recognition", "dictation", "error_correction"...
+    var isCorrect: Bool = false       // Đúng hay sai
+    var userAnswer: String = ""       // User đã trả lời gì (để phân tích lỗi)
+    var correctAnswer: String = ""    // Đáp án đúng
+    var responseTimeMs: Int = 0       // Thời gian phản hồi (ms)
+    var score: Double = 0.0           // Điểm chi tiết (0.0–1.0) cho Speaking accuracy
+}
+```
+
+**Nghiệp vụ — Tại sao cần bảng này?**
+
+| Câu hỏi nghiệp vụ | Truy vấn từ ReviewEvent |
+|--------------------|------------------------|
+| Từ "negotiate" user sai mấy lần rồi? | `WHERE itemId = "negotiate" AND isCorrect = false` → count |
+| User yếu nhất ở bước nào? | `GROUP BY stepType` → tính accuracy mỗi step |
+| Accuracy tuần này vs tuần trước? | `WHERE timestamp BETWEEN ...` → so sánh |
+| Top 10 từ sai nhiều nhất? | `GROUP BY itemId, isCorrect` → sort by fail count |
+| Thời gian phản hồi đang nhanh lên? | `AVG(responseTimeMs) GROUP BY week` |
+| User hay sai gì? (lỗi chính tả phổ biến) | Phân tích `userAnswer` vs `correctAnswer` |
+
+**Ví dụ thực tế — User học 3 từ Vocabulary:**
+
+| timestamp | itemId | stepType | isCorrect | userAnswer | responseTimeMs |
+|-----------|--------|----------|-----------|------------|---------------|
+| 22:00:01 | negotiate | recognition | ✅ | "đàm phán" | 3200 |
+| 22:00:15 | negotiate | muscleMemory | ✅ | "negotiate" | 8500 |
+| 22:00:32 | negotiate | dictation | ❌ | "negociate" | 12000 |
+| 22:00:45 | negotiate | dictation_retry | ✅ | "negotiate" | 5000 |
+| 22:01:02 | deadline | recognition | ✅ | "hạn chót" | 2100 |
+| ... | ... | ... | ... | ... | ... |
+
+---
+
+### Bảng 2: `SkillRecord` — Tổng hợp Session (CẬP NHẬT)
+
+> **Học từ Duolingo**: Mỗi session = 1 record với XP earned. Dùng cho Line Chart & Radar Chart.
+
+```swift
+@Model
+final class SkillRecord {
+    var id: UUID = UUID()
+    var skillName: String = ""
+    var lessonId: String = ""
+    var score: Double = 0.0            // 0–100
+    var dateCompleted: Date = Date()
+    var timeSpentInSeconds: Int = 0
+    var attempt: Int = 1               // Lần thứ mấy
+    var xpEarned: Int = 0              // XP kiếm được
+    var totalQuestions: Int = 0        // Tổng câu hỏi
+    var correctAnswers: Int = 0        // Số câu đúng
+    var accuracy: Double = 0.0         // correctAnswers / totalQuestions
+}
+```
+
+**Tính toán từ ReviewEvent:**
+
+```
+Khi session kết thúc:
+  totalQuestions = COUNT(ReviewEvent trong session)
+  correctAnswers = COUNT(WHERE isCorrect = true)
+  accuracy = correctAnswers / totalQuestions
+  score = (weighted scoring theo module)
+  xpEarned = base_xp + bonus
+```
+
+---
+
+### Bảng 3: `FlashcardState` — SRS Vocabulary (CẬP NHẬT)
+
+> **Học từ Anki**: Thêm card states rõ ràng, lưu lịch sử chuyển trạng thái.
+
+```swift
+@Model
+final class FlashcardState {
+    var wordId: String = ""
+    var deckId: String = ""            // 🆕 Thuộc deck nào
+    var repetition: Int = 0
+    var interval: Int = 1
+    var easeFactor: Double = 2.5
+    var nextReviewDate: Date = Date()
+    var successfulReps: Int = 0
+    var status: String = "new"         // "new" → "learning" → "young" → "mature" → "mastered"
+    var totalReviews: Int = 0          // 🆕 Tổng lần review (cả đúng lẫn sai)
+    var totalCorrect: Int = 0          // 🆕 Tổng lần đúng
+    var lastReviewDate: Date?          // 🆕 Lần review gần nhất
+    var firstLearnedDate: Date?        // 🆕 Ngày học lần đầu
+}
+```
+
+**Card States — Học từ Anki:**
+
+```
+new ──────→ learning ──────→ young ──────→ mature ──────→ mastered
+(chưa học)   (đang học,      (interval     (interval      (đạt mastery
+              interval<3)     3–21 ngày)    >21 ngày)      threshold)
+     
+              ←── fail ────── fail ── ←── fail ──────
+              (reset về learning khi sai)
+```
+
+| Status | Điều kiện | Ý nghĩa UI |
+|--------|-----------|-------------|
+| `new` | Chưa review lần nào | Badge "Mới" |
+| `learning` | interval < 3 ngày | Màu cam, đang học |
+| `young` | interval 3–21 ngày | Màu vàng, nhớ sơ |
+| `mature` | interval > 21 ngày | Màu xanh lá, nhớ tốt |
+| `mastered` | successfulReps ≥ threshold | ⭐ Hoàn thành |
+
+**Retention Rate (Tỷ lệ ghi nhớ):**
+```
+retention = totalCorrect / totalReviews
+Ví dụ: totalCorrect=18, totalReviews=22 → retention = 81.8%
+→ Hiển thị trên Vocab Dashboard: "Bạn nhớ 82% từ vựng đã học"
+```
+
+---
+
+### Bảng 4: `GrammarTopicProgress` — Giữ nguyên
+
+```swift
+@Model
+final class GrammarTopicProgress {
+    // ... giữ nguyên như hiện tại
+    var topicId: String = ""
+    var deckId: String = ""
+    var isCompleted: Bool = false
+    var bestScore: Int = 0
+    var attemptsCount: Int = 0
+    var lastAttemptDate: Date = Date()
+    var stepScores: [Int] = [0, 0, 0, 0]
+}
+```
+
+---
+
+### Bảng 5: `DailyLog` — Nhật ký hàng ngày (MỚI)
+
+> **Học từ Duolingo**: Heatmap + Streak. Mỗi ngày 1 record duy nhất.
+
+```swift
+@Model
+final class DailyLog {
+    var date: Date = Date()            // Normalize 00:00:00
+    var totalSessions: Int = 0
+    var totalXP: Int = 0
+    var totalTimeSeconds: Int = 0
+    var skillsPracticed: [String] = [] // ["Speaking", "Vocabulary"]
+    var totalReviews: Int = 0          // 🆕 Tổng câu trả lời trong ngày
+    var totalCorrect: Int = 0          // 🆕 Tổng câu đúng
+    var dailyAccuracy: Double = 0.0    // 🆕 Accuracy trong ngày
+}
+```
+
+**Dùng cho:**
+- 🟩 **Heatmap**: `totalSessions > 0` → ô xanh; intensity theo `totalXP`
+- 🔥 **Streak**: đếm ngày liên tiếp có `totalSessions > 0`
+- 📊 **Weekly Report**: SUM 7 ngày → "Tuần này: 5 sessions, 120 XP, accuracy 78%"
+- 📈 **Monthly Trend**: AVG `dailyAccuracy` theo tháng → biểu đồ cải thiện
+
+---
+
+### Bảng 6: `UserProfile` — Hồ sơ tổng hợp (MỚI)
+
+```swift
+@Model
+final class UserProfile {
+    // Engagement
+    var currentStreak: Int = 0
+    var longestStreak: Int = 0
+    var totalXP: Int = 0
+    var level: Int = 1
+    var freezeCardsRemaining: Int = 0
+    var joinDate: Date = Date()
+    
+    // Thống kê dài hạn
+    var totalWordsLearned: Int = 0     // Tổng từ đã chuyển sang mastered
+    var totalSessionsCompleted: Int = 0
+    var totalTimeSpentSeconds: Int = 0 // Tổng thời gian học từ khi dùng app
+    var lifetimeAccuracy: Double = 0.0 // Accuracy tổng
+    
+    // Settings
+    var masteryThreshold: Int = 5      // 3/5/7 vòng
+    var dailyNewWordsLimit: Int = 20
+    var dailyGoalMinutes: Int = 15
+    var dailyGoalXP: Int = 30          // Mục tiêu XP/ngày (Casual/Regular/Serious)
+}
+```
+
+---
+
+## Chiến lược Dữ liệu theo Thời gian
+
+| Khoảng thời gian | Dữ liệu | Dùng cho |
+|-------------------|----------|----------|
+| **Ngắn hạn** (hôm nay) | `ReviewEvent` mới nhất + `DailyLog` | Session hiện tại, streak |
+| **Trung hạn** (7–30 ngày) | `SkillRecord` + `DailyLog` gần đây | Weekly report, line chart, heatmap |
+| **Dài hạn** (tháng–năm) | `UserProfile` + aggregate `ReviewEvent` | Radar chart, lifetime stats, "Year in Review" |
+
+### Ví dụ "Year in Review" (Cuối năm — kiểu Duolingo/Spotify Wrapped)
+
+```
+Từ dữ liệu tổng hợp:
+📊 2026 của bạn:
+- 🔥 Longest streak: 47 ngày
+- ⏱️ Tổng thời gian: 89 giờ
+- 📖 Từ vựng đã thạo: 342 từ
+- 🗣️ Speaking accuracy: 67% → 84% (+17%)
+- 📝 Grammar topics completed: 12/20
+- 💪 Kỹ năng mạnh nhất: Reading (avg 88)
+- 🎯 Kỹ năng cần cải thiện: Listening (avg 62)
+```
+
+Tất cả số liệu trên = truy vấn từ `ReviewEvent` + `SkillRecord` + `UserProfile`.
+
+---
+
+## Luồng Ghi Dữ liệu — 1 Session Vocabulary
+
+```
+User bấm "Bắt đầu luyện Vocabulary"
+
+1. VocabularyViewModel tạo queue (20 từ × 4 bước = 80 tasks)
+
+2. Mỗi bước user trả lời → GHI 1 ReviewEvent:
+   ReviewEvent(
+     skillName: "Vocabulary",
+     itemId: "negotiate",
+     stepType: "dictation",
+     isCorrect: false,
+     userAnswer: "negociate",
+     correctAnswer: "negotiate",
+     responseTimeMs: 12000
+   )
+
+3. Sau 80 tasks → TỔNG HỢP lên SkillRecord:
+   SkillRecord(
+     skillName: "Vocabulary",
+     score: 76.0,
+     totalQuestions: 80,
+     correctAnswers: 61,
+     accuracy: 0.7625,
+     xpEarned: 15
+   )
+
+4. Update FlashcardState cho 20 từ (SRS logic)
+
+5. Update DailyLog: sessions += 1, totalXP += 15
+
+6. Update UserProfile: totalXP += 15, check streak
+```
+
+---
+
+## Tóm tắt So sánh
+
+| Thiết kế cũ | Thiết kế mới |
+|-------------|-------------|
+| Chỉ ghi điểm cuối session | Ghi **từng câu trả lời** (ReviewEvent) |
+| Vocab chỉ có 3 status | 5 status: new → learning → young → mature → mastered |
+| Không biết user yếu ở đâu | Phân tích `stepType` × `isCorrect` → biết step nào yếu |
+| Không có weekly/monthly trend | `DailyLog` → aggregate theo tuần/tháng |
+| Streak tính thủ công | `DailyLog` + `UserProfile.currentStreak` tự động |
+| Không có retention rate | `totalCorrect / totalReviews` ở mọi cấp độ |

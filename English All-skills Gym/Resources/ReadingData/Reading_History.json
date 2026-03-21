@@ -1,0 +1,86 @@
+{
+  "category": {
+    "id": "cat_history",
+    "title": "History & Culture",
+    "subtitle": "Explore the past",
+    "iconName": "clock.arrow.circlepath",
+    "colorHex": "#FF9500",
+    "displayOrder": 2
+  },
+  "articles": [
+    {
+      "id": "art_renaissance_01",
+      "title": "The Renaissance Revolution",
+      "teaser": "How art and science transformed medieval Europe",
+      "difficultyLevel": 3,
+      "estimatedMinutes": 7,
+      "coverImageName": "cover_renaissance",
+
+      "paragraphs": [
+        {
+          "id": "para_ren_01",
+          "sequenceIndex": 0,
+          "body": "The Renaissance was a fervent period of European cultural, artistic, political and economic rebirth following the Middle Ages. Generally described as taking place from the 14th century to the 17th century, the Renaissance promoted the rediscovery of classical philosophy, literature and art."
+        },
+        {
+          "id": "para_ren_02",
+          "sequenceIndex": 1,
+          "body": "Some of the greatest thinkers, authors, statesmen, scientists and artists in human history thrived during this era, while global exploration opened up new lands and cultures to European commerce. The Renaissance is credited with bridging the gap between the Middle Ages and modern-day civilization."
+        },
+        {
+          "id": "para_ren_03",
+          "sequenceIndex": 2,
+          "body": "The Italian Renaissance is renowned for its cultural achievements which gave rise to famous figures such as Leonardo da Vinci, Michelangelo, and Raphael. These masters created some of the most recognized works of art in history, revolutionizing techniques in painting, sculpture, and architecture."
+        }
+      ],
+
+      "tasks": {
+        "scanning": {
+          "id": "task_scan_ren_01",
+          "paragraphID": "para_ren_01",
+          "questionText": "What centuries are generally described as the Renaissance period?",
+          "correctAnswer": "14th century to the 17th century",
+          "explanation": "The text states: 'Generally described as taking place from the 14th century to the 17th century.'",
+          "vietnameseExplanation": "Văn bản nêu rõ: 'Thường được mô tả là diễn ra từ thế kỷ 14 đến thế kỷ 17.'"
+        },
+
+        "skimming": [
+          {
+            "id": "task_skim_ren_01",
+            "paragraphID": "para_ren_02",
+            "correctHeading": "Impact on Civilization",
+            "distractorHeadings": [
+              "Italian Artists",
+              "Medieval Art",
+              "Global Trade"
+            ],
+            "vietnameseHint": "Đoạn này nói về ảnh hưởng của thời kỳ Phục hưng đối với nền văn minh hiện đại."
+          }
+        ],
+
+        "reference": {
+          "id": "task_ref_ren_01",
+          "paragraphID": "para_ren_03",
+          "highlightedPronoun": "These masters",
+          "optionA": "Italian artists",
+          "optionB": "European statesmen",
+          "optionC": "Scientists",
+          "correctOption": "A",
+          "explanation": "'These masters' refers to the Italian artists mentioned in the same sentence.",
+          "vietnameseExplanation": "'These masters' (Những bậc thầy này) đề cập đến các nghệ sĩ Italy được đề cập trong cùng câu."
+        },
+
+        "comprehension": [
+          {
+            "id": "task_comp_ren_01",
+            "paragraphID": "para_ren_02",
+            "statement": "The Renaissance only affected European art and culture.",
+            "correctVerdict": "false",
+            "explanation": "The text states the Renaissance was a period of 'cultural, artistic, political and economic rebirth,' affecting multiple areas.",
+            "vietnameseExplanation": "Văn bản nêu rõ thời kỳ Phục hưng là giai đoạn 'phục hưng văn hóa, nghệ thuật, chính trị và kinh tế', ảnh hưởng đến nhiều lĩnh vực."
+          }
+        ]
+      }
+    }
+  ]
+}

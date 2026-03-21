@@ -1,0 +1,160 @@
+{
+  "category": {
+    "id": "cat_tech",
+    "title": "Technology & Innovation",
+    "subtitle": "The future is now",
+    "iconName": "cpu",
+    "colorHex": "#34C759",
+    "displayOrder": 3
+  },
+  "articles": [
+    {
+      "id": "art_ai_01",
+      "title": "The Rise of Artificial Intelligence",
+      "teaser": "How machines are learning to think",
+      "difficultyLevel": 3,
+      "estimatedMinutes": 6,
+      "coverImageName": "cover_ai",
+
+      "paragraphs": [
+        {
+          "id": "para_ai_01",
+          "sequenceIndex": 0,
+          "body": "Artificial Intelligence (AI) is intelligence demonstrated by machines, as opposed to the natural intelligence displayed by humans or animals. Modern machine learning techniques, which learn by example, have become capable of surpassing human intelligence on a growing number of complex tasks."
+        },
+        {
+          "id": "para_ai_02",
+          "sequenceIndex": 1,
+          "body": "Machine learning is a subset of AI that provides systems the ability to automatically learn and improve from experience without being explicitly programmed. Deep learning, a further subset of machine learning, uses artificial neural networks with multiple layers to progressively achieve better accuracy in pattern recognition."
+        },
+        {
+          "id": "para_ai_03",
+          "sequenceIndex": 2,
+          "body": "AI has found extensive applications in various fields including healthcare, finance, transportation, and entertainment. However, concerns about job displacement, algorithmic bias, and autonomous weapons have sparked heated debates about the ethical implications of advancing AI technology."
+        }
+      ],
+
+      "tasks": {
+        "scanning": {
+          "id": "task_scan_ai_01",
+          "paragraphID": "para_ai_01",
+          "questionText": "What does AI stand for?",
+          "correctAnswer": "Artificial Intelligence",
+          "explanation": "The text clearly states: 'Artificial Intelligence (AI) is intelligence demonstrated by machines.'",
+          "vietnameseExplanation": "Văn bản nêu rõ: 'Trí tuệ nhân tạo (AI) là trí tuệ được thể hiện bởi máy móc.'"
+        },
+
+        "skimming": [
+          {
+            "id": "task_skim_ai_01",
+            "paragraphID": "para_ai_02",
+            "correctHeading": "Machine Learning Fundamentals",
+            "distractorHeadings": [
+              "Healthcare Applications",
+              "Ethical Concerns",
+              "Future Predictions"
+            ],
+            "vietnameseHint": "Đoạn này giải thích về machine learning và deep learning."
+          }
+        ],
+
+        "reference": {
+          "id": "task_ref_ai_01",
+          "paragraphID": "para_ai_02",
+          "highlightedPronoun": "it",
+          "optionA": "Deep learning",
+          "optionB": "Machine learning",
+          "optionC": "Artificial intelligence",
+          "correctOption": "B",
+          "explanation": "'It' refers to machine learning, as the sentence discusses this subset of AI.",
+          "vietnameseExplanation": "'It' đề cập đến machine learning, vì câu nói về tập hợp con này của AI."
+        },
+
+        "comprehension": [
+          {
+            "id": "task_comp_ai_01",
+            "paragraphID": "para_ai_03",
+            "statement": "AI has been applied in the healthcare industry.",
+            "correctVerdict": "true",
+            "explanation": "The text states: 'AI has found extensive applications in various fields including healthcare.'",
+            "vietnameseExplanation": "Văn bản nêu rõ: 'AI đã tìm thấy các ứng dụng rộng rãi trong nhiều lĩnh vực bao gồm chăm sóc sức khỏe.'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "art_blockchain_01",
+      "title": "Understanding Blockchain",
+      "teaser": "The technology behind cryptocurrency",
+      "difficultyLevel": 4,
+      "estimatedMinutes": 8,
+      "coverImageName": "cover_blockchain",
+
+      "paragraphs": [
+        {
+          "id": "para_bc_01",
+          "sequenceIndex": 0,
+          "body": "A blockchain is a distributed ledger that records transactions across many computers. The key innovation is that once data has been recorded in the blockchain, it becomes extremely difficult to change. Each block contains a cryptographic hash of the previous block, creating a chain that is tamper-resistant."
+        },
+        {
+          "id": "para_bc_02",
+          "sequenceIndex": 1,
+          "body": "Blockchain technology was first implemented in 2009 as the core component of Bitcoin, the world's first cryptocurrency. Since then, thousands of cryptocurrencies have been created, and the underlying technology has found applications in supply chain management, voting systems, and decentralized finance."
+        },
+        {
+          "id": "para_bc_03",
+          "sequenceIndex": 2,
+          "body": "Despite its promise, blockchain faces significant challenges including energy consumption, scalability, and regulatory uncertainty. The environmental impact of proof-of-work consensus mechanisms has led to criticism and the development of more energy-efficient alternatives like proof-of-stake."
+        }
+      ],
+
+      "tasks": {
+        "scanning": {
+          "id": "task_scan_bc_01",
+          "paragraphID": "para_bc_02",
+          "questionText": "In what year was blockchain first implemented?",
+          "correctAnswer": "2009",
+          "explanation": "The text states: 'Blockchain technology was first implemented in 2009 as the core component of Bitcoin.'",
+          "vietnameseExplanation": "Văn bản nêu rõ: 'Công nghệ blockchain được triển khai lần đầu vào năm 2009 như là thành phần cốt lõi của Bitcoin.'"
+        },
+
+        "skimming": [
+          {
+            "id": "task_skim_bc_01",
+            "paragraphID": "para_bc_01",
+            "correctHeading": "How Blockchain Works",
+            "distractorHeadings": [
+              "Cryptocurrency History",
+              "Environmental Impact",
+              "Future Applications"
+            ],
+            "vietnameseHint": "Đoạn này giải thích cách blockchain hoạt động với cấu trúc distributed ledger."
+          }
+        ],
+
+        "reference": {
+          "id": "task_ref_bc_01",
+          "paragraphID": "para_bc_01",
+          "highlightedPronoun": "it",
+          "optionA": "Each block",
+          "optionB": "The blockchain",
+          "optionC": "Cryptographic hash",
+          "correctOption": "B",
+          "explanation": "'It' refers to the blockchain, discussing how data becomes difficult to change.",
+          "vietnameseExplanation": "'It' đề cập đến blockchain, thảo luận về cách dữ liệu trở nên khó thay đổi."
+        },
+
+        "comprehension": [
+          {
+            "id": "task_comp_bc_01",
+            "paragraphID": "para_bc_03",
+            "statement": "Proof-of-stake is more energy-efficient than proof-of-work.",
+            "correctVerdict": "true",
+            "explanation": "The text states that proof-of-work has led to criticism and the development of 'more energy-efficient alternatives like proof-of-stake.'",
+            "vietnameseExplanation": "Văn bản nêu rõ proof-of-work dẫn đến sự chỉ trích và phát triển 'các альтернатив hiệu quả năng lượng hơn như proof-of-stake.'"
+          }
+        ]
+      }
+    }
+  ]
+}

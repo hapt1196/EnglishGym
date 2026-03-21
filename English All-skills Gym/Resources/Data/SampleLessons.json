@@ -1,0 +1,470 @@
+[
+  {
+    "lesson_id": "speaking_01",
+    "category": "Daily Conversations",
+    "title": "Self Introduction",
+    "content": {
+      "audio_url": "local:speaking_01_audio",
+      "target_transcript": "Hi, I'm Sarah. I work as a software engineer at a tech startup in London.",
+      "vocabulary": [],
+      "grammar": null,
+      "writing_prompt": null,
+      "writing_answer": null,
+      "stages": {
+        "stage_1_words": [
+          {
+            "id": "w1",
+            "target": "breakfast",
+            "ipa": "/ˈbrekfəst/",
+            "audio_url": "local:audio_breakfast",
+            "homophones": [
+              "fast",
+              "break"
+            ]
+          },
+          {
+            "id": "w2",
+            "target": "coffee",
+            "ipa": "/ˈkɒfi/",
+            "audio_url": "local:audio_coffee",
+            "homophones": [
+              "copy",
+              "coffe"
+            ]
+          },
+          {
+            "id": "w3",
+            "target": "morning",
+            "ipa": "/ˈmɔːrnɪŋ/",
+            "audio_url": "local:audio_morning",
+            "homophones": [
+              "mourning"
+            ]
+          }
+        ],
+        "stage_2_chunks": [
+          {
+            "id": "c1",
+            "target": "have a quick breakfast",
+            "audio_url": "local:audio_chunk1",
+            "critical_points": [
+              "a",
+              "quick",
+              "breakfast"
+            ]
+          },
+          {
+            "id": "c2",
+            "target": "drink some coffee",
+            "audio_url": "local:audio_chunk2",
+            "critical_points": [
+              "some",
+              "coffee"
+            ]
+          }
+        ],
+        "stage_3_sentences": [
+          {
+            "id": "s1",
+            "target": "I usually have a quick breakfast before work.",
+            "audio_url": "local:audio_sent1"
+          },
+          {
+            "id": "s2",
+            "target": "I like to drink some coffee to wake me up.",
+            "audio_url": "local:audio_sent2"
+          }
+        ],
+        "stage_4_monologue": {
+          "id": "m1",
+          "prompt": "Describe your typical morning routine.",
+          "target_keywords": [
+            "wake up",
+            "breakfast",
+            "coffee",
+            "quick",
+            "usually",
+            "work"
+          ],
+          "time_limit_sec": 120
+        }
+      }
+    }
+  },
+  {
+    "lesson_id": "listening_01",
+    "category": "Travel",
+    "title": "Airport Announcement",
+    "content": {
+      "audio_url": "local:listening_01_audio",
+      "target_transcript": "Attention passengers on flight 845 to Tokyo. Please proceed to gate 14 immediately.",
+      "vocabulary": [],
+      "grammar": null,
+      "writing_prompt": null,
+      "writing_answer": null
+    }
+  },
+  {
+    "lesson_id": "reading_01",
+    "category": "Technology",
+    "title": "The Future of AI",
+    "content": {
+      "audio_url": "local:reading_01_audio",
+      "target_transcript": "Artificial intelligence is rapidly transforming the medical field. From diagnosing diseases to discovering new pharmaceuticals, AI systems are proving to be invaluable tools.",
+      "vocabulary": [
+        {
+          "word": "pharmaceutical",
+          "ipa": "/ˌfɑːrməˈsuːtɪkl/",
+          "meaning": "Relating to medicinal drugs, or their preparation, use, or sale."
+        }
+      ],
+      "grammar": null,
+      "writing_prompt": null,
+      "writing_answer": null
+    }
+  },
+  {
+    "lesson_id": "writing_01",
+    "category": "Daily Routine",
+    "title": "Sentence Building",
+    "content": {
+      "audio_url": null,
+      "target_transcript": null,
+      "vocabulary": [],
+      "grammar": null,
+      "writing_prompt": "Tôi thường thức dậy lúc 6 giờ sáng.",
+      "writing_answer": "I usually wake up at 6 AM."
+    }
+  },
+  {
+    "lesson_id": "grammar_01",
+    "category": "Past Tense",
+    "title": "Present Perfect",
+    "content": {
+      "audio_url": null,
+      "target_transcript": null,
+      "vocabulary": [],
+      "grammar": {
+        "point": "Use Present Perfect for actions that happened at an unspecified time before now.",
+        "question": "She ___ in Paris since 2015. (live)",
+        "correct_answer": "has lived"
+      },
+      "writing_prompt": null,
+      "writing_answer": null
+    }
+  },
+  {
+    "lesson_id": "vocab_01",
+    "category": "Advanced",
+    "title": "Adjectives",
+    "content": {
+      "audio_url": null,
+      "target_transcript": null,
+      "vocabulary": [
+        {
+          "word": "aberration",
+          "ipa": "/ˌæbəˈreɪʃn/",
+          "meaning": "sự lầm lạc, sự khác thường",
+          "example_sentence": "This is an example sentence for aberration ___."
+        },
+        {
+          "word": "capricious",
+          "ipa": "/kəˈprɪʃəs/",
+          "meaning": "thất thường, hay thay đổi",
+          "example_sentence": "This is an example sentence for capricious ___."
+        },
+        {
+          "word": "demagogue",
+          "ipa": "/ˈdeməɡɒɡ/",
+          "meaning": "kẻ mị dân",
+          "example_sentence": "This is an example sentence for demagogue ___."
+        },
+        {
+          "word": "enervate",
+          "ipa": "/ˈenərveɪt/",
+          "meaning": "làm suy yếu, làm kiệt sức",
+          "example_sentence": "This is an example sentence for enervate ___."
+        },
+        {
+          "word": "fastidious",
+          "ipa": "/fæˈstɪdiəs/",
+          "meaning": "khó tính, tỉ mỉ",
+          "example_sentence": "This is an example sentence for fastidious ___."
+        },
+        {
+          "word": "garrulous",
+          "ipa": "/ˈɡærələs/",
+          "meaning": "nói nhiều, ba hoa",
+          "example_sentence": "This is an example sentence for garrulous ___."
+        },
+        {
+          "word": "hackneyed",
+          "ipa": "/ˈhæknid/",
+          "meaning": "nhàm chán, sáo rỗng",
+          "example_sentence": "This is an example sentence for hackneyed ___."
+        },
+        {
+          "word": "iconoclast",
+          "ipa": "/aɪˈkɒnəklæst/",
+          "meaning": "người đả phá tín ngưỡng",
+          "example_sentence": "This is an example sentence for iconoclast ___."
+        },
+        {
+          "word": "juxtaposition",
+          "ipa": "/ˌdʒʌkstəpəˈzɪʃn/",
+          "meaning": "sự đặt cạnh nhau",
+          "example_sentence": "This is an example sentence for juxtaposition ___."
+        },
+        {
+          "word": "laconic",
+          "ipa": "/ləˈkɒnɪk/",
+          "meaning": "vắn tắt, súc tích",
+          "example_sentence": "This is an example sentence for laconic ___."
+        },
+        {
+          "word": "mitigate",
+          "ipa": "/ˈmɪtɪɡeɪt/",
+          "meaning": "làm dịu bớt, giảm nhẹ",
+          "example_sentence": "This is an example sentence for mitigate ___."
+        },
+        {
+          "word": "nexus",
+          "ipa": "/ˈneksəs/",
+          "meaning": "mối liên hệ, sự liên kết",
+          "example_sentence": "This is an example sentence for nexus ___."
+        },
+        {
+          "word": "obfuscate",
+          "ipa": "/ˈɒbfʌskeɪt/",
+          "meaning": "làm mờ mịt, làm khó hiểu",
+          "example_sentence": "This is an example sentence for obfuscate ___."
+        },
+        {
+          "word": "paradigm",
+          "ipa": "/ˈpærədaɪm/",
+          "meaning": "mô hình, kiểu mẫu",
+          "example_sentence": "This is an example sentence for paradigm ___."
+        },
+        {
+          "word": "quixotic",
+          "ipa": "/kwɪkˈsɒtɪk/",
+          "meaning": "lãng mạn hão huyền",
+          "example_sentence": "This is an example sentence for quixotic ___."
+        },
+        {
+          "word": "reticent",
+          "ipa": "/ˈretɪsnt/",
+          "meaning": "trầm lặng, ít nói",
+          "example_sentence": "This is an example sentence for reticent ___."
+        },
+        {
+          "word": "sycophant",
+          "ipa": "/ˈsɪkəfænt/",
+          "meaning": "kẻ nịnh hót",
+          "example_sentence": "This is an example sentence for sycophant ___."
+        },
+        {
+          "word": "trepidation",
+          "ipa": "/ˌtrepɪˈdeɪʃn/",
+          "meaning": "sự lo lắng, sự bồn chồn",
+          "example_sentence": "This is an example sentence for trepidation ___."
+        },
+        {
+          "word": "ubiquitous",
+          "ipa": "/juːˈbɪkwɪtəs/",
+          "meaning": "có mặt ở khắp nơi",
+          "example_sentence": "This is an example sentence for ubiquitous ___."
+        },
+        {
+          "word": "vacillate",
+          "ipa": "/ˈvæsəleɪt/",
+          "meaning": "do dự, dao động",
+          "example_sentence": "This is an example sentence for vacillate ___."
+        },
+        {
+          "word": "winsome",
+          "ipa": "/ˈwɪnsəm/",
+          "meaning": "hấp dẫn, lôi cuốn",
+          "example_sentence": "This is an example sentence for winsome ___."
+        },
+        {
+          "word": "xenophobia",
+          "ipa": "/ˌzenəˈfəʊbiə/",
+          "meaning": "sự bài ngoại",
+          "example_sentence": "This is an example sentence for xenophobia ___."
+        },
+        {
+          "word": "yielding",
+          "ipa": "/ˈjiːldɪŋ/",
+          "meaning": "mềm mỏng, dễ uốn",
+          "example_sentence": "This is an example sentence for yielding ___."
+        },
+        {
+          "word": "zealous",
+          "ipa": "/ˈzeləs/",
+          "meaning": "sốt sắng, hăng hái",
+          "example_sentence": "This is an example sentence for zealous ___."
+        },
+        {
+          "word": "alacrity",
+          "ipa": "/əˈlækrəti/",
+          "meaning": "sự hăng hái, sự sốt sắng",
+          "example_sentence": "This is an example sentence for alacrity ___."
+        },
+        {
+          "word": "bombastic",
+          "ipa": "/bɒmˈbæstɪk/",
+          "meaning": "khoa trương",
+          "example_sentence": "This is an example sentence for bombastic ___."
+        },
+        {
+          "word": "cacophony",
+          "ipa": "/kəˈkɒfəni/",
+          "meaning": "tiếng chói tai",
+          "example_sentence": "This is an example sentence for cacophony ___."
+        },
+        {
+          "word": "dichotomy",
+          "ipa": "/daɪˈkɒtəmi/",
+          "meaning": "sự phân đôi, sự rẽ nhánh",
+          "example_sentence": "This is an example sentence for dichotomy ___."
+        },
+        {
+          "word": "ebullient",
+          "ipa": "/ɪˈbʌliənt/",
+          "meaning": "sôi nổi, bồng bột",
+          "example_sentence": "This is an example sentence for ebullient ___."
+        },
+        {
+          "word": "facetious",
+          "ipa": "/fəˈsiːʃəs/",
+          "meaning": "khôi hài, hài hước",
+          "example_sentence": "This is an example sentence for facetious ___."
+        },
+        {
+          "word": "gregarious",
+          "ipa": "/ɡrɪˈɡeəriəs/",
+          "meaning": "thích giao du, hòa đồng",
+          "example_sentence": "This is an example sentence for gregarious ___."
+        },
+        {
+          "word": "harangue",
+          "ipa": "/həˈræŋ/",
+          "meaning": "bài diễn thuyết đanh thép",
+          "example_sentence": "This is an example sentence for harangue ___."
+        },
+        {
+          "word": "idiosyncrasy",
+          "ipa": "/ˌɪdiəˈsɪŋkrəsi/",
+          "meaning": "tính khí, phong cách riêng",
+          "example_sentence": "This is an example sentence for idiosyncrasy ___."
+        },
+        {
+          "word": "jejune",
+          "ipa": "/dʒəˈdʒuːn/",
+          "meaning": "nhạt nhẽo, vô vị",
+          "example_sentence": "This is an example sentence for jejune ___."
+        },
+        {
+          "word": "kinetic",
+          "ipa": "/kɪˈnetɪk/",
+          "meaning": "thuộc động năng",
+          "example_sentence": "This is an example sentence for kinetic ___."
+        },
+        {
+          "word": "lugubrious",
+          "ipa": "/ləˈɡuːbriəs/",
+          "meaning": "bi thảm, sầu thảm",
+          "example_sentence": "This is an example sentence for lugubrious ___."
+        },
+        {
+          "word": "magnanimous",
+          "ipa": "/mæɡˈnænɪməs/",
+          "meaning": "hào hiệp, cao thượng",
+          "example_sentence": "This is an example sentence for magnanimous ___."
+        },
+        {
+          "word": "nefarious",
+          "ipa": "/nɪˈfeəriəs/",
+          "meaning": "xấu xa, tàn ác",
+          "example_sentence": "This is an example sentence for nefarious ___."
+        },
+        {
+          "word": "obsequious",
+          "ipa": "/əbˈsiːkwiəs/",
+          "meaning": "khúm núm, xun xoe",
+          "example_sentence": "This is an example sentence for obsequious ___."
+        },
+        {
+          "word": "pernicious",
+          "ipa": "/pəˈnɪʃəs/",
+          "meaning": "độc hại, nguy hiểm",
+          "example_sentence": "This is an example sentence for pernicious ___."
+        },
+        {
+          "word": "quandary",
+          "ipa": "/ˈkwɒndəri/",
+          "meaning": "tình thế lưỡng nan",
+          "example_sentence": "This is an example sentence for quandary ___."
+        },
+        {
+          "word": "recalcitrant",
+          "ipa": "/rɪˈkælsɪtrənt/",
+          "meaning": "ngoan cố, cứng đầu",
+          "example_sentence": "This is an example sentence for recalcitrant ___."
+        },
+        {
+          "word": "salient",
+          "ipa": "/ˈseɪliənt/",
+          "meaning": "nổi bật, đáng chú ý",
+          "example_sentence": "This is an example sentence for salient ___."
+        },
+        {
+          "word": "taciturn",
+          "ipa": "/ˈtæsɪtɜːn/",
+          "meaning": "ít nói, lầm lì",
+          "example_sentence": "This is an example sentence for taciturn ___."
+        },
+        {
+          "word": "uncouth",
+          "ipa": "/ʌnˈkuːθ/",
+          "meaning": "thô lỗ, thô kệch",
+          "example_sentence": "This is an example sentence for uncouth ___."
+        },
+        {
+          "word": "venerate",
+          "ipa": "/ˈvenəreɪt/",
+          "meaning": "tôn kính, sùng kính",
+          "example_sentence": "This is an example sentence for venerate ___."
+        },
+        {
+          "word": "wan",
+          "ipa": "/wɒn/",
+          "meaning": "xanh xao, nhợt nhạt",
+          "example_sentence": "This is an example sentence for wan ___."
+        },
+        {
+          "word": "xylophone",
+          "ipa": "/ˈzaɪləfəʊn/",
+          "meaning": "đàn mộc cầm",
+          "example_sentence": "This is an example sentence for xylophone ___."
+        },
+        {
+          "word": "yearn",
+          "ipa": "/jɜːn/",
+          "meaning": "khao khát, mong mỏi",
+          "example_sentence": "This is an example sentence for yearn ___."
+        },
+        {
+          "word": "zenith",
+          "ipa": "/ˈzenɪθ/",
+          "meaning": "thiên đỉnh, điểm cao nhất",
+          "example_sentence": "This is an example sentence for zenith ___."
+        }
+      ],
+      "grammar": null,
+      "writing_prompt": null,
+      "writing_answer": null
+    }
+  }
+]

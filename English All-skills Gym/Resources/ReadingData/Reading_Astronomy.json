@@ -1,0 +1,192 @@
+{
+  "category": {
+    "id": "cat_space",
+    "title": "Space & Astronomy",
+    "subtitle": "Journey beyond the stars",
+    "iconName": "sparkles",
+    "colorHex": "#5E5CE6",
+    "displayOrder": 1
+  },
+  "articles": [
+    {
+      "id": "art_wormholes_01",
+      "title": "The Enigma of Wormholes",
+      "teaser": "Could shortcuts through spacetime actually exist?",
+      "difficultyLevel": 4,
+      "estimatedMinutes": 8,
+      "coverImageName": "cover_wormholes",
+
+      "paragraphs": [
+        {
+          "id": "para_wh_01",
+          "sequenceIndex": 0,
+          "body": "A wormhole, formally known as an Einstein-Rosen bridge, is a hypothetical tunnel connecting two separate points in spacetime. Predicted by Einstein's general theory of relativity in 1935, these cosmic shortcuts have long captured the imagination of both scientists and science-fiction writers alike."
+        },
+        {
+          "id": "para_wh_02",
+          "sequenceIndex": 1,
+          "body": "For a wormhole to remain open long enough for any matter to pass through, it would require a mysterious substance called exotic matter—a material with negative energy density. They would need to be threaded with enormous quantities of this substance to prevent the tunnel from collapsing almost instantaneously."
+        },
+        {
+          "id": "para_wh_03",
+          "sequenceIndex": 2,
+          "body": "The practical challenges are staggering. In 1988, physicists Kip Thorne and Mike Morris proposed the first traversable wormhole model requiring 10^34 joules of exotic matter—roughly the energy output of a billion suns over a billion years. These events in theoretical physics sparked a new wave of academic research into faster-than-light travel."
+        },
+        {
+          "id": "para_wh_04",
+          "sequenceIndex": 3,
+          "body": "Recent breakthroughs, however, offer a glimmer of hope. In 2022, Harvard physicists used a quantum computer to simulate a tiny, traversable wormhole-like structure in a nine-qubit system. While not a real wormhole in spacetime, the experiment validated the holographic principle linking quantum entanglement to gravity."
+        }
+      ],
+
+      "tasks": {
+        "scanning": {
+          "id": "task_scan_wh_01",
+          "paragraphID": "para_wh_03",
+          "questionText": "In what year did Thorne and Morris propose the first traversable wormhole model?",
+          "correctAnswer": "1988",
+          "explanation": "The text states: 'In 1988, physicists Kip Thorne and Mike Morris proposed the first traversable wormhole model.'",
+          "vietnameseExplanation": "Văn bản nêu rõ: 'Năm 1988, các nhà vật lý Kip Thorne và Mike Morris đề xuất mô hình lỗ sâu có thể đi xuyên qua đầu tiên.'"
+        },
+
+        "skimming": [
+          {
+            "id": "task_skim_wh_01",
+            "paragraphID": "para_wh_01",
+            "correctHeading": "What Is a Wormhole?",
+            "distractorHeadings": [
+              "The Energy Problem",
+              "A Quantum Experiment",
+              "History of Space Travel"
+            ],
+            "vietnameseHint": "Đoạn này giới thiệu khái niệm và định nghĩa cơ bản của lỗ sâu vũ trụ."
+          },
+          {
+            "id": "task_skim_wh_02",
+            "paragraphID": "para_wh_02",
+            "correctHeading": "The Exotic Matter Requirement",
+            "distractorHeadings": [
+              "Einstein's Early Life",
+              "How Black Holes Form",
+              "What Is Dark Energy?"
+            ],
+            "vietnameseHint": "Đoạn này nói về điều kiện vật chất cần thiết để giữ lỗ sâu không bị sụp đổ."
+          }
+        ],
+
+        "reference": {
+          "id": "task_ref_wh_01",
+          "paragraphID": "para_wh_02",
+          "highlightedPronoun": "They",
+          "optionA": "Scientists studying wormholes",
+          "optionB": "Wormholes themselves",
+          "optionC": "Particles of exotic matter",
+          "correctOption": "B",
+          "explanation": "'They' refers to wormholes, as established in the previous sentence: 'a hypothetical tunnel…these cosmic shortcuts.'",
+          "vietnameseExplanation": "'They' (Chúng) đề cập đến các lỗ sâu, được xác lập ở câu trước: 'một đường hầm giả thuyết… những lối tắt vũ trụ này.'"
+        },
+
+        "comprehension": [
+          {
+            "id": "task_comp_wh_01",
+            "paragraphID": "para_wh_03",
+            "statement": "Kip Thorne calculated that a traversable wormhole would need more energy than the Sun produces in a year.",
+            "correctVerdict": "true",
+            "explanation": "The text says the model requires energy 'roughly the energy output of a billion suns over a billion years,' which far exceeds one year of solar output.",
+            "vietnameseExplanation": "Văn bản cho biết mô hình cần năng lượng 'xấp xỉ năng lượng mà một tỷ mặt trời tạo ra trong một tỷ năm', vượt xa sản lượng của Mặt Trời trong một năm."
+          },
+          {
+            "id": "task_comp_wh_02",
+            "paragraphID": "para_wh_04",
+            "statement": "The 2022 Harvard experiment successfully created a real wormhole in spacetime.",
+            "correctVerdict": "false",
+            "explanation": "The text explicitly states: 'While not a real wormhole in spacetime, the experiment validated the holographic principle.'",
+            "vietnameseExplanation": "Văn bản nêu rõ: 'Mặc dù không phải là lỗ sâu thực sự trong không-thời gian, thí nghiệm đã xác nhận nguyên lý holographic.'"
+          },
+          {
+            "id": "task_comp_wh_03",
+            "paragraphID": "para_wh_04",
+            "statement": "The quantum experiment used more than twenty qubits to simulate the wormhole structure.",
+            "correctVerdict": "not_given",
+            "explanation": "The text mentions 'a nine-qubit system' but does not state whether other experiments used more qubits.",
+            "vietnameseExplanation": "Văn bản chỉ đề cập 'hệ thống chín qubit' nhưng không cho biết liệu các thí nghiệm khác có dùng nhiều qubit hơn hay không."
+          }
+        ]
+      }
+    },
+    {
+      "id": "art_blackholes_01",
+      "title": "Understanding Black Holes",
+      "teaser": "What happens when gravity becomes infinitely strong?",
+      "difficultyLevel": 3,
+      "estimatedMinutes": 6,
+      "coverImageName": "cover_blackholes",
+
+      "paragraphs": [
+        {
+          "id": "para_bh_01",
+          "sequenceIndex": 0,
+          "body": "A black hole is a region of spacetime where gravity is so strong that nothing, not even light or other electromagnetic waves, has enough energy to escape. The theory of general relativity predicts that a sufficiently compact mass can deform spacetime to form a black hole."
+        },
+        {
+          "id": "para_bh_02",
+          "sequenceIndex": 1,
+          "body": "The boundary of no escape is called the event horizon. Although it has a great effect on the fate and circumstances of an object crossing it, it has no locally observable features. In many ways, a black hole acts like an ideal black body, as it reflects no light."
+        },
+        {
+          "id": "para_bh_03",
+          "sequenceIndex": 2,
+          "body": "Black holes of stellar mass form when massive stars collapse at the end of their life cycle. After a black hole has formed, it can grow by absorbing mass from its surroundings. Supermassive black holes of millions of solar masses are believed to exist in the centers of most galaxies."
+        }
+      ],
+
+      "tasks": {
+        "scanning": {
+          "id": "task_scan_bh_01",
+          "paragraphID": "para_bh_01",
+          "questionText": "What is required for a black hole to form according to general relativity?",
+          "correctAnswer": "a sufficiently compact mass",
+          "explanation": "The text states: 'The theory of general relativity predicts that a sufficiently compact mass can deform spacetime to form a black hole.'",
+          "vietnameseExplanation": "Văn bản nêu rõ: 'Lý thuyết tương đối rộng dự đoán rằng một khối lượng đủ compact có thể bẻ cong không-thời gian để tạo thành một lỗ đen.'"
+        },
+
+        "skimming": [
+          {
+            "id": "task_skim_bh_01",
+            "paragraphID": "para_bh_02",
+            "correctHeading": "The Event Horizon",
+            "distractorHeadings": [
+              "Light Absorption",
+              "Stellar Collapse",
+              "Galaxy Formation"
+            ],
+            "vietnameseHint": "Đoạn này giải thích về ranh giới không-thoát được gọi là chân trời sự kiện."
+          }
+        ],
+
+        "reference": {
+          "id": "task_ref_bh_01",
+          "paragraphID": "para_bh_02",
+          "highlightedPronoun": "it",
+          "optionA": "The event horizon",
+          "optionB": "A black body",
+          "optionC": "Light",
+          "correctOption": "A",
+          "explanation": "'It' refers to the event horizon, as the sentence discusses the boundary of no escape.",
+          "vietnameseExplanation": "'It' đề cập đến chân trời sự kiện, vì câu nói về ranh giới không thoát được."
+        },
+
+        "comprehension": [
+          {
+            "id": "task_comp_bh_01",
+            "paragraphID": "para_bh_03",
+            "statement": "Supermassive black holes are found at the center of every galaxy.",
+            "correctVerdict": "not_given",
+            "explanation": "The text says supermassive black holes 'are believed to exist' in most galaxies, not all.",
+            "vietnameseExplanation": "Văn bản nói các lỗ đen siêu nặng 'được cho là tồn tại' ở hầu hết các thiên hà, không phải tất cả."
+          }
+        ]
+      }
+    }
+  ]
+}
