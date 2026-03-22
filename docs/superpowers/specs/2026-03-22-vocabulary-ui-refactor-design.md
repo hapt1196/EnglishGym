@@ -246,6 +246,15 @@ func stepDisplayName(for step: DrillStep) -> String {
 }
 ```
 
+### Implementation Order
+
+Implement files in this order — VocabComponents.swift is a prerequisite for all 3 views:
+
+1. **`VocabComponents.swift`** — shared component library first
+2. **`VocabularyPracticeView.swift`** — depends on VocabComponents
+3. **`VocabDeckDashboardView.swift`** — depends on VocabComponents
+4. **`VocabWordListView.swift`** — depends on VocabComponents
+
 ---
 
 ## 4. VocabDeckDashboardView — Refactor
