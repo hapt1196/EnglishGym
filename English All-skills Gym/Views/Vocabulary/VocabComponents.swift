@@ -266,3 +266,82 @@ struct VocabGlassInput: View {
         }
     }
 }
+
+// MARK: - VocabTabBar
+
+struct VocabTabBar: View {
+    let activeTab: Tab
+    let onTabSelect: (Tab) -> Void
+
+    enum Tab: String, CaseIterable {
+        case learn = "Learn"
+        case review = "Review"
+        case stats = "Stats"
+        case profile = "Profile"
+
+        var icon: String {
+            switch self {
+            case .learn:  return "school"
+            case .review: return "style"
+            case .stats:  return "equalizer"
+            case .profile: return "person"
+            }
+        }
+
+        var filledIcon: String {
+            switch self {
+            case .learn:  return "school"
+            case .review: return "style"
+            case .stats:  return "equalizer"
+            case .profile: return "person"
+            }
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            // Glassmorphism background
+            Color.Surface.base.opacity(0.80)
+            Rectangle()
+                .fill(.ultraThinMaterial)
+
+            HStack(spacing: 0) {
+                ForEach(VocabTabBar.Tab.allCases, id: \.self) { tab in
+                    tabButton(for: tab)
+                }
+            }
+        }
+        .frame(height: 80)
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(Color.App.outlineVariant)
+                .frame(height: 0.5)
+        }
+    }
+
+    private func tabButton(for tab: VocabTabBar.Tab) -> some View {
+        let isActive = activeTab == tab
+        return Button {
+            onTabSelect(tab)
+        } label: {
+            VStack(spacing: 4) {
+                ZStack {
+                    if isActive {
+                        RoundedRectangle(cornerRadius: CornerRadius.md)
+                            .fill(Color.App.speaking.opacity(0.10))
+                    }
+                    Image(systemName: isActive ? tab.filledIcon : tab.icon)
+                        .font(.system(size: 20, weight: isActive ? .bold : .semibold))
+                        .foregroundColor(isActive ? Color.App.speaking : Color.App.textSecondary)
+                }
+                .frame(width: isActive ? 52 : 28, height: 32)
+
+                Text(tab.rawValue)
+                    .font(.labelSM)
+                    .foregroundColor(isActive ? Color.App.speaking : Color.App.textSecondary)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.plain)
+    }
+}
