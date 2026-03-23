@@ -38,10 +38,14 @@ struct VocabularyItem: Codable, Identifiable {
     let ipa: String
     let meaning: String
     let exampleSentence: String?
-    
+    let partOfSpeech: String?
+    let wordRoot: String?
+
     enum CodingKeys: String, CodingKey {
         case word, ipa, meaning
         case exampleSentence = "example_sentence"
+        case partOfSpeech = "part_of_speech"
+        case wordRoot = "word_root"
     }
 }
 
