@@ -3,10 +3,10 @@ import SwiftData
 
 struct SkillCategoriesView: View {
     @Environment(\.modelContext) private var modelContext
-    @StateObject private var viewModel: SkillCategoriesViewModel
-    
+    @State private var viewModel: SkillCategoriesViewModel
+
     init(skill: SkillType) {
-        _viewModel = StateObject(wrappedValue: SkillCategoriesViewModel(skill: skill))
+        _viewModel = State(initialValue: SkillCategoriesViewModel(skill: skill))
     }
     
     var body: some View {
@@ -17,14 +17,8 @@ struct SkillCategoriesView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     ForEach(viewModel.categories) { category in
                         if viewModel.skill == .vocabulary {
-                            if let lesson = JSONLoader.shared.getLessons(for: "vocab").first {
-                                NavigationLink(destination: VocabDeckDashboardView(lesson: lesson)) {
-                                    CategoryCard(category: category)
-                                }
-                            } else {
-                                NavigationLink(destination: Text("Lesson data missing")) {
-                                    CategoryCard(category: category)
-                                }
+                            NavigationLink(destination: VocabDeckDashboardView()) {
+                                CategoryCard(category: category)
                             }
                         } else if viewModel.skill == .speaking {
                             if let lesson = JSONLoader.shared.getLessons(for: "speaking").first {
@@ -101,7 +95,7 @@ struct CategoryCard: View {
                 GeometryReader { geometry in
                     ZStack(alignment: .leading) {
                         RoundedRectangle(cornerRadius: 2)
-                            .fill(Color(hex: "#E5E5EA"))
+                            .fill(Color.App.neutralLight)
                             .frame(height: 4)
                         
                         RoundedRectangle(cornerRadius: 2)
@@ -117,7 +111,7 @@ struct CategoryCard: View {
             
             // Chevron
             Image(systemName: "chevron.right")
-                .foregroundColor(Color(hex: "#C7C7CC"))
+                .foregroundColor(Color.App.neutralMid)
                 .font(.system(size: 14, weight: .bold))
         }
         .padding(20)

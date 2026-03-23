@@ -2,146 +2,81 @@ import SwiftUI
 import SwiftData
 
 struct VocabDeckDashboardView: View {
-    let lesson: Lesson
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
-    @Query private var flashcardStates: [FlashcardState]
+    @Query(sort: \FlashcardState.lastReviewDate, order: .reverse)
+    private var allFlashcardStates: [FlashcardState]
 
-    init(lesson: Lesson) {
-        self.lesson = lesson
-    }
+    @Query private var userProfile: [UserProfile]
+
+    @State private var selectedTab: VocabTabBar.Tab = .learn
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Color.App.background.ignoresSafeArea()
+            Color.Surface.base.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                // Nav Bar
                 VocabNavBar(
                     title: "Vocabulary",
                     showBackButton: true,
-                    onBack: { dismiss() }
+                    onBack: { dismiss() },
+                    showSettings: true,
+                    onSettings: {}
                 )
 
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
-
-                        // Title Area
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("BỘ TỪ VỰNG")
-                                .font(.system(size: 14, weight: .semibold))
-                                .foregroundColor(Color.App.vocabulary)
-                                .textCase(.uppercase)
-
-                            Text("TOP 3000 WORDS") // Mock generic deck
-                                .font(.system(size: 28, weight: .bold))
-                                .foregroundColor(Color.App.textPrimary)
-                        }
-
-                        // Performance Card
-                        WorkoutPerformanceCard(lesson: lesson, states: flashcardStates)
-
-                        // Inventory Preview
-                        VocabularyInventoryPreview(lesson: lesson)
-
-                        // Spacer to ensure scroll doesn't hide behind bottom button
-                        Spacer().frame(height: 120)
+                    VStack(spacing: Spacing.lg) {
+                        totalRetentionCard
+                        dueTodayCard
+                        recentlyLearnedSection
+                        quickActionsSection
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, Spacing.lg)
+                    .padding(.top, Spacing.lg)
+                    .padding(.bottom, 100) // space for tab bar
                 }
             }
+            .navigationBarHidden(true)
 
-            // Start Button + subtitle
-            let dueReviewCount = 38
-            let newlyAddedCount = UserDefaults.standard.integer(forKey: "newWordsIntake") == 0 ? 20 : UserDefaults.standard.integer(forKey: "newWordsIntake")
-            let dueCount = dueReviewCount + newlyAddedCount
-
-            VStack(spacing: Spacing.xs) {
-                NavigationLink(destination: VocabularyPracticeView(lesson: lesson, modelContext: modelContext)) {
-                    VocabPrimaryButton(
-                        title: "Bắt đầu Ôn tập",
-                        icon: "play.circle.fill",
-                        action: {}  // action unused when wrapped in NavigationLink
-                    )
-                }
-                .buttonStyle(.plain)
-
-                Text(dueCount == 0 ? "Tất cả từ đã thuộc!" : "\(dueCount) từ cần học hôm nay")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundColor(Color.App.textSecondary)
-                    .opacity(0.8)
-            }
-            .padding(.horizontal, Spacing.lg)
-            .padding(.bottom, 30)
+            VocabTabBar(activeTab: selectedTab, onTabSelect: { selectedTab = $0 })
         }
-        .navigationBarHidden(true)
     }
-}
 
-// MARK: - Components
+    // MARK: - Total Retention Card
 
-struct WorkoutPerformanceCard: View {
-    let lesson: Lesson
-    let states: [FlashcardState]
+    private var totalRetentionCard: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            Text("Total Retention")
+                .font(.titleLG)
+                .foregroundColor(Color.App.textPrimary)
 
-    var totalWords: Int { lesson.content.vocabulary?.count ?? 0 }
-    var masteredCount: Int { states.filter { $0.status == "mastered" }.count }
-    var learningCount: Int { states.filter { $0.status == "learning" }.count }
-    var newCount: Int { totalWords - (masteredCount + learningCount) }
+            Text("\(totalWordCount.formatted()) words")
+                .font(.displayMD)
+                .foregroundColor(Color.App.textPrimary)
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Đã thuộc")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(Color.App.textSecondary)
-
-                    HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text("\(masteredCount)")
-                            .font(.system(size: 36, weight: .bold))
-                            .foregroundColor(Color.App.vocabulary)
-                        Text("/ \(totalWords) từ")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundColor(Color.App.textSecondary)
-                    }
+            // Stacked bar chart
+            HStack(spacing: 0) {
+                ForEach(statusChunks, id: \.color) { chunk in
+                    Rectangle()
+                        .fill(chunk.color)
+                        .frame(width: chunk.width)
                 }
-
-                Spacer()
-
-                // Progress Ring
-                ZStack {
-                    Circle()
-                        .stroke(Color.Surface.containerHigh, lineWidth: 8)
-                    Circle()
-                        .trim(from: 0, to: totalWords > 0 ? CGFloat(masteredCount) / CGFloat(totalWords) : 0)
-                        .stroke(Color.App.vocabulary, style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-
-                    Image(systemName: "checkmark.seal.fill")
-                        .font(.system(size: 20))
-                        .foregroundColor(masteredCount > 0 ? Color.App.vocabulary : Color.black.opacity(0.1))
-                }
-                .frame(width: 64, height: 64)
             }
+            .frame(height: 40)
+            .cornerRadius(20)
 
-            // State Breakdown
-            VStack(alignment: .leading, spacing: 12) {
-                Text("TIẾN ĐỘ TỪ VỰNG")
-                    .font(.labelSM)
-                    .foregroundColor(Color.App.textSecondary)
-                    .textCase(.uppercase)
-
-                HStack(spacing: 12) {
-                    StateMetric(title: "Từ mới", count: newCount, color: Color.App.textSecondary)
-                    StateMetric(title: "Đang học", count: learningCount, color: Color.App.accentBlue)
-                    StateMetric(title: "Đã thuộc", count: masteredCount, color: Color.App.vocabulary)
-                }
+            // Legend
+            HStack(spacing: Spacing.md) {
+                legendDot(color: Color.App.flashcardNew, label: "New")
+                legendDot(color: Color.App.flashcardLearning, label: "Learning")
+                legendDot(color: Color.App.flashcardYoung, label: "Young")
+                legendDot(color: Color.App.flashcardMature, label: "Mature")
+                legendDot(color: Color.App.flashcardMastered, label: "Mastered")
             }
         }
-        .padding(20)
-        .background(Color.App.surface)
+        .padding(Spacing.lg)
+        .background(Color.Surface.card)
         .cornerRadius(CornerRadius.xl)
         .shadow(
             color: AppShadow.card.color,
@@ -150,118 +85,263 @@ struct WorkoutPerformanceCard: View {
             y: AppShadow.card.y
         )
     }
-}
 
-struct StateMetric: View {
-    let title: String
-    let count: Int
-    let color: Color
+    private var statusChunks: [(color: Color, width: CGFloat)] {
+        let total = CGFloat(totalWordCount)
+        guard total > 0 else { return [] }
+        return [
+            (Color.App.flashcardNew,      totalWidth * CGFloat(newCount) / total),
+            (Color.App.flashcardLearning,  totalWidth * CGFloat(learningCount) / total),
+            (Color.App.flashcardYoung,     totalWidth * CGFloat(youngCount) / total),
+            (Color.App.flashcardMature,    totalWidth * CGFloat(matureCount) / total),
+            (Color.App.flashcardMastered,  totalWidth * CGFloat(masteredCount) / total),
+        ]
+    }
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title)
-                .font(.system(size: 12, weight: .semibold))
+    private var totalWidth: CGFloat {
+        UIScreen.main.bounds.width - (Spacing.lg * 4)
+    }
+
+    private func legendDot(color: Color, label: String) -> some View {
+        HStack(spacing: 4) {
+            Circle()
+                .fill(color)
+                .frame(width: 12, height: 12)
+            Text(label)
+                .font(.labelSM)
                 .foregroundColor(Color.App.textSecondary)
-
-            Text("\(count)")
-                .font(.system(size: 18, weight: .bold))
-                .foregroundColor(color)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
-        .background(Color.Surface.containerLow)
-        .cornerRadius(12)
-    }
-}
-
-struct VocabularyInventoryPreview: View {
-    let lesson: Lesson
-    private let previewLimit = 20
-
-    var previewWords: [VocabularyItem] {
-        Array((lesson.content.vocabulary ?? []).prefix(previewLimit))
     }
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+    // MARK: - Due Today Card
+
+    private var dueTodayCard: some View {
+        ZStack(alignment: .topTrailing) {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                Text("Action Required")
+                    .font(.labelSM)
+                    .foregroundColor(.white.opacity(0.8))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Color.white.opacity(0.2))
+                    .cornerRadius(CornerRadius.full)
+
+                Text("\(dueCount) Words Due Today")
+                    .font(.displayMD)
+                    .foregroundColor(.white)
+
+                Text("Keep your streak alive!")
+                    .font(.bodyMD)
+                    .foregroundColor(.white.opacity(0.8))
+
+                Text("Start Review")
+                    .font(.labelLG)
+                    .foregroundColor(Color.App.speaking)
+                    .padding(.horizontal, Spacing.lg)
+                    .padding(.vertical, Spacing.sm)
+                    .background(Color.white)
+                    .cornerRadius(CornerRadius.lg)
+            }
+            .padding(Spacing.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            // Decorative circles
+            Circle()
+                .fill(Color.white.opacity(0.10))
+                .frame(width: 120, height: 120)
+                .offset(x: 60, y: -60)
+            Circle()
+                .fill(Color.App.listening.opacity(0.15))
+                .frame(width: 80, height: 80)
+                .offset(x: 40, y: 80)
+        }
+        .background(Color.App.speaking)
+        .cornerRadius(CornerRadius.xl)
+        .shadow(
+            color: Color.App.speaking.opacity(0.3),
+            radius: 16,
+            x: 0,
+            y: 8
+        )
+    }
+
+    // MARK: - Recently Learned
+
+    private var recentlyLearnedSection: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            Text("Recently Learned")
+                .font(.titleLG)
+                .foregroundColor(Color.App.textPrimary)
+
+            ForEach(recentWordSamples, id: \.word) { item in
+                recentlyLearnedCard(for: item)
+            }
+        }
+    }
+
+    private var recentWordSamples: [VocabularyItem] {
+        [
+            VocabularyItem(
+                word: "Effervescent",
+                ipa: "/ˌefərˈvesənt/",
+                meaning: "Bubbling, vivacious, enthusiastic",
+                exampleSentence: nil,
+                partOfSpeech: "Adjective",
+                wordRoot: "ef-"
+            ),
+            VocabularyItem(
+                word: "Labyrinthine",
+                ipa: "/ˌlæbəˈrɪnθaɪn/",
+                meaning: "Intricate and confusing; like a maze",
+                exampleSentence: nil,
+                partOfSpeech: "Adjective",
+                wordRoot: "labyrinth"
+            ),
+            VocabularyItem(
+                word: "Ephemeral",
+                ipa: "/ɪˈfemərəl/",
+                meaning: "Lasting for a very short time",
+                exampleSentence: nil,
+                partOfSpeech: "Adjective",
+                wordRoot: "ephemeros"
+            ),
+        ]
+    }
+
+    private func recentlyLearnedCard(for item: VocabularyItem) -> some View {
+        let state = allFlashcardStates.first { $0.wordId == item.word }
+        let status = state?.status ?? "new"
+        let statusColor: Color
+        let statusLabel: String
+        switch status {
+        case "mastered":  statusColor = Color.App.flashcardMastered; statusLabel = "Mastered"
+        case "mature":    statusColor = Color.App.flashcardMature; statusLabel = "Mature"
+        case "young":     statusColor = Color.App.flashcardYoung; statusLabel = "Young"
+        case "learning":  statusColor = Color.App.flashcardLearning; statusLabel = "Learning"
+        default:          statusColor = Color.App.flashcardNew; statusLabel = "New"
+        }
+
+        return VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text("Danh sách từ vựng")
-                    .font(.system(size: 18, weight: .bold))
+                Text(item.word)
+                    .font(.titleMD)
                     .foregroundColor(Color.App.textPrimary)
                 Spacer()
-                NavigationLink(destination: VocabWordListView(lesson: lesson)) {
-                    Text("Xem tất cả")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(Color.App.vocabulary)
-                }
+                Text(statusLabel)
+                    .font(.labelSM)
+                    .foregroundColor(statusColor)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(statusColor.opacity(0.10))
+                    .cornerRadius(CornerRadius.sm)
             }
 
-            if previewWords.isEmpty {
-                Text("Chưa có từ vựng nào")
-                    .font(.system(size: 14))
-                    .foregroundColor(Color.App.textSecondary)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.vertical, 20)
-            } else {
-                VStack(spacing: Spacing.sm) {
-                    ForEach(Array(previewWords.enumerated()), id: \.offset) { _, word in
-                        WordRowItem(word: word)
-                    }
-                }
-                .background(Color.Surface.card)
-                .cornerRadius(CornerRadius.lg)
-                .shadow(
-                    color: AppShadow.small.color,
-                    radius: AppShadow.small.radius,
-                    x: AppShadow.small.x,
-                    y: AppShadow.small.y
-                )
+            Text(item.meaning)
+                .font(.bodySM)
+                .foregroundColor(Color.App.textSecondary)
+                .italic()
 
-                // See all button if there are more words
-                if (lesson.content.vocabulary?.count ?? 0) > previewLimit {
-                    NavigationLink(destination: VocabWordListView(lesson: lesson)) {
-                        Text("Xem tất cả \(lesson.content.vocabulary?.count ?? 0) từ")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundColor(Color.App.vocabulary)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(Color.Surface.card)
-                            .cornerRadius(CornerRadius.lg)
-                    }
+            if let nextReview = state?.nextReviewDate {
+                HStack {
+                    Text("Next Review")
+                        .font(.labelSM)
+                        .foregroundColor(Color.App.textSecondary)
+                    Spacer()
+                    Text(nextReview.formatted(.relative(presentation: .named)))
+                        .font(.labelSM)
+                        .foregroundColor(Color.App.textPrimary)
                 }
+                .padding(.top, 4)
+            }
+        }
+        .padding(Spacing.md)
+        .background(Color.Surface.card)
+        .cornerRadius(CornerRadius.xl)
+        .shadow(
+            color: AppShadow.small.color,
+            radius: AppShadow.small.radius,
+            x: AppShadow.small.x,
+            y: AppShadow.small.y
+        )
+    }
+
+    // MARK: - Quick Actions
+
+    private var quickActionsSection: some View {
+        HStack(spacing: Spacing.md) {
+            // Import Words
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: CornerRadius.lg)
+                        .fill(Color.App.listening.opacity(0.10))
+                        .frame(width: 48, height: 48)
+
+                    Image(systemName: "add_circle")
+                        .font(.system(size: 24))
+                        .foregroundColor(Color.App.listening)
+                }
+
+                Text("Import Words")
+                    .font(.titleMD)
+                    .foregroundColor(Color.App.textPrimary)
+
+                Text("Add from Kindle or CSV")
+                    .font(.bodySM)
+                    .foregroundColor(Color.App.textSecondary)
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.Surface.card)
+            .cornerRadius(CornerRadius.xl)
+            .shadow(
+                color: AppShadow.small.color,
+                radius: AppShadow.small.radius,
+                x: AppShadow.small.x,
+                y: AppShadow.small.y
+            )
+
+            // Smart Reading
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: CornerRadius.lg)
+                        .fill(Color.Surface.containerHigh)
+                        .frame(width: 48, height: 48)
+
+                    Image(systemName: "auto_stories")
+                        .font(.system(size: 24))
+                        .foregroundColor(Color.App.textSecondary)
+                }
+
+                Text("Smart Reading")
+                    .font(.titleMD)
+                    .foregroundColor(Color.App.textSecondary)
+
+                Text("Coming soon")
+                    .font(.bodySM)
+                    .foregroundColor(Color.App.textSecondary)
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.Surface.card)
+            .cornerRadius(CornerRadius.xl)
+            .overlay {
+                RoundedRectangle(cornerRadius: CornerRadius.xl)
+                    .strokeBorder(style: StrokeStyle(lineWidth: 1, dash: [6]))
+                    .foregroundColor(Color.App.outlineVariant)
             }
         }
     }
-}
 
-struct WordRowItem: View {
-    let word: VocabularyItem
+    // MARK: - Computed Stats
 
-    var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(word.word)
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundColor(Color.App.textPrimary)
-
-                HStack(spacing: 6) {
-                    Text(word.ipa)
-                        .font(.system(size: 12, design: .monospaced))
-                        .foregroundColor(Color.App.textSecondary)
-
-                    Circle()
-                        .fill(Color.App.textSecondary.opacity(0.4))
-                        .frame(width: 3, height: 3)
-
-                    Text(word.meaning)
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(Color.App.textSecondary)
-                        .lineLimit(1)
-                }
-            }
-            Spacer()
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+    private var totalWordCount: Int { allFlashcardStates.count }
+    private var newCount: Int      { allFlashcardStates.filter { $0.status == "new" }.count }
+    private var learningCount: Int { allFlashcardStates.filter { $0.status == "learning" }.count }
+    private var youngCount: Int    { allFlashcardStates.filter { $0.status == "young" }.count }
+    private var matureCount: Int   { allFlashcardStates.filter { $0.status == "mature" }.count }
+    private var masteredCount: Int { allFlashcardStates.filter { $0.status == "mastered" }.count }
+    private var dueCount: Int {
+        let now = Date()
+        return allFlashcardStates.filter { $0.nextReviewDate <= now && $0.status != "mastered" }.count
     }
 }
