@@ -81,7 +81,7 @@ struct VocabSpellingStepView: View {
     private func attributedSentence(_ text: String) -> AttributedString {
         var result = AttributedString(text)
         // Highlight the blank underscores — capture color locally to avoid subscript context issue
-        let color = blankColor
+        let color: Color = blankColor
         if let range = result.range(of: "______") {
             result[range].foregroundColor = color
             result[range].underlineStyle = .single
