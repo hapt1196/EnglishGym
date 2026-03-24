@@ -11,6 +11,7 @@ struct VocabDeckDashboardView: View {
     @Query private var userProfile: [UserProfile]
 
     @State private var selectedTab: VocabTabBar.Tab = .learn
+    @State private var navigateToPractice = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -134,13 +135,18 @@ struct VocabDeckDashboardView: View {
                     .font(.bodyMD)
                     .foregroundColor(.white.opacity(0.8))
 
-                Text("Start Review")
-                    .font(.labelLG)
-                    .foregroundColor(Color.App.speaking)
-                    .padding(.horizontal, Spacing.lg)
-                    .padding(.vertical, Spacing.sm)
-                    .background(Color.white)
-                    .cornerRadius(CornerRadius.lg)
+                Button {
+                    navigateToPractice = true
+                } label: {
+                    Text("Start Review")
+                        .font(.labelLG)
+                        .foregroundColor(Color.App.speaking)
+                        .padding(.horizontal, Spacing.lg)
+                        .padding(.vertical, Spacing.sm)
+                        .background(Color.white)
+                        .cornerRadius(CornerRadius.lg)
+                }
+                .buttonStyle(.plain)
             }
             .padding(Spacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -276,7 +282,7 @@ struct VocabDeckDashboardView: View {
                         .fill(Color.App.listening.opacity(0.10))
                         .frame(width: 48, height: 48)
 
-                    Image(systemName: "add_circle")
+                    Image(systemName: "plus.circle.fill")
                         .font(.system(size: 24))
                         .foregroundColor(Color.App.listening)
                 }
@@ -307,7 +313,7 @@ struct VocabDeckDashboardView: View {
                         .fill(Color.Surface.containerHigh)
                         .frame(width: 48, height: 48)
 
-                    Image(systemName: "auto_stories")
+                    Image(systemName: "books.vertical.fill")
                         .font(.system(size: 24))
                         .foregroundColor(Color.App.textSecondary)
                 }
