@@ -17,7 +17,7 @@ struct SkillCategoriesView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     ForEach(viewModel.categories) { category in
                         if viewModel.skill == .vocabulary {
-                            NavigationLink(destination: VocabDeckDashboardView()) {
+                            NavigationLink(destination: VocabModuleWrapper()) {
                                 CategoryCard(category: category)
                             }
                         } else if viewModel.skill == .speaking {
