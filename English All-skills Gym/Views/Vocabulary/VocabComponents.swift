@@ -281,19 +281,19 @@ struct VocabTabBar: View {
 
         var icon: String {
             switch self {
-            case .learn:  return "school"
-            case .review: return "style"
-            case .stats:  return "equalizer"
-            case .profile: return "person"
+            case .learn:   return "book.fill"
+            case .review:  return "text.alignleft"
+            case .stats:   return "chart.bar.fill"
+            case .profile: return "person.fill"
             }
         }
 
         var filledIcon: String {
             switch self {
-            case .learn:  return "school"
-            case .review: return "style"
-            case .stats:  return "equalizer"
-            case .profile: return "person"
+            case .learn:   return "book.fill"
+            case .review:  return "text.alignleft"
+            case .stats:   return "chart.bar.fill"
+            case .profile: return "person.fill"
             }
         }
     }
