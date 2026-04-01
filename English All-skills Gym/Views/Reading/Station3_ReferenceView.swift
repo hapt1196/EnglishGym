@@ -3,7 +3,7 @@ import SwiftUI
 // MARK: - Station 3: Reference View
 
 struct Station3_ReferenceView: View {
-    @ObservedObject var viewModel: ReadingViewModel
+    @Bindable var viewModel: ReadingViewModel
 
     var body: some View {
         VStack(spacing: 0) {

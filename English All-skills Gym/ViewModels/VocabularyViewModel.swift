@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import Combine
 import NaturalLanguage
 
 /// State enum thay thế boolean flags

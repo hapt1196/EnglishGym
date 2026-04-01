@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import SwiftData
 import Combine
@@ -11,38 +12,49 @@ enum GrammarWorkoutStep: Int, CaseIterable {
 }
 
 /// Quản lý toàn bộ luồng Workout 4 bước cho 1 Grammar Topic.
-@MainActor
-class GrammarTopicViewModel: ObservableObject {
+/// ✅ Converted: ObservableObject → @Observable (Priority 1)
+@Observable @MainActor
+final class GrammarTopicViewModel {
+
+    // MARK: - Dependencies
+
     let topic: GrammarTopic
     let deck: GrammarDeck
     private let modelContext: ModelContext
     private let progressService = ProgressTrackingService.shared
 
     // MARK: - Step tracking
-    @Published var currentStep: GrammarWorkoutStep = .theory
+
+    var currentStep: GrammarWorkoutStep = .theory
 
     // MARK: - Step 1: Error Correction
-    @Published var ecIndex: Int = 0
-    @Published var ecTappedIndex: Int? = nil
-    @Published var ecTypedReplacement: String = ""
-    @Published var ecShowResult: Bool = false
-    @Published var ecLastCorrect: Bool = false
-    @Published var ecCorrectCount: Int = 0
+
+    var ecIndex: Int = 0
+    var ecTappedIndex: Int? = nil
+    var ecTypedReplacement: String = ""
+    var ecShowResult: Bool = false
+    var ecLastCorrect: Bool = false
+    var ecCorrectCount: Int = 0
 
     // MARK: - Step 3: Transformation
-    @Published var trIndex: Int = 0
-    @Published var trInput: String = ""
-    @Published var trShowResult: Bool = false
-    @Published var trLastCorrect: Bool = false
-    @Published var trCorrectCount: Int = 0
+
+    var trIndex: Int = 0
+    var trInput: String = ""
+    var trShowResult: Bool = false
+    var trLastCorrect: Bool = false
+    var trCorrectCount: Int = 0
 
     // MARK: - Session score
-    @Published var stepScores: [Int] = [0, 0, 0, 0]
-    
-    // Session tracking
+
+    var stepScores: [Int] = [0, 0, 0, 0]
+
+    // MARK: - Private
+
     private var sessionStartTime: Date = Date()
     private var totalQuestions: Int = 0
     private var correctAnswers: Int = 0
+
+    // MARK: - Init
 
     init(topic: GrammarTopic, deck: GrammarDeck, modelContext: ModelContext) {
         self.topic = topic
@@ -51,7 +63,8 @@ class GrammarTopicViewModel: ObservableObject {
         self.sessionStartTime = Date()
     }
 
-    // MARK: - Step 0: Theory done
+    // MARK: - Step 0: Theory
+
     func completeTheory() {
         stepScores[0] = 10
         withAnimation(.easeInOut(duration: 0.35)) {
@@ -76,8 +89,7 @@ class GrammarTopicViewModel: ObservableObject {
         ecLastCorrect = correct
         if correct { ecCorrectCount += 1 }
         ecShowResult = true
-        
-        // Track
+
         totalQuestions += 1
         if correct { correctAnswers += 1 }
         progressService.logReviewEvent(
@@ -112,7 +124,7 @@ class GrammarTopicViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Step 2: Sentence Building (score set by SentenceBuildViewModel callback)
+    // MARK: - Step 2: Sentence Building
 
     func completeSentenceBuilding(correct: Int, total: Int) {
         stepScores[2] = total > 0 ? Int(Double(correct) / Double(total) * 30) : 0
@@ -134,8 +146,7 @@ class GrammarTopicViewModel: ObservableObject {
         trLastCorrect = correct
         if correct { trCorrectCount += 1 }
         trShowResult = true
-        
-        // Track
+
         totalQuestions += 1
         if correct { correctAnswers += 1 }
         progressService.logReviewEvent(
@@ -187,8 +198,7 @@ class GrammarTopicViewModel: ObservableObject {
         }
         progress.record(stepScores: stepScores)
         try? modelContext.save()
-        
-        // Ghi SkillRecord + DailyLog + UserProfile
+
         let timeSpent = Int(Date().timeIntervalSince(sessionStartTime))
         progressService.completeSession(
             modelContext: modelContext,

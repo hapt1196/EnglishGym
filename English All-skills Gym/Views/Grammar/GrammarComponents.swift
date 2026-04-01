@@ -54,7 +54,7 @@ struct GrammarStepHeader: View {
             // Progress underline
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Rectangle().fill(Color(hex: "#E5E5EA")).frame(height: 4).cornerRadius(2)
+                    Rectangle().fill(Color.App.neutralLight).frame(height: 4).cornerRadius(2)
                     let w = total > 0 ? geo.size.width * CGFloat(index + 1) / CGFloat(total) : 0
                     Rectangle().fill(color).frame(width: max(0, w), height: 4).cornerRadius(2)
                         .animation(.spring(response: 0.3), value: index)

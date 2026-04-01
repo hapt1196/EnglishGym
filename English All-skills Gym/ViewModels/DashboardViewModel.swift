@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import Combine
 
 /// ViewModel cho màn Dashboard — đọc dữ liệu tổng hợp từ SwiftData.
 @Observable

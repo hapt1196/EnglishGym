@@ -97,7 +97,7 @@ private struct BlockInputView: View {
     }
 
     private var blockColor: Color {
-        [Color.App.writing, Color(hex: "#F59E0B"), Color(hex: "#F97316")][blockIndex]
+        [Color.App.writing, Color.App.writingAmber, Color.App.writingOrange][blockIndex]
     }
 
     var body: some View {
@@ -171,10 +171,3 @@ private struct BlockInputView: View {
     }
 }
 
-// MARK: - String Extension
-
-private extension String {
-    var trimmed: String {
-        trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-}

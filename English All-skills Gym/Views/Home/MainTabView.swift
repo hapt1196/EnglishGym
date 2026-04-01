@@ -3,32 +3,60 @@ import SwiftData
 
 struct MainTabView: View {
     @Environment(\.modelContext) private var modelContext
-    @State private var selectedTab = 0
-    
+
     var body: some View {
-        TabView(selection: $selectedTab) {
-            HomeView(modelContext: modelContext)
-                .tabItem {
-                    Image(systemName: "house.fill")
-                    Text("Home")
-                }
-                .tag(0)
-            
-            DashboardView(modelContext: modelContext)
-                .tabItem {
-                    Image(systemName: "chart.bar.xaxis")
-                    Text("Dashboard")
-                }
-                .tag(1)
-            
-            Text("Settings") // Placeholder cho Settings
-                .tabItem {
-                    Image(systemName: "gearshape.fill")
-                    Text("Settings")
-                }
-                .tag(2)
+        TabView {
+            NavigationStack {
+                HomeView(modelContext: modelContext)
+            }
+            .navigationBarHidden(true)
+            .tabItem {
+                Label("Home", systemImage: "house.fill")
+            }
+
+            NavigationStack {
+                DashboardView(modelContext: modelContext)
+            }
+            .navigationBarHidden(true)
+            .tabItem {
+                Label("Dashboard", systemImage: "chart.bar.xaxis")
+            }
+
+            NavigationStack {
+                SettingsView()
+            }
+            .navigationBarHidden(true)
+            .tabItem {
+                Label("Settings", systemImage: "gearshape.fill")
+            }
         }
-        .accentColor(Color.App.speaking) // Default active color
+        .tint(Color.App.speaking)
+    }
+}
+
+// MARK: - Settings View
+
+struct SettingsView: View {
+    var body: some View {
+        ZStack {
+            Color.Surface.base.ignoresSafeArea()
+
+            VStack(spacing: Spacing.lg) {
+                Image(systemName: "gearshape.fill")
+                    .font(.system(size: 56))
+                    .foregroundColor(Color.App.textSecondary)
+
+                Text("Settings")
+                    .font(.headlineMD)
+                    .foregroundColor(Color.App.textPrimary)
+
+                Text("Cài đặt ứng dụng sẽ được cập nhật sớm.")
+                    .font(.bodyMD)
+                    .foregroundColor(Color.App.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, Spacing.xxl)
+            }
+        }
     }
 }
 

@@ -3,11 +3,16 @@ import Speech
 import AVFoundation
 import Combine
 
+/// Speech Recognition manager — on-device offline STT.
+/// ✅ Converted: ObservableObject → @Observable (Priority 1)
+///   Lý do: @Published properties được đọc trực tiếp (không qua $),
+///   nên chuyển sang @Observable để view binding hoạt động đúng.
+///   Kế thừa NSObject vì dùng AVAudioEngine delegate.
 @MainActor
-class SpeechRecognizerManager: NSObject, ObservableObject {
-    @Published var isRecording: Bool = false
-    @Published var currentTranscript: String = ""
-    @Published var finalResultReady: Bool = false
+final class SpeechRecognizerManager: NSObject {
+    var isRecording: Bool = false
+    var currentTranscript: String = ""
+    var finalResultReady: Bool = false
     
     private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?

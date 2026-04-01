@@ -3,28 +3,19 @@ import SwiftData
 
 struct VocabDeckDashboardView: View {
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.dismiss) private var dismiss
 
     @Query(sort: \FlashcardState.lastReviewDate, order: .reverse)
     private var allFlashcardStates: [FlashcardState]
 
     @Query private var userProfile: [UserProfile]
 
-    @State private var selectedTab: VocabTabBar.Tab = .learn
+    /// Drives NavigationLink to practice view
     @State private var navigateToPractice = false
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            Color.Surface.base.ignoresSafeArea()
-
-            VStack(spacing: 0) {
-                VocabNavBar(
-                    title: "Vocabulary",
-                    showBackButton: true,
-                    onBack: { dismiss() },
-                    showSettings: true,
-                    onSettings: {}
-                )
+        NavigationStack {
+            ZStack {
+                Color.Surface.base.ignoresSafeArea()
 
                 ScrollView {
                     VStack(spacing: Spacing.lg) {
@@ -34,13 +25,26 @@ struct VocabDeckDashboardView: View {
                         quickActionsSection
                     }
                     .padding(.horizontal, Spacing.lg)
-                    .padding(.top, Spacing.lg)
-                    .padding(.bottom, 100) // space for tab bar
+                    .padding(.top, 56 + Spacing.md)
+                    .padding(.bottom, 100)
+                }
+
+                // Fixed NavBar at top
+                VStack(spacing: 0) {
+                    VocabNavBar(
+                        title: "Vocabulary",
+                        showSettings: true,
+                        onSettings: {}
+                    )
+                    Spacer()
                 }
             }
             .navigationBarHidden(true)
-
-            VocabTabBar(activeTab: selectedTab, onTabSelect: { selectedTab = $0 })
+            .navigationDestination(isPresented: $navigateToPractice) {
+                if let lesson = JSONLoader.shared.getLessons(for: "vocab").first {
+                    VocabularyPracticeView(lesson: lesson, modelContext: modelContext)
+                }
+            }
         }
     }
 

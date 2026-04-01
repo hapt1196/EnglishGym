@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#0070eb",
+              "on-background": "#1a1c1f",
+              "secondary-container": "#6ffb85",
+              "on-tertiary-fixed-variant": "#6a3b00",
+              "on-surface": "#1a1c1f",
+              "secondary": "#006e28",
+              "on-surface-variant": "#414755",
+              "surface-container": "#ededf2",
+              "surface-container-low": "#f3f3f8",
+              "on-primary-fixed": "#001a41",
+              "surface-dim": "#d9dade",
+              "on-tertiary-container": "#fffbff",
+              "surface-container-lowest": "#ffffff",
+              "outline-variant": "#c1c6d7",
+              "surface-container-high": "#e8e8ed",
+              "on-primary-fixed-variant": "#004493",
+              "tertiary-fixed-dim": "#ffb874",
+              "on-tertiary": "#ffffff",
+              "error-container": "#ffdad6",
+              "primary-fixed-dim": "#adc6ff",
+              "on-primary-container": "#fefcff",
+              "inverse-primary": "#adc6ff",
+              "surface-variant": "#e2e2e7",
+              "inverse-surface": "#2e3034",
+              "secondary-fixed": "#72fe88",
+              "primary-fixed": "#d8e2ff",
+              "background": "#f9f9fe",
+              "on-tertiary-fixed": "#2d1600",
+              "tertiary": "#894d00",
+              "on-secondary-fixed": "#002107",
+              "surface-tint": "#005bc1",
+              "secondary-fixed-dim": "#53e16f",
+              "surface": "#f9f9fe",
+              "primary": "#0058bc",
+              "error": "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#ffdcbf",
+              "tertiary-container": "#ac6300",
+              "on-secondary-fixed-variant": "#00531c",
+              "surface-bright": "#f9f9fe",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#00732a",
+              "outline": "#717786",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "inverse-on-surface": "#f0f0f5",
+              "surface-container-highest": "#e2e2e7"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32">
+<!-- Top Navigation Bar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9fe]/80 backdrop-blur-xl">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="User profile avatar illustration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxZzq7H3HxLKF-kgoXb2RzyXfeMR7m9g9hASqqatygJMkMQn9X0ceyS7a-2xrXqEJ9OTGCA-DKmQXyOQURVLOJ3AGFbNA6cWQ9FIhUSZD1q3MtgZTAu9kHsj1kSd6Bq2uTOnHHwIsa82uP8YmwpDp55Nhu467T__i_D1bmTciMyTfzevPaUFmApUajbI0I6w-GmvBbIru0Et764I07aQnUfvwDZnqcdxwoQCqobmOdVqzYr7C8ebuTr3vUIJpsDIv42tF9gABPGtgb"/>
+</div>
+<h1 class="font-['Inter'] font-bold text-2xl tracking-tight text-[#1a1c1f]">Vocabulary</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:opacity-70 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto">
+<!-- Progress Indicator -->
+<div class="mb-10">
+<div class="flex justify-between items-end mb-3">
+<span class="text-xs font-bold uppercase tracking-widest text-primary">Step 3 of 12</span>
+<span class="text-xs font-semibold text-on-surface-variant">Muscle Memory</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-1/4"></div>
+</div>
+</div>
+<!-- Vocabulary Card: Editorial Layout -->
+<section class="space-y-8">
+<!-- The Definition Block -->
+<div class="relative">
+<span class="inline-block px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-[10px] font-bold uppercase tracking-wider mb-4">Adjective</span>
+<h2 class="text-3xl font-headline font-extrabold tracking-tight text-on-surface mb-2 leading-tight">
+                    showing kindness and goodwill
+                </h2>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+<span class="text-sm italic">Focus on the spelling: notice the 'v' and 'o' positions.</span>
+</div>
+</div>
+<!-- The Context/Example Block -->
+<div class="bg-surface-container-low rounded-2xl p-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" data-icon="format_quote">format_quote</span>
+</div>
+<p class="text-xl md:text-2xl font-medium leading-relaxed text-on-surface relative z-10">
+                    "The <span class="inline-block min-w-[140px] border-b-2 border-primary/30 text-primary">_______</span> king was loved by all."
+                </p>
+</div>
+<!-- The Input/Interaction Block -->
+<div class="space-y-6">
+<div class="relative group">
+<input autofocus="" class="w-full bg-surface-container-lowest border-none rounded-2xl p-6 text-xl font-headline focus:ring-4 focus:ring-primary/10 transition-all outline-none text-on-surface placeholder:text-outline-variant shadow-sm" placeholder="Type the word here..." type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-colors active:scale-90">
+<span class="material-symbols-outlined" data-icon="help" title="Hint">help</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="flex-1 bg-primary text-on-primary h-16 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-primary/20 hover:opacity-90 active:scale-95 transition-all">
+                        Check
+                        <span class="material-symbols-outlined" data-icon="done_all">done_all</span>
+</button>
+<button class="bg-surface-container-highest text-on-surface h-16 px-8 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 hover:bg-surface-dim active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+                        Listen
+                    </button>
+</div>
+</div>
+<!-- Stat Cluster / Context Detail (Asymmetric Bento Style) -->
+<div class="grid grid-cols-2 gap-4 mt-12">
+<div class="bg-surface-container-low p-5 rounded-2xl">
+<span class="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Word Root</span>
+<p class="text-on-surface font-semibold italic text-sm">bene- (good)</p>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl">
+<span class="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Mastery</span>
+<div class="flex items-center gap-2">
+<div class="flex gap-1">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-high"></div>
+</div>
+<span class="text-xs font-bold text-on-surface">66%</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-2 bg-[#f9f9fe]/80 backdrop-blur-xl border-t border-[#1a1c1f]/10 z-50 shadow-[0_-12px_32px_rgba(26,28,31,0.06)] rounded-t-[24px]">
+<a class="flex flex-col items-center justify-center text-[#0058bc] bg-blue-50 rounded-2xl px-4 py-2 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:bg-slate-100 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1">Review</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:bg-slate-100 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="equalizer">equalizer</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:bg-slate-100 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

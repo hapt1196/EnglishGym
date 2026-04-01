@@ -3,129 +3,182 @@ import SwiftData
 
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
-    @StateObject private var viewModel: HomeViewModel
-    
-    // Layout 2 columns
+    @State private var viewModel: HomeViewModel
+
     let columns = [
-        GridItem(.flexible(), spacing: 16),
-        GridItem(.flexible(), spacing: 16)
+        GridItem(.flexible(), spacing: Spacing.md),
+        GridItem(.flexible(), spacing: Spacing.md)
     ]
-    
+
     init(modelContext: ModelContext) {
-        _viewModel = StateObject(wrappedValue: HomeViewModel(modelContext: modelContext))
+        _viewModel = State(initialValue: HomeViewModel(modelContext: modelContext))
     }
-    
+
     var body: some View {
-        NavigationStack {
-            ZStack {
-                Color.App.background.ignoresSafeArea()
-                
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
-                        
-                        // Header
-                        HStack {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(Date().formatted(.dateTime.weekday(.wide).month().day()))
-                                    .font(.subheadline)
-                                    .fontWeight(.medium)
-                                    .foregroundColor(Color.App.textSecondary)
-                                
-                                Text("English Gym")
-                                    .font(.system(size: 34, weight: .heavy, design: .default))
-                                    .foregroundColor(Color.App.textPrimary)
-                            }
-                            
-                            Spacer()
-                            
-                            // Live Stats
-                            HStack(spacing: 12) {
-                                // Streak
-                                HStack(spacing: 4) {
-                                    Text("🔥")
-                                        .font(.system(size: 16))
-                                    Text("\(viewModel.currentStreak)")
-                                        .font(.system(size: 16, weight: .heavy))
-                                        .foregroundColor(Color.App.grammar)
-                                }
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(Color.App.grammar.opacity(0.1))
-                                .cornerRadius(12)
-                                
-                                // Level Badge
-                                HStack(spacing: 4) {
-                                    Text("⚡")
-                                        .font(.system(size: 16))
-                                    Text("Lv.\(viewModel.currentLevel)")
-                                        .font(.system(size: 16, weight: .heavy))
-                                        .foregroundColor(Color.App.speaking)
-                                }
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(Color.App.speaking.opacity(0.1))
-                                .cornerRadius(12)
-                            }
-                        }
-                        .padding(.top, 10)
-                        
-                        // Daily Goal Card
-                        HStack(spacing: 20) {
-                            // Progress Ring
-                            ZStack {
-                                Circle()
-                                    .stroke(Color.App.background, lineWidth: 8)
-                                
-                                Circle()
-                                    .trim(from: 0, to: viewModel.dailyGoalProgress)
-                                    .stroke(Color.App.listening, style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                                    .rotationEffect(.degrees(-90))
-                                
-                                Text("\(Int(viewModel.dailyGoalProgress * 100))%")
-                                    .font(.system(size: 15, weight: .heavy))
-                            }
-                            .frame(width: 60, height: 60)
-                            
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("Daily Goal")
-                                    .font(.system(size: 19, weight: .bold))
-                                
-                                Text("\(viewModel.trainedMinutesToday) mins trained today.\nKeep going strong!")
-                                    .font(.system(size: 15))
-                                    .foregroundColor(Color.App.textSecondary)
-                                    .lineLimit(2)
-                            }
-                            Spacer()
-                        }
-                        .padding(22)
-                        .background(Color.App.surface)
-                        .cornerRadius(24)
-                        .shadow(color: Color.black.opacity(0.04), radius: 12, x: 0, y: 8)
-                        
-                        // Skills Grid
-                        Text("6 Core Skills")
-                            .font(.system(size: 22, weight: .bold))
-                            .padding(.bottom, -6)
-                        
-                        LazyVGrid(columns: columns, spacing: 16) {
-                            SkillCard(title: "Speaking", subtitle: "STT Match", iconName: "mic.fill", color: Color.App.speaking, skill: .speaking)
-                            SkillCard(title: "Listening", subtitle: "Dictation", iconName: "headphones", color: Color.App.listening, skill: .listening)
-                            SkillCard(title: "Reading", subtitle: "Tap Lookup", iconName: "book.fill", color: Color.App.reading, skill: .reading)
-                            SkillCard(title: "Writing", subtitle: "Drag & Drop", iconName: "pencil", color: Color.App.writing, skill: .writing)
-                            SkillCard(title: "Grammar", subtitle: "Patterns", iconName: "puzzlepiece.fill", color: Color.App.grammar, skill: .grammar)
-                            SkillCard(title: "Vocabulary", subtitle: "SRS SM-2", iconName: "star.fill", color: Color.App.vocabulary, skill: .vocabulary)
-                        }
-                    }
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, 100)
-                }
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: Spacing.xl) {
+                headerSection
+                    .padding(.top, Spacing.md)
+                dailyGoalCard
+                skillsSection
+                recentActivitySection
+            }
+            .padding(.horizontal, Spacing.lg)
+        }
+        .background(Color.Surface.base.ignoresSafeArea())
+        .onAppear { viewModel.fetchDailyProgress() }
+    }
+
+    // MARK: - Header Section
+
+    private var headerSection: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(Date().formatted(.dateTime.weekday(.wide).month().day()))
+                    .font(.labelMD)
+                    .foregroundColor(Color.App.textSecondary)
+
+                Text("English Gym")
+                    .font(.displayLG)
+                    .foregroundColor(Color.App.textPrimary)
+            }
+
+            Spacer()
+
+            HStack(spacing: Spacing.sm) {
+                statPill(icon: "flame.fill", value: "\(viewModel.currentStreak)", color: Color.App.grammar)
+                statPill(icon: "bolt.fill", value: "Lv.\(viewModel.currentLevel)", color: Color.App.speaking)
             }
         }
-        .onAppear {
-            viewModel.fetchDailyProgress()
+    }
+
+    private func statPill(icon: String, value: String, color: Color) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: icon)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundColor(color)
+
+            Text(value)
+                .font(.labelMD)
+                .foregroundColor(Color.App.textPrimary)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(color.opacity(0.10))
+        .cornerRadius(CornerRadius.md)
+    }
+
+    // MARK: - Daily Goal Card
+
+    private var dailyGoalCard: some View {
+        HStack(spacing: Spacing.lg) {
+            ZStack {
+                Circle()
+                    .stroke(Color.Surface.containerLow, lineWidth: 8)
+
+                Circle()
+                    .trim(from: 0, to: viewModel.dailyGoalProgress)
+                    .stroke(
+                        LinearGradient(
+                            colors: [Color.App.speaking, Color.App.listening],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        style: StrokeStyle(lineWidth: 8, lineCap: .round)
+                    )
+                    .rotationEffect(.degrees(-90))
+                    .animation(.spring(), value: viewModel.dailyGoalProgress)
+
+                Text("\(Int(viewModel.dailyGoalProgress * 100))%")
+                    .font(.titleMD)
+                    .foregroundColor(Color.App.textPrimary)
+            }
+            .frame(width: 72, height: 72)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Daily Goal")
+                    .font(.titleMD)
+                    .foregroundColor(Color.App.textPrimary)
+
+                Text("\(viewModel.trainedMinutesToday) mins trained today.\nKeep going strong!")
+                    .font(.bodyMD)
+                    .foregroundColor(Color.App.textSecondary)
+                    .lineLimit(2)
+            }
+
+            Spacer()
+        }
+        .cardStyle()
+    }
+
+    // MARK: - Skills Grid
+
+    private var skillsSection: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            Text("6 Core Skills")
+                .font(.titleLG)
+                .foregroundColor(Color.App.textPrimary)
+
+            LazyVGrid(columns: columns, spacing: Spacing.md) {
+                SkillCard(title: "Speaking", subtitle: "STT Match", iconName: "mic.fill", color: Color.App.speaking, skill: .speaking)
+                SkillCard(title: "Listening", subtitle: "Dictation", iconName: "headphones", color: Color.App.listening, skill: .listening)
+                SkillCard(title: "Reading", subtitle: "Tap Lookup", iconName: "book.fill", color: Color.App.reading, skill: .reading)
+                SkillCard(title: "Writing", subtitle: "Drag & Drop", iconName: "pencil", color: Color.App.writing, skill: .writing)
+                SkillCard(title: "Grammar", subtitle: "Patterns", iconName: "puzzlepiece.fill", color: Color.App.grammar, skill: .grammar)
+                SkillCard(title: "Vocabulary", subtitle: "SRS SM-2", iconName: "star.fill", color: Color.App.vocabulary, skill: .vocabulary)
+            }
         }
     }
+
+    // MARK: - Recent Activity Section
+
+    private var recentActivitySection: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            Text("Weekly Milestone")
+                .font(.titleLG)
+                .foregroundColor(Color.App.textPrimary)
+
+            weeklyProgressCard
+        }
+    }
+
+    private var weeklyProgressCard: some View {
+        VStack(spacing: Spacing.md) {
+            HStack(spacing: 0) {
+                ForEach(0..<7, id: \.self) { index in
+                    let days = ["M", "T", "W", "T", "F", "S", "S"]
+                    let day = days[index]
+                    VStack(spacing: 4) {
+                        RoundedRectangle(cornerRadius: 4)
+                            .fill(day == "W" ? Color.App.speaking : Color.Surface.containerLow)
+                            .frame(width: 28, height: day == "W" ? 40 : 20)
+
+                        Text(day)
+                            .font(.labelSM)
+                            .foregroundColor(Color.App.textSecondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+
+            HStack {
+                Image(systemName: "flame.fill")
+                    .foregroundColor(Color.App.grammar)
+
+                Text("You're on fire! 3 sessions more to hit your goal.")
+                    .font(.bodySM)
+                    .foregroundColor(Color.App.textSecondary)
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.App.speakingContainer)
+            .cornerRadius(CornerRadius.md)
+        }
+        .cardStyle()
+    }
 }
+
+// MARK: - Skill Card (no AnyView)
 
 struct SkillCard: View {
     let title: String
@@ -135,48 +188,65 @@ struct SkillCard: View {
     let skill: SkillType
 
     var body: some View {
-        cardContent
+        Group {
+            if skill == .listening {
+                NavigationLink(destination: ListeningModuleEntryView()) {
+                    cardContent
+                }
+            } else {
+                NavigationLink(destination: SkillCategoriesView(skill: skill)) {
+                    cardContent
+                }
+            }
+        }
+        .buttonStyle(.plain)
     }
 
-    @ViewBuilder
     private var cardContent: some View {
-        let destination: AnyView = {
-            if skill == .listening {
-                return AnyView(ListeningModuleEntryView())
-            } else {
-                return AnyView(SkillCategoriesView(skill: skill))
-            }
-        }()
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            ZStack {
+                Circle()
+                    .fill(color.opacity(0.10))
+                    .frame(width: 48, height: 48)
 
-        NavigationLink(destination: destination) {
-            VStack(alignment: .leading, spacing: 16) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 14)
+                Image(systemName: iconName)
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundColor(color)
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.titleMD)
+                    .foregroundColor(Color.App.textPrimary)
+
+                Text(subtitle)
+                    .font(.bodySM)
+                    .foregroundColor(Color.App.textSecondary)
+            }
+
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(Color.Surface.containerLow)
+                        .frame(height: 4)
+
+                    RoundedRectangle(cornerRadius: 2)
                         .fill(color)
-                        .frame(width: 48, height: 48)
-                        .shadow(color: color.opacity(0.3), radius: 8, x: 0, y: 4)
-
-                    Image(systemName: iconName)
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundColor(.white)
-                }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(Color.App.textPrimary)
-
-                    Text(subtitle)
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundColor(Color.App.textSecondary)
+                        .frame(width: geo.size.width * 0.7, height: 4)
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(20)
-            .background(Color.App.surface)
-            .cornerRadius(24)
-            .shadow(color: Color.black.opacity(0.03), radius: 10, x: 0, y: 4)
+            .frame(height: 4)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Spacing.lg)
+        .background(Color.App.surface)
+        .cornerRadius(CornerRadius.xl)
+        .shadow(
+            color: AppShadow.card.color,
+            radius: AppShadow.card.radius,
+            x: AppShadow.card.x,
+            y: AppShadow.card.y
+        )
     }
 }
 

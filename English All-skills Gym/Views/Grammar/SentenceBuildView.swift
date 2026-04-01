@@ -1,11 +1,11 @@
 import SwiftUI
 
 struct SentenceBuildView: View {
-    @StateObject var vm: SentenceBuildViewModel
+    @State var vm: SentenceBuildViewModel
     private let onDone: (Int, Int) -> Void
 
     init(exercises: [SentenceBuildingExercise], onDone: @escaping (Int, Int) -> Void) {
-        _vm = StateObject(wrappedValue: SentenceBuildViewModel(exercises: exercises))
+        _vm = State(initialValue: SentenceBuildViewModel(exercises: exercises))
         self.onDone = onDone
     }
 

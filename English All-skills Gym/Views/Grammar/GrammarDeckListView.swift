@@ -3,7 +3,7 @@ import SwiftData
 
 struct GrammarDeckListView: View {
     @Environment(\.modelContext) private var modelContext
-    @StateObject private var viewModel = GrammarDeckViewModel()
+    @State private var viewModel = GrammarDeckViewModel()
 
     var body: some View {
         ZStack {

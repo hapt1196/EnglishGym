@@ -27,10 +27,14 @@ class JSONLoader {
         }
     }
     
-    /// Lấy danh sách lesson theo kỹ năng (ví dụ: category)
+    /// Lấy danh sách lesson theo kỹ năng (ví dụ: "vocab" → "vocab_01")
     func getLessons(for skillPrefix: String) -> [Lesson] {
         let all = loadLessons()
-        return all.filter { $0.id.hasPrefix(skillPrefix) }
+        return all.filter { lesson in
+            // Match by category field OR by id prefix
+            lesson.category.lowercased().contains(skillPrefix.lowercased())
+            || lesson.id.lowercased().hasPrefix(skillPrefix.lowercased())
+        }
     }
 
     /// Đọc danh sách bài Listening

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Speaking Practice - Stage 4</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#ac6300",
+              "surface-tint": "#005bc1",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "surface-dim": "#d9dade",
+              "primary-container": "#0070eb",
+              "on-surface": "#1a1c1f",
+              "primary-fixed": "#d8e2ff",
+              "on-secondary-container": "#00732a",
+              "inverse-primary": "#adc6ff",
+              "secondary-fixed": "#72fe88",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#2d1600",
+              "on-secondary-fixed-variant": "#00531c",
+              "background": "#f9f9fe",
+              "tertiary-fixed": "#ffdcbf",
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#f0f0f5",
+              "surface-container-highest": "#e2e2e7",
+              "secondary": "#006e28",
+              "inverse-surface": "#2e3034",
+              "surface-bright": "#f9f9fe",
+              "surface": "#f9f9fe",
+              "on-primary-fixed-variant": "#004493",
+              "outline-variant": "#c1c6d7",
+              "secondary-container": "#6ffb85",
+              "primary-fixed-dim": "#adc6ff",
+              "on-tertiary-container": "#fffbff",
+              "surface-container": "#ededf2",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#002107",
+              "surface-variant": "#e2e2e7",
+              "on-primary-container": "#fefcff",
+              "surface-container-high": "#e8e8ed",
+              "on-surface-variant": "#414755",
+              "primary": "#0058bc",
+              "tertiary-fixed-dim": "#ffb874",
+              "on-tertiary-fixed-variant": "#6a3b00",
+              "secondary-fixed-dim": "#53e16f",
+              "surface-container-low": "#f3f3f8",
+              "tertiary": "#894d00",
+              "on-primary-fixed": "#001a41",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-background": "#1a1c1f",
+              "error": "#ba1a1a",
+              "outline": "#717786"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .recording-pulse {
+            box-shadow: 0 0 0 0 rgba(0, 88, 188, 0.4);
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(0, 88, 188, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(0, 88, 188, 0); }
+            100% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(0, 88, 188, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-white">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9fe]/80 backdrop-blur-xl shadow-[0_12px_32px_rgba(26,28,31,0.06)]">
+<div class="flex items-center justify-between px-5 h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#f3f3f8] transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[#1a1c1f]">close</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<h1 class="font-headline font-bold tracking-tight text-[1.25rem] text-[#1a1c1f]">Speaking Practice</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[0.75rem] font-bold uppercase tracking-widest text-primary">Stage 4/4</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#f3f3f8] transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[#1a1c1f]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Global Progress Bar -->
+<div class="w-full h-1 bg-surface-container">
+<div class="h-full bg-primary w-[100%] transition-all duration-500"></div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-screen-md mx-auto min-h-screen flex flex-col">
+<!-- Instructional Content -->
+<section class="mt-8 mb-12">
+<div class="inline-flex items-center px-3 py-1 bg-primary-container text-white rounded-full mb-6">
+<span class="text-[0.65rem] font-bold uppercase tracking-widest">Final Challenge</span>
+</div>
+<h2 class="text-[2rem] font-headline font-bold leading-tight mb-4 text-on-surface">
+                Describe your favorite movie and why you like it.
+            </h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                Try to speak for at least 90 seconds. Include details about the characters, the central plot, and why the ending resonated with you.
+            </p>
+</section>
+<!-- Dynamic Timer & Wave Visualizer Card -->
+<div class="surface-container-lowest rounded-[24px] p-8 mb-10 shadow-[0_12px_32px_rgba(26,28,31,0.04)] flex flex-col items-center">
+<!-- Timer Display -->
+<div class="flex flex-col items-center mb-10">
+<div class="text-[3.5rem] font-headline font-bold tracking-tighter tabular-nums text-primary leading-none">
+                    1:20 <span class="text-surface-container-highest">/ 2:00</span>
+</div>
+<div class="text-[0.75rem] font-bold uppercase tracking-widest text-on-surface-variant mt-2">Remaining Time</div>
+</div>
+<!-- Visualizer Container -->
+<div class="w-full h-24 flex items-center justify-center gap-1 mb-10 overflow-hidden">
+<!-- Artificial Waveform -->
+<div class="w-1.5 bg-primary h-4 rounded-full opacity-30"></div>
+<div class="w-1.5 bg-primary h-8 rounded-full opacity-40"></div>
+<div class="w-1.5 bg-primary h-14 rounded-full opacity-60"></div>
+<div class="w-1.5 bg-primary h-20 rounded-full opacity-80"></div>
+<div class="w-1.5 bg-primary h-24 rounded-full"></div>
+<div class="w-1.5 bg-primary h-18 rounded-full opacity-80"></div>
+<div class="w-1.5 bg-primary h-10 rounded-full opacity-50"></div>
+<div class="w-1.5 bg-primary h-16 rounded-full opacity-70"></div>
+<div class="w-1.5 bg-primary h-22 rounded-full"></div>
+<div class="w-1.5 bg-primary h-12 rounded-full opacity-60"></div>
+<div class="w-1.5 bg-primary h-6 rounded-full opacity-30"></div>
+</div>
+<!-- Interaction Button -->
+<button class="group relative flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/20 rounded-full recording-pulse"></div>
+<div class="relative w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-[0_8px_24px_rgba(0,88,188,0.3)] active:scale-90 transition-all">
+<span class="material-symbols-outlined text-white text-[2.5rem]" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+</button>
+<span class="mt-4 text-[0.875rem] font-medium text-on-surface-variant">Tap to stop recording</span>
+</div>
+<!-- Keyword Spotting - Bento Style -->
+<section class="mb-12">
+<h3 class="text-[1.125rem] font-bold mb-6 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">analytics</span>
+                Live Keyword Spotting
+            </h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<!-- Mentioned Keyword -->
+<div class="bg-secondary-container/20 p-4 rounded-xl border border-secondary/10 flex items-center justify-between">
+<div>
+<span class="block text-[0.65rem] font-bold uppercase tracking-widest text-on-secondary-container/70 mb-1">Requirement</span>
+<span class="font-bold text-on-secondary-container">characters</span>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Active/Scanning Keyword -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-primary/20 flex items-center justify-between animate-pulse">
+<div>
+<span class="block text-[0.65rem] font-bold uppercase tracking-widest text-primary/70 mb-1">Scanning</span>
+<span class="font-bold text-on-surface">plot</span>
+</div>
+<span class="material-symbols-outlined text-primary/40">radio_button_checked</span>
+</div>
+<!-- Not Mentioned Yet -->
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center justify-between opacity-50">
+<div>
+<span class="block text-[0.65rem] font-bold uppercase tracking-widest text-on-surface-variant/70 mb-1">Pending</span>
+<span class="font-bold text-on-surface-variant">ending</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30">circle</span>
+</div>
+</div>
+</section>
+<!-- Task Specific Tip -->
+<div class="bg-tertiary-fixed p-6 rounded-[24px] flex gap-4">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-[2rem]">lightbulb</span>
+<div>
+<h4 class="font-bold text-on-tertiary-fixed text-lg">Pro Tip: Use Transitions</h4>
+<p class="text-on-tertiary-fixed-variant mt-1 leading-relaxed">
+                    Connecting words like "furthermore," "nevertheless," or "consequently" will significantly boost your score in Stage 4.
+                </p>
+</div>
+</div>
+</main>
+<!-- Navigation Shell (Suppressed on focused journey, but here as per request for destination context) -->
+<!-- Determined active: "Practice" as it is the current intent -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-[#f9f9fe]/80 backdrop-blur-xl border-t border-[#1a1c1f]/10 shadow-[0_-8px_24px_rgba(0,0,0,0.04)] flex justify-around items-center px-4 pb-8 pt-3">
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-[#f3f3f8] transition-all rounded-[24px]">
+<span class="material-symbols-outlined mb-1">school</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[0.75rem] font-medium">Learn</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#0058bc] text-white rounded-[24px] px-6 py-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[0.75rem] font-medium">Practice</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-[#f3f3f8] transition-all rounded-[24px]">
+<span class="material-symbols-outlined mb-1">leaderboard</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[0.75rem] font-medium">Stats</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-[#f3f3f8] transition-all rounded-[24px]">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[0.75rem] font-medium">Profile</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LingoGym Pro - Speaking Practice</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#ac6300",
+              "surface-tint": "#005bc1",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "surface-dim": "#d9dade",
+              "primary-container": "#0070eb",
+              "on-surface": "#1a1c1f",
+              "primary-fixed": "#d8e2ff",
+              "on-secondary-container": "#00732a",
+              "inverse-primary": "#adc6ff",
+              "secondary-fixed": "#72fe88",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#2d1600",
+              "on-secondary-fixed-variant": "#00531c",
+              "background": "#f9f9fe",
+              "tertiary-fixed": "#ffdcbf",
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#f0f0f5",
+              "surface-container-highest": "#e2e2e7",
+              "secondary": "#006e28",
+              "inverse-surface": "#2e3034",
+              "surface-bright": "#f9f9fe",
+              "surface": "#f9f9fe",
+              "on-primary-fixed-variant": "#004493",
+              "outline-variant": "#c1c6d7",
+              "secondary-container": "#6ffb85",
+              "primary-fixed-dim": "#adc6ff",
+              "on-tertiary-container": "#fffbff",
+              "surface-container": "#ededf2",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#002107",
+              "surface-variant": "#e2e2e7",
+              "on-primary-container": "#fefcff",
+              "surface-container-high": "#e8e8ed",
+              "on-surface-variant": "#414755",
+              "primary": "#0058bc",
+              "tertiary-fixed-dim": "#ffb874",
+              "on-tertiary-fixed-variant": "#6a3b00",
+              "secondary-fixed-dim": "#53e16f",
+              "surface-container-low": "#f3f3f8",
+              "tertiary": "#894d00",
+              "on-primary-fixed": "#001a41",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-background": "#1a1c1f",
+              "error": "#ba1a1a",
+              "outline": "#717786"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .font-fill {
+        font-variation-settings: 'FILL' 1;
+      }
+      .karaoke-active {
+        color: #006e28;
+        transition: color 0.3s ease;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9fe]/80 backdrop-blur-xl shadow-[0_12px_32px_rgba(26,28,31,0.06)]">
+<div class="flex items-center justify-between px-5 h-16 w-full max-w-screen-xl mx-auto">
+<button class="active:scale-95 transition-transform hover:bg-[#f3f3f8] p-2 rounded-full">
+<span class="material-symbols-outlined text-[#1a1c1f]">close</span>
+</button>
+<h1 class="font-['Inter'] font-bold tracking-tight text-[1.25rem] text-[#1a1c1f]">Speaking Practice</h1>
+<button class="active:scale-95 transition-transform hover:bg-[#f3f3f8] p-2 rounded-full">
+<span class="material-symbols-outlined text-[#1a1c1f]">more_vert</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-screen-md mx-auto min-h-screen flex flex-col">
+<!-- Progress Bar Section -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-4 px-1">
+<div class="flex flex-col">
+<span class="text-[0.75rem] font-bold uppercase tracking-widest text-primary mb-1">Current Module</span>
+<h2 class="text-xl font-bold tracking-tight">Stage 1: Word Mastery</h2>
+</div>
+<span class="text-[0.75rem] font-bold text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full">1 / 4</span>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<div class="h-2 rounded-full bg-primary relative overflow-hidden">
+<div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+</div>
+<div class="h-2 rounded-full bg-surface-container-highest"></div>
+<div class="h-2 rounded-full bg-surface-container-highest"></div>
+<div class="h-2 rounded-full bg-surface-container-highest"></div>
+</div>
+<div class="flex justify-between mt-3 px-1">
+<span class="text-[0.65rem] font-bold uppercase tracking-tighter text-primary">Words</span>
+<span class="text-[0.65rem] font-medium uppercase tracking-tighter text-outline">Chunks</span>
+<span class="text-[0.65rem] font-medium uppercase tracking-tighter text-outline">Sentences</span>
+<span class="text-[0.65rem] font-medium uppercase tracking-tighter text-outline">Monologue</span>
+</div>
+</section>
+<!-- Main Interaction Area (The Canvas) -->
+<section class="flex-grow flex flex-col items-center justify-center space-y-12">
+<!-- Word Display Card -->
+<div class="w-full bg-surface-container-lowest rounded-[32px] p-12 flex flex-col items-center justify-center text-center shadow-[0_12px_32px_rgba(26,28,31,0.04)] relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="mb-4">
+<span class="text-tertiary font-medium tracking-[0.2em] text-[1.125rem]">/bɪˈnevələnt/</span>
+</div>
+<div class="flex items-center gap-6 mb-8">
+<h3 class="font-extrabold tracking-tighter text-on-surface leading-none text-[3.5rem] md:text-[4.75rem]">
+<span class="karaoke-active">Bene</span><span class="text-on-surface/20">volent</span>
+</h3>
+<button class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center text-white active:scale-90 transition-all shadow-lg hover:shadow-primary/20">
+<span class="material-symbols-outlined font-fill text-[1.75rem]">volume_up</span>
+</button>
+</div>
+<div class="max-w-xs mx-auto">
+<p class="text-on-surface-variant text-[1rem] leading-relaxed">
+                        Well-meaning and kindly; serving a charitable rather than a profit-making purpose.
+                    </p>
+</div>
+</div>
+<!-- Feedback Indicator -->
+<div class="flex flex-col items-center space-y-4">
+<div class="flex gap-2 items-center text-secondary font-bold tracking-tight">
+<span class="material-symbols-outlined font-fill text-[1.25rem]">check_circle</span>
+<span class="uppercase tracking-widest text-[0.75rem]">Perfect Syllable Match</span>
+</div>
+<div class="w-48 h-[1px] bg-gradient-to-r from-transparent via-outline-variant/30 to-transparent"></div>
+</div>
+</section>
+<!-- Recording Interface -->
+<section class="fixed bottom-0 left-0 w-full px-6 pb-12 pt-6 bg-gradient-to-t from-background via-background to-transparent pointer-events-none">
+<div class="max-w-screen-md mx-auto flex flex-col items-center pointer-events-auto">
+<div class="mb-6 bg-surface-container-low px-4 py-2 rounded-full border border-white/40 shadow-sm">
+<span class="text-[0.75rem] font-bold text-on-surface-variant">Tap to start recording</span>
+</div>
+<button class="group relative w-24 h-24 flex items-center justify-center transition-all duration-500 active:scale-90">
+<!-- Pulsing animation layers -->
+<div class="absolute inset-0 rounded-full bg-primary/20 animate-ping opacity-75"></div>
+<div class="absolute inset-2 rounded-full bg-primary/30 animate-pulse"></div>
+<!-- Main button circle -->
+<div class="relative w-20 h-20 rounded-full bg-primary shadow-[0_16px_32px_rgba(0,88,188,0.3)] flex items-center justify-center text-white group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[2.5rem] font-fill">mic</span>
+</div>
+</button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Contextually Suppressed on specific task screen, but included for completeness if needed in shell) -->
+<!-- Suppressed per rule: "Task-Focused: Any sub-page featuring a 'Close' or 'Back' action implies a temporary departure from main navigation flow." -->
+</body></html>

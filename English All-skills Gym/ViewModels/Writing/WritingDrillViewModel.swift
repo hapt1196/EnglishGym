@@ -1,4 +1,6 @@
 import SwiftUI
+import SwiftData
+import Combine
 
 // MARK: - Writing Drill ViewModel
 
@@ -253,9 +255,4 @@ final class WritingDrillViewModel {
 }
 
 // MARK: - String Extension
-
-private extension String {
-    var trimmed: String {
-        trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-}
+// ✅ `trimmed` đã được tách ra Utils/Shared/String+Trimmed.swift

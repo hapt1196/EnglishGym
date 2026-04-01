@@ -4,7 +4,7 @@ import SwiftData
 // MARK: - Station 1: Scanning View
 
 struct Station1_ScanningView: View {
-    @ObservedObject var viewModel: ReadingViewModel
+    @Bindable var viewModel: ReadingViewModel
     @Environment(\.modelContext) private var modelContext
 
     var body: some View {

@@ -123,11 +123,10 @@ struct VocabFlipCardStepView: View {
                                 Text("Know")
                                     .font(.labelLG)
                             }
-                            .foregroundColor(Color.App.listening)
+                            .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, Spacing.md)
                             .background(Color.App.listening)
-                            .foregroundColor(.white)
                             .cornerRadius(CornerRadius.lg)
                         }
                         .buttonStyle(ScaleButtonStyle())

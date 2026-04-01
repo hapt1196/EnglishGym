@@ -1,44 +1,48 @@
 import Foundation
+import SwiftUI
 import SwiftData
 import Combine
 
 // MARK: - Reading ViewModel
 
-@MainActor
-class ReadingViewModel: ObservableObject {
-    // MARK: - Published Properties
+/// Quản lý luồng 4 trạm (Scanning → Skimming → Reference → Comprehension).
+/// ✅ Converted: ObservableObject → @Observable (Priority 1 miss, fixed here)
+@Observable @MainActor
+final class ReadingViewModel {
 
-    @Published var currentArticle: ReadingArticle?
-    @Published var currentStation: Int = 0 // 0-3 for 4 stations
-    @Published var isLoading = false
+    // MARK: - Published State
 
-    // Scanning station
-    @Published var scanningTask: ReadingTask?
-    @Published var scanningParagraph: ReadingParagraph?
-    @Published var selectedRange: Range<String.Index>?
-    @Published var isScanningAnswerRevealed = false
+    var currentArticle: ReadingArticle?
+    var currentStation: Int = 0
+    var isLoading = false
 
-    // Skimming station
-    @Published var skimmingTasks: [ReadingTask] = []
-    @Published var currentSkimmingIndex = 0
+    // Scanning
+    var scanningTask: ReadingTask?
+    var scanningParagraph: ReadingParagraph?
+    var selectedRange: Range<String.Index>?
+    var isScanningAnswerRevealed = false
 
-    // Reference station
-    @Published var referenceTask: ReadingTask?
-    @Published var referenceParagraph: ReadingParagraph?
-    @Published var selectedReferenceOption: String?
+    // Skimming
+    var skimmingTasks: [ReadingTask] = []
+    var currentSkimmingIndex = 0
 
-    // Comprehension station
-    @Published var comprehensionTasks: [ReadingTask] = []
-    @Published var currentComprehensionIndex = 0
+    // Reference
+    var referenceTask: ReadingTask?
+    var referenceParagraph: ReadingParagraph?
+    var selectedReferenceOption: String?
 
-    // Score tracking
-    @Published var stationScores: [Int: Int] = [:] // station -> score
+    // Comprehension
+    var comprehensionTasks: [ReadingTask] = []
+    var currentComprehensionIndex = 0
 
-    // MARK: - Private Properties
+    // Score
+    var stationScores: [Int: Int] = [:]
+
+    // MARK: - Private
 
     private let modelContext: ModelContext
 
-    // MARK: - Initialization
+    // MARK: - Init
 
     init(modelContext: ModelContext) {
         self.modelContext = modelContext
@@ -49,14 +53,8 @@ class ReadingViewModel: ObservableObject {
     func loadArticle(_ article: ReadingArticle) {
         currentArticle = article
         currentStation = 0
-
-        // Reset state
         resetStationState()
-
-        // Update last accessed
         article.lastAccessedAt = Date()
-
-        // Load first station
         loadStation(0)
     }
 
@@ -65,20 +63,14 @@ class ReadingViewModel: ObservableObject {
     func loadStation(_ station: Int) {
         resetStationState()
         currentStation = station
-
         guard let article = currentArticle else { return }
 
         switch station {
-        case 0: // Scanning
-            loadScanningTask(from: article)
-        case 1: // Skimming
-            loadSkimmingTasks(from: article)
-        case 2: // Reference
-            loadReferenceTask(from: article)
-        case 3: // Comprehension
-            loadComprehensionTasks(from: article)
-        default:
-            break
+        case 0: loadScanningTask(from: article)
+        case 1: loadSkimmingTasks(from: article)
+        case 2: loadReferenceTask(from: article)
+        case 3: loadComprehensionTasks(from: article)
+        default: break
         }
     }
 
@@ -98,12 +90,11 @@ class ReadingViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Scanning Methods
+    // MARK: - Scanning
 
     private func loadScanningTask(from article: ReadingArticle) {
-        let scanningTasks = article.tasks.filter { $0.taskType == TaskType.scanning.rawValue }
-        scanningTask = scanningTasks.first
-
+        let tasks = article.tasks.filter { $0.taskType == TaskType.scanning.rawValue }
+        scanningTask = tasks.first
         if let task = scanningTask,
            let paragraph = article.paragraphs.first(where: { $0.id == task.paragraphID }) {
             scanningParagraph = paragraph
@@ -115,19 +106,16 @@ class ReadingViewModel: ObservableObject {
               let range = selectedRange,
               let paragraph = scanningParagraph else { return }
 
-        let selected = String(paragraph.body[range])
-            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let selected = String(paragraph.body[range]).trimmingCharacters(in: .whitespacesAndNewlines)
         let correct = task.correctAnswer ?? ""
-
         let isCorrect = selected == correct || selected.contains(correct)
         task.isCorrect = isCorrect
         task.userAnswer = selected
         isScanningAnswerRevealed = true
-
         saveContext()
     }
 
-    // MARK: - Skimming Methods
+    // MARK: - Skimming
 
     private func loadSkimmingTasks(from article: ReadingArticle) {
         skimmingTasks = article.tasks.filter { $0.taskType == TaskType.skimming.rawValue }
@@ -136,15 +124,12 @@ class ReadingViewModel: ObservableObject {
 
     func submitSkimmingAnswer(_ heading: String) {
         guard currentSkimmingIndex < skimmingTasks.count else { return }
-
         let task = skimmingTasks[currentSkimmingIndex]
         let isCorrect = heading == task.correctHeading
         task.isCorrect = isCorrect
         task.userAnswer = heading
-
         saveContext()
 
-        // Auto advance after submission
         if currentSkimmingIndex < skimmingTasks.count - 1 {
             currentSkimmingIndex += 1
         }
@@ -156,17 +141,15 @@ class ReadingViewModel: ObservableObject {
     }
 
     var currentSkimmingParagraph: ReadingParagraph? {
-        guard let task = currentSkimmingTask,
-              let article = currentArticle else { return nil }
+        guard let task = currentSkimmingTask, let article = currentArticle else { return nil }
         return article.paragraphs.first(where: { $0.id == task.paragraphID })
     }
 
-    // MARK: - Reference Methods
+    // MARK: - Reference
 
     private func loadReferenceTask(from article: ReadingArticle) {
-        let refTasks = article.tasks.filter { $0.taskType == TaskType.reference.rawValue }
-        referenceTask = refTasks.first
-
+        let tasks = article.tasks.filter { $0.taskType == TaskType.reference.rawValue }
+        referenceTask = tasks.first
         if let task = referenceTask,
            let paragraph = article.paragraphs.first(where: { $0.id == task.paragraphID }) {
             referenceParagraph = paragraph
@@ -175,16 +158,14 @@ class ReadingViewModel: ObservableObject {
 
     func submitReferenceAnswer(_ option: String) {
         guard let task = referenceTask else { return }
-
         let isCorrect = option == task.correctOption
         task.isCorrect = isCorrect
         task.userAnswer = option
         selectedReferenceOption = option
-
         saveContext()
     }
 
-    // MARK: - Comprehension Methods
+    // MARK: - Comprehension
 
     private func loadComprehensionTasks(from article: ReadingArticle) {
         comprehensionTasks = article.tasks.filter { $0.taskType == TaskType.comprehension.rawValue }
@@ -193,15 +174,12 @@ class ReadingViewModel: ObservableObject {
 
     func submitComprehensionAnswer(_ verdict: String) {
         guard currentComprehensionIndex < comprehensionTasks.count else { return }
-
         let task = comprehensionTasks[currentComprehensionIndex]
         let isCorrect = verdict == task.correctVerdict
         task.isCorrect = isCorrect
         task.userVerdict = verdict
-
         saveContext()
 
-        // Auto advance
         if currentComprehensionIndex < comprehensionTasks.count - 1 {
             currentComprehensionIndex += 1
         }
@@ -213,20 +191,17 @@ class ReadingViewModel: ObservableObject {
     }
 
     var currentComprehensionParagraph: ReadingParagraph? {
-        guard let task = currentComprehensionTask,
-              let article = currentArticle else { return nil }
+        guard let task = currentComprehensionTask, let article = currentArticle else { return nil }
         return article.paragraphs.first(where: { $0.id == task.paragraphID })
     }
 
-    // MARK: - Score Calculation
+    // MARK: - Score
 
     private func recordStationScore() {
         guard let article = currentArticle else { return }
-
         let tasks = article.tasks.filter { $0.taskType == stationTaskType(currentStation).rawValue }
         let correctCount = tasks.filter { $0.isCorrect == true }.count
         let score = tasks.isEmpty ? 0 : Int((Double(correctCount) / Double(tasks.count)) * 100)
-
         stationScores[currentStation] = score
     }
 
@@ -242,21 +217,17 @@ class ReadingViewModel: ObservableObject {
 
     var totalScore: Int {
         guard !stationScores.isEmpty else { return 0 }
-        let total = stationScores.values.reduce(0, +)
-        return total / stationScores.count
+        return stationScores.values.reduce(0, +) / stationScores.count
     }
 
-    // MARK: - Finish Article
+    // MARK: - Finish
 
     private func finishArticle() {
         recordStationScore()
-
         guard let article = currentArticle else { return }
-
         article.bestScore = totalScore
         article.isCompleted = true
 
-        // Create skill record for progress tracking
         let record = SkillRecord(
             skillName: "Reading",
             lessonId: article.id,
@@ -264,30 +235,22 @@ class ReadingViewModel: ObservableObject {
             xpEarned: totalScore
         )
         modelContext.insert(record)
-
         saveContext()
     }
 
-    // MARK: - Reset State
+    // MARK: - Reset & Save
 
     private func resetStationState() {
         selectedRange = nil
         isScanningAnswerRevealed = false
         selectedReferenceOption = nil
-        // Keep skimming and comprehension indexes for review
     }
-
-    // MARK: - Save Context
 
     private func saveContext() {
-        do {
-            try modelContext.save()
-        } catch {
-            print("Error saving context: \(error)")
-        }
+        try? modelContext.save()
     }
 
-    // MARK: - Computed Properties
+    // MARK: - Computed
 
     var currentParagraph: ReadingParagraph? {
         switch currentStation {

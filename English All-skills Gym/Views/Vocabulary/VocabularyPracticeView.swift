@@ -6,7 +6,6 @@ struct VocabularyPracticeView: View {
     let modelContext: ModelContext
 
     @State private var viewModel: VocabularyViewModel
-    @Environment(\.dismiss) private var dismiss
 
     @FocusState private var isInputFocused: Bool
 
@@ -31,19 +30,11 @@ struct VocabularyPracticeView: View {
                 SessionCompleteView()
             } else if let task = viewModel.currentTask {
                 VStack(spacing: 0) {
-                    // Top nav bar + progress
-                    VocabNavBar(
-                        title: "Vocabulary",
-                        showBackButton: true,
-                        onBack: { dismiss() }
-                    )
-
                     VocabStepProgress(
                         currentStep: viewModel.currentIndex + 1,
                         totalSteps: viewModel.queue.count,
                         stepName: stepDisplayName(for: task.step)
                     )
-                    .padding(.top, Spacing.sm)
 
                     // Content
                     if viewModel.isShowingFailContent {
@@ -54,7 +45,6 @@ struct VocabularyPracticeView: View {
                 }
             }
         }
-        .navigationBarHidden(true)
         .toolbar(.hidden, for: .tabBar)
         .onAppear {
             if viewModel.queue.isEmpty {

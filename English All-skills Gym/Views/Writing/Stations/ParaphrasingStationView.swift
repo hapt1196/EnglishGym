@@ -45,7 +45,7 @@ struct ParaphrasingStationView: View {
                             // Fixed prefix (non-editable)
                             Text(exercise.prefixText)
                                 .font(.system(size: 18, weight: .bold))
-                                .foregroundColor(Color(hex: "#F97316"))
+                                .foregroundColor(Color.App.writingOrange)
                                 .fixedSize()
 
                             // Editable input
@@ -72,7 +72,7 @@ struct ParaphrasingStationView: View {
                             HStack(spacing: 0) {
                                 Text(exercise.prefixText)
                                     .font(.system(size: 18, weight: .bold))
-                                    .foregroundColor(Color(hex: "#F97316").opacity(0.6))
+                                    .foregroundColor(Color.App.writingOrange.opacity(0.6))
 
                                 Text("type your paraphrase...")
                                     .font(.system(size: 18, weight: .medium))

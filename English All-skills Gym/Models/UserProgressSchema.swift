@@ -1,6 +1,6 @@
 import Foundation
 import SwiftData
-
+import Combine
 /// Lưu trữ điểm số mỗi session luyện tập — dùng cho Line Chart, Radar Chart.
 @Model
 final class SkillRecord {

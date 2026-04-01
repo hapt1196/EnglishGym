@@ -3,7 +3,7 @@ import SwiftUI
 // MARK: - Station 4: Comprehension View
 
 struct Station4_ComprehensionView: View {
-    @ObservedObject var viewModel: ReadingViewModel
+    @Bindable var viewModel: ReadingViewModel
 
     @State private var cardOffset: CGSize = .zero
     @State private var isDragging = false

@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct GrammarResultView: View {
-    @ObservedObject var vm: GrammarTopicViewModel
+    @Bindable var vm: GrammarTopicViewModel
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {

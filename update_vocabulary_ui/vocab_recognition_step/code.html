@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#0070eb",
+              "on-background": "#1a1c1f",
+              "secondary-container": "#6ffb85",
+              "on-tertiary-fixed-variant": "#6a3b00",
+              "on-surface": "#1a1c1f",
+              "secondary": "#006e28",
+              "on-surface-variant": "#414755",
+              "surface-container": "#ededf2",
+              "surface-container-low": "#f3f3f8",
+              "on-primary-fixed": "#001a41",
+              "surface-dim": "#d9dade",
+              "on-tertiary-container": "#fffbff",
+              "surface-container-lowest": "#ffffff",
+              "outline-variant": "#c1c6d7",
+              "surface-container-high": "#e8e8ed",
+              "on-primary-fixed-variant": "#004493",
+              "tertiary-fixed-dim": "#ffb874",
+              "on-tertiary": "#ffffff",
+              "error-container": "#ffdad6",
+              "primary-fixed-dim": "#adc6ff",
+              "on-primary-container": "#fefcff",
+              "inverse-primary": "#adc6ff",
+              "surface-variant": "#e2e2e7",
+              "inverse-surface": "#2e3034",
+              "secondary-fixed": "#72fe88",
+              "primary-fixed": "#d8e2ff",
+              "background": "#f9f9fe",
+              "on-tertiary-fixed": "#2d1600",
+              "tertiary": "#894d00",
+              "on-secondary-fixed": "#002107",
+              "surface-tint": "#005bc1",
+              "secondary-fixed-dim": "#53e16f",
+              "surface": "#f9f9fe",
+              "primary": "#0058bc",
+              "error": "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#ffdcbf",
+              "tertiary-container": "#ac6300",
+              "on-secondary-fixed-variant": "#00531c",
+              "surface-bright": "#f9f9fe",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#00732a",
+              "outline": "#717786",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "inverse-on-surface": "#f0f0f5",
+              "surface-container-highest": "#e2e2e7"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9fe]/80 backdrop-blur-xl">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<h1 class="font-['Inter'] font-bold text-2xl tracking-tight text-[#0058bc]">Vocabulary</h1>
+</div>
+<button class="text-slate-400 hover:opacity-70 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col pt-24 pb-32 px-6 max-w-xl mx-auto w-full">
+<!-- Progress Indicator -->
+<div class="mb-12">
+<div class="flex justify-between items-end mb-3">
+<span class="text-label text-[10px] font-semibold uppercase tracking-wider text-outline">Session Progress</span>
+<span class="text-primary font-bold">5/20</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/4 rounded-full"></div>
+</div>
+</div>
+<!-- Editorial Learning Card (Container) -->
+<div class="flex-1 flex flex-col">
+<!-- Recognition Step: Front State -->
+<div class="relative group h-full flex flex-col">
+<!-- The Flashcard -->
+<div class="bg-surface-container-lowest rounded-[32px] p-10 flex-1 flex flex-col items-center justify-center text-center shadow-[0_12px_32px_rgba(26,28,31,0.06)] border border-outline-variant/10">
+<div class="mb-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Adjective</span>
+</div>
+<h2 class="text-5xl font-extrabold tracking-tight text-on-surface mb-4">benevolent</h2>
+<p class="text-xl font-medium text-outline font-serif italic mb-12">/bɪˈnevələnt/</p>
+<!-- Illustration/Visual Anchor (Optional Editorial Touch) -->
+<div class="w-24 h-24 mb-12 rounded-3xl bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 0;">volunteer_activism</span>
+</div>
+<!-- Reveal Action (Hidden when flipped) -->
+<button class="w-full py-5 bg-primary text-on-primary rounded-2xl font-bold text-lg shadow-lg shadow-primary/20 hover:opacity-90 active:scale-[0.98] transition-all">
+                        Reveal Meaning
+                    </button>
+</div>
+<!-- Hidden/Flipped State Implementation (Conceptual for UI Output) -->
+<!-- Note: In a real app this would be a transition, showing both for the prompt requirement -->
+<div class="mt-8 bg-surface-container-low rounded-[32px] p-8 border border-outline-variant/10">
+<div class="space-y-6">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-tertiary mb-2 block">Definition</span>
+<p class="text-xl font-semibold leading-relaxed text-on-surface">showing kindness and goodwill</p>
+</div>
+<div class="pt-6 border-t border-outline-variant/20">
+<span class="text-[10px] font-bold uppercase tracking-widest text-outline mb-2 block">Example</span>
+<p class="text-lg text-on-surface-variant leading-snug italic">"The benevolent king was loved by all."</p>
+</div>
+<!-- Post-Reveal Actions -->
+<div class="flex gap-4 pt-4">
+<button class="flex-1 py-4 bg-surface-container-highest text-on-surface rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors active:scale-95">
+<span class="material-symbols-outlined text-error">close</span>
+                                Don't Know
+                            </button>
+<button class="flex-1 py-4 bg-secondary-fixed text-on-secondary-fixed rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors active:scale-95">
+<span class="material-symbols-outlined">check</span>
+                                Know
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-2 bg-[#f9f9fe]/80 backdrop-blur-xl border-t border-[#1a1c1f]/10 z-50 rounded-t-[24px] shadow-[0_-12px_32px_rgba(26,28,31,0.06)]">
+<a class="flex flex-col items-center justify-center text-[#0058bc] bg-blue-50 rounded-2xl px-4 py-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:bg-slate-100 rounded-2xl transition-colors" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1">Review</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:bg-slate-100 rounded-2xl transition-colors" href="#">
+<span class="material-symbols-outlined">equalizer</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:bg-slate-100 rounded-2xl transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,63 +1,27 @@
 import UIKit
 import SwiftUI
 
-// MARK: - Listening Feedback Messages
-
-enum ListeningFeedbackMessage {
-    // Station 1
-    static let dictationCorrect = "Perfect! You nailed every word. 🎉"
-    static let dictationError = "Not quite right. Check your spelling and try again."
-    static let dictationHint = "Check the Vietnamese translation below for guidance."
-
-    // Station 2
-    static func transcriptError(found: Int, total: Int) -> String {
-        "Found \(found)/\(total) wrong words. Keep listening carefully!"
-    }
-    static let transcriptCorrect = "Excellent detective work! ✨"
-
-    // Station 3
-    static let visualCorrect = "All labels placed correctly! 🗺️"
-    static func visualError(correct: Int, total: Int) -> String {
-        "\(correct)/\(total) zones correct. Try again!"
-    }
-
-    // Station 4
-    static let gapFillCorrect = "All gaps filled correctly! 🌟"
-    static func gapFillError(correct: Int, total: Int) -> String {
-        "\(correct)/\(total) gaps correct."
-    }
-
-    // Generic
-    static let tryAgain = "Try again!"
-    static let noInput = "Please enter your answer."
-}
-
 // MARK: - Listening Haptic Feedback
 
 enum ListeningHaptic {
     static func light() {
-        let generator = UIImpactFeedbackGenerator(style: .light)
-        generator.impactOccurred()
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 
     static func medium() {
-        let generator = UIImpactFeedbackGenerator(style: .medium)
-        generator.impactOccurred()
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
     }
 
     static func error() {
-        let generator = UINotificationFeedbackGenerator()
-        generator.notificationOccurred(.error)
+        UINotificationFeedbackGenerator().notificationOccurred(.error)
     }
 
     static func success() {
-        let generator = UINotificationFeedbackGenerator()
-        generator.notificationOccurred(.success)
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
     }
 
     static func warning() {
-        let generator = UINotificationFeedbackGenerator()
-        generator.notificationOccurred(.warning)
+        UINotificationFeedbackGenerator().notificationOccurred(.warning)
     }
 }
 
@@ -84,16 +48,14 @@ struct ListeningAudioWaveformView: View {
     }
 
     private func barScale(at index: Int, date: Date) -> CGFloat {
-        if !isPlaying {
-            return 0.4
-        }
+        guard isPlaying else { return 0.4 }
         let phase = Double(index) * 0.3
         let t = sin(date.timeIntervalSinceReferenceDate * 3.0 + phase)
         return CGFloat(0.4 + (t + 1) * 0.3)
     }
 }
 
-// MARK: - Listening Progress Config
+// MARK: - Progress Config
 
 enum ListeningProgressConfig {
     static let totalStations = 4

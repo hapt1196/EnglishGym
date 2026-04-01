@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error": "#ba1a1a",
+              "background": "#f9f9fe",
+              "on-primary-container": "#fefcff",
+              "on-background": "#1a1c1f",
+              "inverse-surface": "#2e3034",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f3f8",
+              "on-tertiary-fixed-variant": "#6a3b00",
+              "on-secondary-fixed": "#002107",
+              "surface-bright": "#f9f9fe",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#00531c",
+              "on-error-container": "#93000a",
+              "surface-tint": "#005bc1",
+              "surface": "#f9f9fe",
+              "surface-variant": "#e2e2e7",
+              "tertiary-fixed": "#ffdcbf",
+              "outline": "#717786",
+              "tertiary-fixed-dim": "#ffb874",
+              "surface-container-high": "#e8e8ed",
+              "secondary-fixed-dim": "#53e16f",
+              "primary": "#0058bc",
+              "secondary-fixed": "#72fe88",
+              "on-tertiary-fixed": "#2d1600",
+              "on-surface-variant": "#414755",
+              "on-primary-fixed-variant": "#004493",
+              "secondary-container": "#6ffb85",
+              "surface-container-highest": "#e2e2e7",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#d8e2ff",
+              "inverse-on-surface": "#f0f0f5",
+              "on-tertiary-container": "#fffbff",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d9dade",
+              "primary-container": "#0070eb",
+              "secondary": "#006e28",
+              "inverse-primary": "#adc6ff",
+              "tertiary": "#894d00",
+              "outline-variant": "#c1c6d7",
+              "on-surface": "#1a1c1f",
+              "on-error": "#ffffff",
+              "tertiary-container": "#ac6300",
+              "on-secondary-container": "#00732a",
+              "on-primary-fixed": "#001a41",
+              "surface-container": "#ededf2",
+              "primary-fixed-dim": "#adc6ff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased">
+<!-- TopAppBar -->
+<header class="bg-[#f9f9fe]/80 backdrop-blur-xl sticky top-0 w-full z-50 border-b border-black/5">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="text-[#0058bc] hover:bg-black/5 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-['Inter'] font-bold text-2xl tracking-tight text-[#1a1c1f]">Speaking Lessons</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-[#1a1c1f]/60 hover:bg-black/5 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8 pb-32">
+<!-- Hero Section -->
+<section class="mb-12">
+<div class="relative overflow-hidden rounded-[24px] bg-primary-container p-8 md:p-12 text-on-primary-container">
+<div class="relative z-10 max-w-2xl">
+<span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-widest mb-4">Daily Goal</span>
+<h2 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Master Your Fluency</h2>
+<p class="text-lg opacity-90 mb-8 leading-relaxed">Unlock new professional opportunities by practicing with our AI-driven speaking modules tailored for real-world scenarios.</p>
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-lowest text-primary font-bold px-8 py-4 rounded-full shadow-lg active:scale-95 transition-all">Resume Last Lesson</button>
+</div>
+</div>
+<!-- Abstract Background Detail -->
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none">
+<svg class="w-full h-full scale-150" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.3,-69.2,70.1,-58.5,78.9,-45.5C87.7,-32.5,93.5,-17.2,93.2,-2.1C92.9,13.1,86.5,28,77.3,41.2C68.1,54.4,56.1,65.9,42.4,73.4C28.7,80.9,13.3,84.4,-1.8,87.5C-16.9,90.6,-33.8,93.3,-48.5,87.3C-63.2,81.3,-75.7,66.6,-82.9,50.7C-90.1,34.8,-92,17.4,-90.8,0.7C-89.6,-16,-85.3,-32,-76.2,-45.8C-67.1,-59.6,-53.2,-71.2,-38.3,-77.6C-23.4,-84,-7.5,-85.2,7.9,-82.5C23.3,-79.8,31.1,-83.6,44.7,-76.4Z" fill="#FFFFFF" transform="translate(100 100)"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- Category Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+<!-- Business English Card -->
+<div class="group bg-surface-container-lowest rounded-[24px] p-8 flex flex-col justify-between hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all cursor-pointer">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined !text-3xl" data-icon="work">work</span>
+</div>
+<h3 class="text-2xl font-bold text-on-background mb-2">Business English</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Professional communication for meetings, presentations, and corporate negotiations.</p>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-semibold text-primary">65% Completed</span>
+<span class="text-xs text-outline font-medium uppercase tracking-wider">12/18 Lessons</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+<!-- IELTS Speaking Card -->
+<div class="group bg-surface-container-lowest rounded-[24px] p-8 flex flex-col justify-between hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all cursor-pointer">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary mb-6 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined !text-3xl" data-icon="school">school</span>
+</div>
+<h3 class="text-2xl font-bold text-on-background mb-2">IELTS Speaking</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Intensive prep for all three parts of the IELTS interview with mock scoring.</p>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-semibold text-secondary">30% Completed</span>
+<span class="text-xs text-outline font-medium uppercase tracking-wider">4/12 Lessons</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 30%"></div>
+</div>
+</div>
+</div>
+<!-- Shadowing Practice Card -->
+<div class="group bg-surface-container-lowest rounded-[24px] p-8 flex flex-col justify-between hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all cursor-pointer">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center text-tertiary mb-6 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined !text-3xl" data-icon="movie">movie</span>
+</div>
+<h3 class="text-2xl font-bold text-on-background mb-2">Shadowing Practice</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Improve your rhythm and intonation by mimicking native speakers in movie scenes.</p>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-semibold text-tertiary">90% Completed</span>
+<span class="text-xs text-outline font-medium uppercase tracking-wider">27/30 Lessons</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 90%"></div>
+</div>
+</div>
+</div>
+<!-- Daily Conversations Card -->
+<div class="group bg-surface-container-lowest rounded-[24px] p-8 flex flex-col justify-between hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all cursor-pointer">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-error/10 flex items-center justify-center text-error mb-6 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined !text-3xl" data-icon="coffee">coffee</span>
+</div>
+<h3 class="text-2xl font-bold text-on-background mb-2">Daily Conversations</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Casual English for everyday life, from ordering coffee to small talk with neighbors.</p>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-semibold text-error">15% Completed</span>
+<span class="text-xs text-outline font-medium uppercase tracking-wider">3/20 Lessons</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Section (Editorial Layout) -->
+<section class="mt-16">
+<h3 class="text-2xl font-bold mb-8">Upcoming Workshops</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-[24px]">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary mb-2 block">Live Tonight</span>
+<h4 class="font-bold text-lg mb-2">Advanced Public Speaking</h4>
+<p class="text-sm text-on-surface-variant mb-4">Learn to handle Q&amp;A sessions with confidence.</p>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Portrait of a professional female teacher" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPSlOj4xEBvajm6tTqiZTOvwBjC6nYAYk09qI5RBDyIgXIs4sCPFNxfgqaWK6jv6smUXwzZdWJRStHv7AjojXWtAMMNtOWLcFfIn4G1lkLvc7E3drep7ye_mHla4JskBOZ6lS783_hFLzwS1F1AtLSGar0lrN5HjCaqIzLx-mb6pmiK2qWIe0WKGa6qRL_p0DwB6__NiVjdCtm7SR8W89hLar2BZ_7j1mrlvNHdmL9pEiLEJhgdhJCHZcCnuiWglJmGptO8tKSKFEZ"/>
+</div>
+<span class="text-xs font-medium">with Sarah J.</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-[24px]">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary mb-2 block">Tomorrow</span>
+<h4 class="font-bold text-lg mb-2">Idioms in the Workplace</h4>
+<p class="text-sm text-on-surface-variant mb-4">Master the phrases that natives actually use.</p>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Portrait of a male language coach" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZl5LXLhpskWyNMi99rVYCAA1Yp44jeDTvkS7oWWd8WpcMRHWDAdMXdb6xuOPZmmpXdD63XK6NRDR5H-i5jEZwMrXv7joaBvx_0hRo4Vnf4nTzVNNin36JPyUtGcN5D_M1OJ107V6PDLddXab2ouChoqSS7PLGoFBD7J2gf7o9v4-hH4C8jsfDr3Ux1y09PjDgnsumQgMSkIuAN7b04Xih92AFHzMtKhfK8EWzPLfO8Q-G6e_HfI12ubN82T_Tcriaedh05dzL03DC"/>
+</div>
+<span class="text-xs font-medium">with Marcus L.</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-[24px] flex items-center justify-center border-2 border-dashed border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="text-center">
+<span class="material-symbols-outlined text-outline mb-2" data-icon="calendar_today">calendar_today</span>
+<p class="text-sm font-bold text-outline">View Schedule</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-[#f9f9fe]/80 backdrop-blur-xl fixed bottom-0 w-full rounded-t-[24px] z-50 border-t border-black/5 shadow-[0_-12px_32px_rgba(0,0,0,0.06)]">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3">
+<a class="flex flex-col items-center justify-center text-[#1a1c1f]/50 px-5 py-2 hover:text-[#0058bc] transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#0058bc]/10 text-[#0058bc] rounded-2xl px-5 py-2 active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Lessons</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1a1c1f]/50 px-5 py-2 hover:text-[#0058bc] transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1a1c1f]/50 px-5 py-2 hover:text-[#0058bc] transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

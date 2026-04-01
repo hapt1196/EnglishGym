@@ -1,9 +1,8 @@
 import SwiftUI
 import SwiftData
-import Combine
 
 struct TransformationView: View {
-    @ObservedObject var viewModel: GrammarTopicViewModel
+    @Bindable var viewModel: GrammarTopicViewModel
     @FocusState private var isInputFocused: Bool
 
     var body: some View {

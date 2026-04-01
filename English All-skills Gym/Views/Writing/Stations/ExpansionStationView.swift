@@ -37,9 +37,9 @@ struct ExpansionStationView: View {
                             ForEach(exercise.targetKeywords, id: \.self) { keyword in
                                 Text("[\(keyword)]")
                                     .font(.system(size: 14, weight: .bold))
-                                    .foregroundColor(Color(hex: "#F59E0B"))
+                                    .foregroundColor(Color.App.writingAmber)
                                     .padding(.horizontal, 12).padding(.vertical, 6)
-                                    .background(Color(hex: "#F59E0B").opacity(0.1))
+                                    .background(Color.App.writingAmber.opacity(0.1))
                                     .cornerRadius(8)
                             }
                         }

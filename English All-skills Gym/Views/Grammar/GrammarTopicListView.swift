@@ -3,7 +3,7 @@ import SwiftData
 
 struct GrammarTopicListView: View {
     let deck: GrammarDeck
-    @ObservedObject var viewModel: GrammarDeckViewModel
+    @Bindable var viewModel: GrammarDeckViewModel
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
@@ -105,7 +105,7 @@ struct TopicRowCard: View {
                 }
             } else {
                 Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold))
-                    .foregroundColor(Color(hex: "#C7C7CC"))
+                    .foregroundColor(Color.App.neutralMid)
             }
         }
         .padding(16)
@@ -118,11 +118,11 @@ struct TopicRowCard: View {
 // MARK: - Workout Container (routes through the 4 steps)
 
 struct GrammarWorkoutView: View {
-    @StateObject private var vm: GrammarTopicViewModel
+    @State private var vm: GrammarTopicViewModel
     @Environment(\.dismiss) private var dismiss
 
     init(topic: GrammarTopic, deck: GrammarDeck, modelContext: ModelContext) {
-        _vm = StateObject(wrappedValue: GrammarTopicViewModel(
+        _vm = State(initialValue: GrammarTopicViewModel(
             topic: topic, deck: deck, modelContext: modelContext
         ))
     }

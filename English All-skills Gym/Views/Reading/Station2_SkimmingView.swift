@@ -3,7 +3,7 @@ import SwiftUI
 // MARK: - Station 2: Skimming View
 
 struct Station2_SkimmingView: View {
-    @ObservedObject var viewModel: ReadingViewModel
+    @Bindable var viewModel: ReadingViewModel
 
     private let columns = [
         GridItem(.flexible(), spacing: 12),

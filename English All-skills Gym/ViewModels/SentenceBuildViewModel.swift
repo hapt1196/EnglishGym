@@ -1,32 +1,39 @@
+import Foundation
 import SwiftUI
 import Combine
 
 /// State machine cho Drag & Drop step (Sentence Building).
-/// Tách riêng để View được lightweight, dễ test.
-@MainActor
-class SentenceBuildViewModel: ObservableObject {
+/// ✅ Converted: ObservableObject → @Observable (Priority 1)
+@Observable @MainActor
+final class SentenceBuildViewModel {
 
     struct WordToken: Identifiable, Equatable {
-        let id: UUID = UUID()
+        let id = UUID()
         let text: String
     }
 
     // MARK: - State
-    @Published var bankTokens: [WordToken] = []     // Từ chưa đặt (nguồn)
-    @Published var answerTokens: [WordToken] = []   // Từ đã xếp (đáp án)
-    @Published var isDragging: Bool = false
-    @Published var showResult: Bool = false
-    @Published var isCorrect: Bool = false
+
+    var bankTokens: [WordToken] = []
+    var answerTokens: [WordToken] = []
+    var isDragging: Bool = false
+    var showResult: Bool = false
+    var isCorrect: Bool = false
 
     private(set) var exercise: SentenceBuildingExercise
     private var correctCount: Int = 0
     private var totalCount: Int = 0
 
-    // Callback về GrammarTopicViewModel khi xong tất cả exercises
+    // MARK: - Callback
+
     var onAllDone: ((Int, Int) -> Void)?
+
+    // MARK: - Private
 
     private var exercises: [SentenceBuildingExercise]
     private var currentExerciseIndex: Int = 0
+
+    // MARK: - Init
 
     init(exercises: [SentenceBuildingExercise]) {
         self.exercises = exercises
@@ -40,7 +47,6 @@ class SentenceBuildViewModel: ObservableObject {
     private func loadCurrentExercise() {
         let ex = exercises[currentExerciseIndex]
         self.exercise = ex
-        // Shuffle tokens từ câu đúng
         bankTokens = ex.correctSentence
             .split(separator: " ")
             .map { WordToken(text: String($0)) }
@@ -50,9 +56,8 @@ class SentenceBuildViewModel: ObservableObject {
         isCorrect = false
     }
 
-    // MARK: - Token actions
+    // MARK: - Token Actions
 
-    /// Di chuyển token từ bank vào answer (thêm vào cuối)
     func moveToAnswer(_ token: WordToken) {
         guard let idx = bankTokens.firstIndex(where: { $0.id == token.id }) else { return }
         withAnimation(.spring(response: 0.25, dampingFraction: 0.75)) {
@@ -61,7 +66,6 @@ class SentenceBuildViewModel: ObservableObject {
         }
     }
 
-    /// Trả token từ answer về bank
     func returnToBank(_ token: WordToken) {
         guard let idx = answerTokens.firstIndex(where: { $0.id == token.id }) else { return }
         withAnimation(.spring(response: 0.25, dampingFraction: 0.75)) {
@@ -70,7 +74,6 @@ class SentenceBuildViewModel: ObservableObject {
         }
     }
 
-    /// Insert token tại vị trí cụ thể trong answer row
     func insertIntoAnswer(_ token: WordToken, at targetIndex: Int) {
         guard let bankIdx = bankTokens.firstIndex(where: { $0.id == token.id }) else { return }
         withAnimation(.spring(response: 0.22, dampingFraction: 0.78)) {

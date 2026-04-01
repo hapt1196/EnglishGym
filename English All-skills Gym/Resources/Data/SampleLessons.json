@@ -155,311 +155,151 @@
   },
   {
     "lesson_id": "vocab_01",
-    "category": "Advanced",
-    "title": "Adjectives",
+    "category": "A1 Starter",
+    "title": "Top 3000 Words – A1 Core",
     "content": {
       "audio_url": null,
       "target_transcript": null,
       "vocabulary": [
         {
-          "word": "aberration",
-          "ipa": "/ˌæbəˈreɪʃn/",
-          "meaning": "sự lầm lạc, sự khác thường",
-          "example_sentence": "This is an example sentence for aberration ___."
+          "word": "water",
+          "ipa": "/ˈwɔː.tər/",
+          "meaning": "Nước",
+          "example": "I drink a lot of water every day.",
+          "part_of_speech": "n."
         },
         {
-          "word": "capricious",
-          "ipa": "/kəˈprɪʃəs/",
-          "meaning": "thất thường, hay thay đổi",
-          "example_sentence": "This is an example sentence for capricious ___."
+          "word": "food",
+          "ipa": "/fuːd/",
+          "meaning": "Thức ăn",
+          "example": "This restaurant has great food.",
+          "part_of_speech": "n."
         },
         {
-          "word": "demagogue",
-          "ipa": "/ˈdeməɡɒɡ/",
-          "meaning": "kẻ mị dân",
-          "example_sentence": "This is an example sentence for demagogue ___."
+          "word": "work",
+          "ipa": "/wɜːk/",
+          "meaning": "Làm việc",
+          "example": "They work from Monday to Friday.",
+          "part_of_speech": "v."
         },
         {
-          "word": "enervate",
-          "ipa": "/ˈenərveɪt/",
-          "meaning": "làm suy yếu, làm kiệt sức",
-          "example_sentence": "This is an example sentence for enervate ___."
+          "word": "sleep",
+          "ipa": "/sliːp/",
+          "meaning": "Ngủ",
+          "example": "I usually sleep for eight hours.",
+          "part_of_speech": "v."
         },
         {
-          "word": "fastidious",
-          "ipa": "/fæˈstɪdiəs/",
-          "meaning": "khó tính, tỉ mỉ",
-          "example_sentence": "This is an example sentence for fastidious ___."
+          "word": "read",
+          "ipa": "/riːd/",
+          "meaning": "Đọc",
+          "example": "She likes to read books at night.",
+          "part_of_speech": "v."
         },
         {
-          "word": "garrulous",
-          "ipa": "/ˈɡærələs/",
-          "meaning": "nói nhiều, ba hoa",
-          "example_sentence": "This is an example sentence for garrulous ___."
+          "word": "money",
+          "ipa": "/ˈmʌn.i/",
+          "meaning": "Tiền bạc",
+          "example": "He doesn't have much money.",
+          "part_of_speech": "n."
         },
         {
-          "word": "hackneyed",
-          "ipa": "/ˈhæknid/",
-          "meaning": "nhàm chán, sáo rỗng",
-          "example_sentence": "This is an example sentence for hackneyed ___."
+          "word": "house",
+          "ipa": "/haʊs/",
+          "meaning": "Ngôi nhà",
+          "example": "My family lives in a small house.",
+          "part_of_speech": "n."
         },
         {
-          "word": "iconoclast",
-          "ipa": "/aɪˈkɒnəklæst/",
-          "meaning": "người đả phá tín ngưỡng",
-          "example_sentence": "This is an example sentence for iconoclast ___."
+          "word": "family",
+          "ipa": "/ˈfæm.əl.i/",
+          "meaning": "Gia đình",
+          "example": "My family is very important to me.",
+          "part_of_speech": "n."
         },
         {
-          "word": "juxtaposition",
-          "ipa": "/ˌdʒʌkstəpəˈzɪʃn/",
-          "meaning": "sự đặt cạnh nhau",
-          "example_sentence": "This is an example sentence for juxtaposition ___."
+          "word": "friend",
+          "ipa": "/frend/",
+          "meaning": "Bạn bè",
+          "example": "I am going out with a friend.",
+          "part_of_speech": "n."
         },
         {
-          "word": "laconic",
-          "ipa": "/ləˈkɒnɪk/",
-          "meaning": "vắn tắt, súc tích",
-          "example_sentence": "This is an example sentence for laconic ___."
+          "word": "teacher",
+          "ipa": "/ˈtiː.tʃər/",
+          "meaning": "Giáo viên",
+          "example": "The teacher is explaining the lesson.",
+          "part_of_speech": "n."
         },
         {
-          "word": "mitigate",
-          "ipa": "/ˈmɪtɪɡeɪt/",
-          "meaning": "làm dịu bớt, giảm nhẹ",
-          "example_sentence": "This is an example sentence for mitigate ___."
+          "word": "student",
+          "ipa": "/ˈstjuː.dənt/",
+          "meaning": "Học sinh / Sinh viên",
+          "example": "He is a student at the university.",
+          "part_of_speech": "n."
         },
         {
-          "word": "nexus",
-          "ipa": "/ˈneksəs/",
-          "meaning": "mối liên hệ, sự liên kết",
-          "example_sentence": "This is an example sentence for nexus ___."
+          "word": "meet",
+          "ipa": "/miːt/",
+          "meaning": "Gặp gỡ",
+          "example": "Let's meet at the coffee shop tomorrow.",
+          "part_of_speech": "v."
         },
         {
-          "word": "obfuscate",
-          "ipa": "/ˈɒbfʌskeɪt/",
-          "meaning": "làm mờ mịt, làm khó hiểu",
-          "example_sentence": "This is an example sentence for obfuscate ___."
+          "word": "help",
+          "ipa": "/help/",
+          "meaning": "Giúp đỡ",
+          "example": "Can you help me with my homework?",
+          "part_of_speech": "v."
         },
         {
-          "word": "paradigm",
-          "ipa": "/ˈpærədaɪm/",
-          "meaning": "mô hình, kiểu mẫu",
-          "example_sentence": "This is an example sentence for paradigm ___."
+          "word": "call",
+          "ipa": "/kɔːl/",
+          "meaning": "Gọi điện",
+          "example": "I will call you later.",
+          "part_of_speech": "v."
         },
         {
-          "word": "quixotic",
-          "ipa": "/kwɪkˈsɒtɪk/",
-          "meaning": "lãng mạn hão huyền",
-          "example_sentence": "This is an example sentence for quixotic ___."
+          "word": "good",
+          "ipa": "/ɡʊd/",
+          "meaning": "Tốt, hay",
+          "example": "This is a very good movie.",
+          "part_of_speech": "adj."
         },
         {
-          "word": "reticent",
-          "ipa": "/ˈretɪsnt/",
-          "meaning": "trầm lặng, ít nói",
-          "example_sentence": "This is an example sentence for reticent ___."
+          "word": "bad",
+          "ipa": "/bæd/",
+          "meaning": "Xấu, tồi tệ",
+          "example": "The weather is really bad today.",
+          "part_of_speech": "adj."
         },
         {
-          "word": "sycophant",
-          "ipa": "/ˈsɪkəfænt/",
-          "meaning": "kẻ nịnh hót",
-          "example_sentence": "This is an example sentence for sycophant ___."
+          "word": "happy",
+          "ipa": "/ˈhæp.i/",
+          "meaning": "Hạnh phúc, vui vẻ",
+          "example": "She feels happy because she passed the test.",
+          "part_of_speech": "adj."
         },
         {
-          "word": "trepidation",
-          "ipa": "/ˌtrepɪˈdeɪʃn/",
-          "meaning": "sự lo lắng, sự bồn chồn",
-          "example_sentence": "This is an example sentence for trepidation ___."
+          "word": "tired",
+          "ipa": "/taɪəd/",
+          "meaning": "Mệt mỏi",
+          "example": "I am very tired after work.",
+          "part_of_speech": "adj."
         },
         {
-          "word": "ubiquitous",
-          "ipa": "/juːˈbɪkwɪtəs/",
-          "meaning": "có mặt ở khắp nơi",
-          "example_sentence": "This is an example sentence for ubiquitous ___."
+          "word": "new",
+          "ipa": "/njuː/",
+          "meaning": "Mới",
+          "example": "He bought a new car last week.",
+          "part_of_speech": "adj."
         },
         {
-          "word": "vacillate",
-          "ipa": "/ˈvæsəleɪt/",
-          "meaning": "do dự, dao động",
-          "example_sentence": "This is an example sentence for vacillate ___."
-        },
-        {
-          "word": "winsome",
-          "ipa": "/ˈwɪnsəm/",
-          "meaning": "hấp dẫn, lôi cuốn",
-          "example_sentence": "This is an example sentence for winsome ___."
-        },
-        {
-          "word": "xenophobia",
-          "ipa": "/ˌzenəˈfəʊbiə/",
-          "meaning": "sự bài ngoại",
-          "example_sentence": "This is an example sentence for xenophobia ___."
-        },
-        {
-          "word": "yielding",
-          "ipa": "/ˈjiːldɪŋ/",
-          "meaning": "mềm mỏng, dễ uốn",
-          "example_sentence": "This is an example sentence for yielding ___."
-        },
-        {
-          "word": "zealous",
-          "ipa": "/ˈzeləs/",
-          "meaning": "sốt sắng, hăng hái",
-          "example_sentence": "This is an example sentence for zealous ___."
-        },
-        {
-          "word": "alacrity",
-          "ipa": "/əˈlækrəti/",
-          "meaning": "sự hăng hái, sự sốt sắng",
-          "example_sentence": "This is an example sentence for alacrity ___."
-        },
-        {
-          "word": "bombastic",
-          "ipa": "/bɒmˈbæstɪk/",
-          "meaning": "khoa trương",
-          "example_sentence": "This is an example sentence for bombastic ___."
-        },
-        {
-          "word": "cacophony",
-          "ipa": "/kəˈkɒfəni/",
-          "meaning": "tiếng chói tai",
-          "example_sentence": "This is an example sentence for cacophony ___."
-        },
-        {
-          "word": "dichotomy",
-          "ipa": "/daɪˈkɒtəmi/",
-          "meaning": "sự phân đôi, sự rẽ nhánh",
-          "example_sentence": "This is an example sentence for dichotomy ___."
-        },
-        {
-          "word": "ebullient",
-          "ipa": "/ɪˈbʌliənt/",
-          "meaning": "sôi nổi, bồng bột",
-          "example_sentence": "This is an example sentence for ebullient ___."
-        },
-        {
-          "word": "facetious",
-          "ipa": "/fəˈsiːʃəs/",
-          "meaning": "khôi hài, hài hước",
-          "example_sentence": "This is an example sentence for facetious ___."
-        },
-        {
-          "word": "gregarious",
-          "ipa": "/ɡrɪˈɡeəriəs/",
-          "meaning": "thích giao du, hòa đồng",
-          "example_sentence": "This is an example sentence for gregarious ___."
-        },
-        {
-          "word": "harangue",
-          "ipa": "/həˈræŋ/",
-          "meaning": "bài diễn thuyết đanh thép",
-          "example_sentence": "This is an example sentence for harangue ___."
-        },
-        {
-          "word": "idiosyncrasy",
-          "ipa": "/ˌɪdiəˈsɪŋkrəsi/",
-          "meaning": "tính khí, phong cách riêng",
-          "example_sentence": "This is an example sentence for idiosyncrasy ___."
-        },
-        {
-          "word": "jejune",
-          "ipa": "/dʒəˈdʒuːn/",
-          "meaning": "nhạt nhẽo, vô vị",
-          "example_sentence": "This is an example sentence for jejune ___."
-        },
-        {
-          "word": "kinetic",
-          "ipa": "/kɪˈnetɪk/",
-          "meaning": "thuộc động năng",
-          "example_sentence": "This is an example sentence for kinetic ___."
-        },
-        {
-          "word": "lugubrious",
-          "ipa": "/ləˈɡuːbriəs/",
-          "meaning": "bi thảm, sầu thảm",
-          "example_sentence": "This is an example sentence for lugubrious ___."
-        },
-        {
-          "word": "magnanimous",
-          "ipa": "/mæɡˈnænɪməs/",
-          "meaning": "hào hiệp, cao thượng",
-          "example_sentence": "This is an example sentence for magnanimous ___."
-        },
-        {
-          "word": "nefarious",
-          "ipa": "/nɪˈfeəriəs/",
-          "meaning": "xấu xa, tàn ác",
-          "example_sentence": "This is an example sentence for nefarious ___."
-        },
-        {
-          "word": "obsequious",
-          "ipa": "/əbˈsiːkwiəs/",
-          "meaning": "khúm núm, xun xoe",
-          "example_sentence": "This is an example sentence for obsequious ___."
-        },
-        {
-          "word": "pernicious",
-          "ipa": "/pəˈnɪʃəs/",
-          "meaning": "độc hại, nguy hiểm",
-          "example_sentence": "This is an example sentence for pernicious ___."
-        },
-        {
-          "word": "quandary",
-          "ipa": "/ˈkwɒndəri/",
-          "meaning": "tình thế lưỡng nan",
-          "example_sentence": "This is an example sentence for quandary ___."
-        },
-        {
-          "word": "recalcitrant",
-          "ipa": "/rɪˈkælsɪtrənt/",
-          "meaning": "ngoan cố, cứng đầu",
-          "example_sentence": "This is an example sentence for recalcitrant ___."
-        },
-        {
-          "word": "salient",
-          "ipa": "/ˈseɪliənt/",
-          "meaning": "nổi bật, đáng chú ý",
-          "example_sentence": "This is an example sentence for salient ___."
-        },
-        {
-          "word": "taciturn",
-          "ipa": "/ˈtæsɪtɜːn/",
-          "meaning": "ít nói, lầm lì",
-          "example_sentence": "This is an example sentence for taciturn ___."
-        },
-        {
-          "word": "uncouth",
-          "ipa": "/ʌnˈkuːθ/",
-          "meaning": "thô lỗ, thô kệch",
-          "example_sentence": "This is an example sentence for uncouth ___."
-        },
-        {
-          "word": "venerate",
-          "ipa": "/ˈvenəreɪt/",
-          "meaning": "tôn kính, sùng kính",
-          "example_sentence": "This is an example sentence for venerate ___."
-        },
-        {
-          "word": "wan",
-          "ipa": "/wɒn/",
-          "meaning": "xanh xao, nhợt nhạt",
-          "example_sentence": "This is an example sentence for wan ___."
-        },
-        {
-          "word": "xylophone",
-          "ipa": "/ˈzaɪləfəʊn/",
-          "meaning": "đàn mộc cầm",
-          "example_sentence": "This is an example sentence for xylophone ___."
-        },
-        {
-          "word": "yearn",
-          "ipa": "/jɜːn/",
-          "meaning": "khao khát, mong mỏi",
-          "example_sentence": "This is an example sentence for yearn ___."
-        },
-        {
-          "word": "zenith",
-          "ipa": "/ˈzenɪθ/",
-          "meaning": "thiên đỉnh, điểm cao nhất",
-          "example_sentence": "This is an example sentence for zenith ___."
+          "word": "big",
+          "ipa": "/bɪɡ/",
+          "meaning": "To lớn",
+          "example": "They live in a big city.",
+          "part_of_speech": "adj."
         }
       ],
       "grammar": null,

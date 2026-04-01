@@ -1,20 +1,22 @@
 import Foundation
+import SwiftUI
+import SwiftData
 import Combine
 
-class SkillCategoriesViewModel: ObservableObject {
-    @Published var categories: [SkillCategory] = []
-    
+/// Skill categories data loader (hardcoded for MVP).
+/// ✅ Converted: ObservableObject → @Observable (Priority 1)
+@Observable @MainActor
+final class SkillCategoriesViewModel {
+
+    var categories: [SkillCategory] = []
     let skill: SkillType
-    
+
     init(skill: SkillType) {
         self.skill = skill
         loadCategories()
     }
-    
+
     private func loadCategories() {
-        // In a real app, this could be fetched from JSON or a local database.
-        // For the scope of this project, we hardcode the structure for demonstrating the UI.
-        
         switch skill {
         case .speaking:
             categories = [
@@ -46,8 +48,7 @@ class SkillCategoriesViewModel: ObservableObject {
             ]
         case .vocabulary:
             categories = [
-                SkillCategory(title: "Top 3000 Words", subtitle: "Essential vocabulary", icon: "⭐", progress: 0.05),
-                SkillCategory(title: "Idioms & Phrasal Verbs", subtitle: "Advanced expressions", icon: "🔥", progress: 0.0)
+                SkillCategory(title: "Top 3000 Words", subtitle: "20 words • A1 Core", icon: "⭐", progress: 0.05)
             ]
         }
     }

@@ -11,7 +11,7 @@ struct VocabNavBar: View {
 
     var body: some View {
         ZStack {
-            // Glassmorphism: material blur over tinted background
+            // Glassmorphism: material blur over tinted background, extends into safe area
             Color.Surface.base.opacity(0.80)
             Rectangle()
                 .fill(.ultraThinMaterial)
