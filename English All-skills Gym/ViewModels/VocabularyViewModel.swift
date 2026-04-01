@@ -11,7 +11,7 @@ enum SessionPhase: Equatable {
 }
 
 enum DrillStep: String {
-    case recognition
+    case meaningReview
     case muscleMemory
     case dictation
     case context
@@ -80,7 +80,7 @@ final class VocabularyViewModel {
         for word in wordsForSession {
             sessionResults[word.id] = DailyWordSessionResult()
 
-            allTasks.append(DrillTask(word: word, step: .recognition))
+            allTasks.append(DrillTask(word: word, step: .meaningReview))
             allTasks.append(DrillTask(word: word, step: .muscleMemory))
             allTasks.append(DrillTask(word: word, step: .dictation))
             if word.exampleSentence != nil {
@@ -179,49 +179,19 @@ final class VocabularyViewModel {
     }
 
     private func updateFlashcardState(for wordId: String, passed: Bool) {
-        let descriptor = FetchDescriptor<FlashcardState>(predicate: #Predicate { $0.wordId == wordId })
-        let states = try? modelContext.fetch(descriptor)
+        let srs = VocabSRSService.shared
+        let state = srs.getOrCreateState(wordId: wordId, lessonId: lesson.id, modelContext: modelContext)
 
-        let state: FlashcardState
-        if let existing = states?.first {
-            state = existing
-        } else {
-            state = FlashcardState(wordId: wordId, deckId: lesson.id)
-            state.firstLearnedDate = Date()
-            modelContext.insert(state)
-        }
-
-        state.totalReviews += 1
-        state.lastReviewDate = Date()
-        if passed { state.totalCorrect += 1 }
+        srs.updateState(state, isCorrect: passed)
 
         let profile = progressService.getOrCreateUserProfile(modelContext: modelContext)
         let threshold = profile.masteryThreshold
 
-        if passed {
-            state.successfulReps += 1
-
-            if state.repetition == 0 {
-                state.interval = 1
-            } else if state.repetition == 1 {
-                state.interval = 3
-            } else {
-                state.interval = Int(Double(state.interval) * state.easeFactor)
-            }
-            state.easeFactor = min(2.5, state.easeFactor + 0.15)
-            state.repetition += 1
-
-            if state.successfulReps >= threshold {
-                profile.totalWordsLearned += 1
-            }
-        } else {
-            state.successfulReps = 0
-            state.interval = 1
-            state.easeFactor = max(1.3, state.easeFactor - 0.20)
+        if passed && state.successfulReps >= threshold {
+            profile.totalWordsLearned += 1
         }
 
-        state.updateStatus(masteryThreshold: threshold)
-        state.nextReviewDate = Calendar.current.date(byAdding: .day, value: state.interval, to: Date()) ?? Date()
+        srs.finalizeState(state, masteryThreshold: threshold)
     }
 
     // MARK: - Helpers

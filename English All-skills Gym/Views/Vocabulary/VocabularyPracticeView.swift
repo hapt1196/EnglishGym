@@ -57,7 +57,7 @@ struct VocabularyPracticeView: View {
 
     @ViewBuilder
     private func stepContent(task: DrillTask) -> some View {
-        if task.step == .recognition {
+        if task.step == .meaningReview {
             VocabFlipCardStepView(
                 task: task,
                 onKnow: { viewModel.submitAnswer(isCorrect: true) },
@@ -106,7 +106,7 @@ struct VocabularyPracticeView: View {
 
     private func stepDisplayName(for step: DrillStep) -> String {
         switch step {
-        case .recognition: return "Recognition"
+        case .meaningReview: return "Meaning Review"
         case .muscleMemory: return "Muscle Memory"
         case .dictation:    return "Dictation"
         case .context:      return "Context"
