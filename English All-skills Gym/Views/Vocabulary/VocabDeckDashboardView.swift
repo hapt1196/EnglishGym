@@ -11,6 +11,7 @@ struct VocabDeckDashboardView: View {
 
     /// Drives NavigationLink to practice view
     @State private var navigateToPractice = false
+    @State private var navigateToMeaningReview = false
 
     var body: some View {
         NavigationStack {
@@ -43,6 +44,11 @@ struct VocabDeckDashboardView: View {
             .navigationDestination(isPresented: $navigateToPractice) {
                 if let lesson = JSONLoader.shared.getLessons(for: "vocab").first {
                     VocabularyPracticeView(lesson: lesson, modelContext: modelContext)
+                }
+            }
+            .navigationDestination(isPresented: $navigateToMeaningReview) {
+                if let lesson = JSONLoader.shared.getLessons(for: "vocab").first {
+                    MeaningReviewView(lesson: lesson, modelContext: modelContext)
                 }
             }
         }
@@ -145,6 +151,19 @@ struct VocabDeckDashboardView: View {
                     Text("Start Review")
                         .font(.labelLG)
                         .foregroundColor(Color.App.speaking)
+                        .padding(.horizontal, Spacing.lg)
+                        .padding(.vertical, Spacing.sm)
+                        .background(Color.white)
+                        .cornerRadius(CornerRadius.lg)
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    navigateToMeaningReview = true
+                } label: {
+                    Text("Xem nghĩa")
+                        .font(.labelLG)
+                        .foregroundColor(Color.App.listening)
                         .padding(.horizontal, Spacing.lg)
                         .padding(.vertical, Spacing.sm)
                         .background(Color.white)
