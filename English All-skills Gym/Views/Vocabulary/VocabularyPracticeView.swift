@@ -58,7 +58,7 @@ struct VocabularyPracticeView: View {
     @ViewBuilder
     private func stepContent(task: DrillTask) -> some View {
         if task.step == .meaningReview {
-            VocabFlipCardStepView(
+            MeaningReviewStepView(
                 task: task,
                 onKnow: { viewModel.submitAnswer(isCorrect: true) },
                 onDontKnow: { viewModel.submitAnswer(isCorrect: false) }
