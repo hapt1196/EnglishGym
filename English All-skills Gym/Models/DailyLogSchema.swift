@@ -81,7 +81,13 @@ final class UserProfile {
     var dailyGoalMinutes: Int = 15
     /// Mục tiêu XP/ngày: 10(Casual), 30(Regular), 50(Serious)
     var dailyGoalXP: Int = 30
-    
+
+    // MARK: Reminder Settings
+    /// Bật/tắt nhắc nhở học tập hàng ngày
+    var reminderEnabled: Bool = false
+    /// Thời gian nhắc nhở (chỉ giờ:phút, ngày mặc định không dùng)
+    var reminderTime: Date = Calendar.current.date(bySettingHour: 20, minute: 0, second: 0, of: Date()) ?? Date()
+
     init() {
         self.joinDate = Date()
     }
