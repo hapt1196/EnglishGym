@@ -28,6 +28,7 @@ struct EnglishGymApp: App {
     var body: some Scene {
         WindowGroup {
             MainTabView()
+                .withAppLocale()
         }
         .modelContainer(sharedModelContainer)
     }
