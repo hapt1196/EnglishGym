@@ -31,32 +31,23 @@ struct MainTabView: View {
             }
         }
         .tint(Color.App.speaking)
+        .onAppear { ScreenLogger.log("MainTabView") }
     }
 }
 
 // MARK: - Settings View
 
 struct SettingsView: View {
+    @Environment(\.modelContext) private var modelContext
+    @State private var viewModel: SettingsViewModel?
+
     var body: some View {
-        ZStack {
-            Color.Surface.base.ignoresSafeArea()
-
-            VStack(spacing: Spacing.lg) {
-                Image(systemName: "gearshape.fill")
-                    .font(.system(size: 56))
-                    .foregroundColor(Color.App.textSecondary)
-
-                Text("Settings")
-                    .font(.headlineMD)
-                    .foregroundColor(Color.App.textPrimary)
-
-                Text("Cài đặt ứng dụng sẽ được cập nhật sớm.")
-                    .font(.bodyMD)
-                    .foregroundColor(Color.App.textSecondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, Spacing.xxl)
+        RealSettingsView(viewModel: viewModel ?? SettingsViewModel(modelContext: modelContext))
+            .onAppear {
+                if viewModel == nil {
+                    viewModel = SettingsViewModel(modelContext: modelContext)
+                }
             }
-        }
     }
 }
 
