@@ -1,0 +1,11 @@
+{
+  "settings.title": "Cài đặt",
+  "settings.language": "Ngôn ngữ hiển thị",
+  "settings.language.en": "English",
+  "settings.language.vi": "Tiếng Việt",
+  "settings.reminders": "Nhắc nhở",
+  "settings.reminders.toggle": "Nhắc nhở học tập hàng ngày",
+  "settings.reminders.time": "Thời gian nhắc",
+  "reminder.title": "Hãy luyện tập nào!",
+  "reminder.body": "Giữ streak bằng cách học tiếng Anh hôm nay."
+}
