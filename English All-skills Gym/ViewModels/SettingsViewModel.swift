@@ -51,7 +51,8 @@ final class SettingsViewModel {
     }
 
     private var profile: UserProfile? {
-        try? modelContext.fetch(UserProfile.fetchRequest()).first
+        let descriptor = FetchDescriptor<UserProfile>()
+        return try? modelContext.fetch(descriptor).first
     }
 
     init(modelContext: ModelContext) {

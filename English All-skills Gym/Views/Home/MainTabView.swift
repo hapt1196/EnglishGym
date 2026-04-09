@@ -42,7 +42,8 @@ struct SettingsView: View {
     @State private var viewModel: SettingsViewModel?
 
     var body: some View {
-        RealSettingsView(viewModel: viewModel ?? SettingsViewModel(modelContext: modelContext))
+        RealSettingsView()
+            .environment(\.modelContext, modelContext)
             .onAppear {
                 if viewModel == nil {
                     viewModel = SettingsViewModel(modelContext: modelContext)
