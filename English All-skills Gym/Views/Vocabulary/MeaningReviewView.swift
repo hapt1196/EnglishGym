@@ -38,7 +38,7 @@ struct MeaningReviewView: View {
 
                         Spacer()
 
-                        Text("\(viewModel.currentIndex + 1) \(LocalizationManager.shared.t("vocab.of")) \(viewModel.totalCount)")
+                        Text("\(viewModel.currentIndex + 1) ").localized() + Text("vocab.of".localized()) + Text(" \(viewModel.totalCount)")
                             .font(.labelMD)
                             .foregroundColor(Color.App.textSecondary)
                     }
@@ -86,18 +86,18 @@ struct MeaningReviewView: View {
                 .font(.system(size: 80))
                 .foregroundColor(Color.App.vocabulary)
 
-            Text(LocalizationManager.shared.t("vocab.complete"))
+            Text("vocab.complete".localized())
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
-            (Text(LocalizationManager.shared.t("vocab.completedCount")) + Text(" \(viewModel.totalCount) ") + Text(LocalizationManager.shared.t("vocab.words")))
+            (Text("vocab.completedCount".localized()) + Text(" \(viewModel.totalCount) ").localized() + Text("vocab.words".localized()))
                 .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
                 .multilineTextAlignment(.center)
 
             Spacer()
 
-            VocabPrimaryButton(title: LocalizationManager.shared.t("vocab.returnBtn")) {
+            VocabPrimaryButton(title: "vocab.returnBtn".localized()) {
                 dismiss()
             }
             .padding(.horizontal, Spacing.lg)
@@ -113,18 +113,18 @@ struct MeaningReviewView: View {
                 .font(.system(size: 64))
                 .foregroundColor(Color.App.vocabulary)
 
-            Text(LocalizationManager.shared.t("vocab.noWords"))
+            Text("vocab.noWords".localized())
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text(LocalizationManager.shared.t("vocab.addNewWords"))
+            Text("vocab.addNewWords".localized())
                 .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
                 .multilineTextAlignment(.center)
 
             Spacer()
 
-            VocabPrimaryButton(title: LocalizationManager.shared.t("vocab.returnBtn")) {
+            VocabPrimaryButton(title: "vocab.returnBtn".localized()) {
                 dismiss()
             }
             .padding(.horizontal, Spacing.lg)
