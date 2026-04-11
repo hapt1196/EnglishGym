@@ -8,8 +8,8 @@ struct TransformationView: View {
     var body: some View {
         VStack(spacing: 0) {
             GrammarStepHeader(
-                step: 3, title: "ĐIỀN VÀO CHỖ TRỐNG",
-                subtitle: "Phân tích ngữ cảnh và điền đúng dạng",
+                step: 3, title: LocalizationManager.shared.t("grammar.fillBlank"),
+                subtitle: LocalizationManager.shared.t("grammar.fbInstruction"),
                 color: Color.App.vocabulary,
                 index: viewModel.trIndex,
                 total: viewModel.topic.exercises.transformations.count
@@ -37,7 +37,7 @@ struct TransformationView: View {
                                     .multilineTextAlignment(.center)
                                     .lineSpacing(6)
 
-                                Text("Gợi ý: \(ex.hint)")
+                                Text(LocalizationManager.shared.t("grammar.hint") + " \(ex.hint)")
                                     .font(.system(size: 13, weight: .medium))
                                     .foregroundColor(Color.App.vocabulary.opacity(0.8))
                                     .padding(.horizontal, 12).padding(.vertical, 6)
@@ -53,7 +53,7 @@ struct TransformationView: View {
                             // Input
                             TextField("", text: $viewModel.trInput)
                                 .placeholder(when: viewModel.trInput.isEmpty) {
-                                    Text("Điền vào chỗ ___ ...").foregroundColor(Color.App.textSecondary.opacity(0.5))
+                                    Text(LocalizationManager.shared.t("grammar.fillPlaceholder")).foregroundColor(Color.App.textSecondary.opacity(0.5))
                                 }
                                 .font(.system(size: 22, weight: .bold))
                                 .foregroundColor(Color.App.vocabulary)
@@ -71,7 +71,7 @@ struct TransformationView: View {
                     Spacer()
 
                     Button(action: { viewModel.submitTransformation() }) {
-                        Text("Kiểm tra")
+                        Text(LocalizationManager.shared.t("grammar.check"))
                             .font(.system(size: 18, weight: .bold)).foregroundColor(.white)
                             .frame(maxWidth: .infinity).padding(.vertical, 18)
                             .background(viewModel.trInput.isEmpty
@@ -85,6 +85,7 @@ struct TransformationView: View {
                 }
             }
         }
+        .onAppear { ScreenLogger.log("TransformationView") }
     }
 }
 
@@ -104,20 +105,20 @@ struct TRResultPanel: View {
                 .font(.system(size: 64))
                 .foregroundColor(isCorrect ? Color.App.accentGreen : Color.App.accentRed)
 
-            Text(isCorrect ? "Xuất sắc! 🔥" : "Cần ôn lại")
+            Text(isCorrect ? LocalizationManager.shared.t("grammar.excellent") : LocalizationManager.shared.t("grammar.needReview"))
                 .font(.system(size: 24, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
 
             VStack(spacing: 10) {
                 if !isCorrect {
                     HStack {
-                        Text("Bạn trả lời:").foregroundColor(Color.App.textSecondary)
+                        Text(LocalizationManager.shared.t("grammar.yourAnswer")).foregroundColor(Color.App.textSecondary)
                         Text(userInput).bold().foregroundColor(Color.App.accentRed)
                     }
                     .font(.system(size: 15))
                 }
                 HStack {
-                    Text("Đáp án đúng:").foregroundColor(Color.App.textSecondary)
+                    Text(LocalizationManager.shared.t("grammar.correctAnswer")).foregroundColor(Color.App.textSecondary)
                     Text(exercise.acceptedAnswers.first ?? "")
                         .bold().foregroundColor(Color.App.accentGreen)
                 }
@@ -136,7 +137,7 @@ struct TRResultPanel: View {
             Spacer()
 
             Button(action: onContinue) {
-                Text("Tiếp tục")
+                Text(LocalizationManager.shared.t("grammar.continueBtn"))
                     .font(.system(size: 18, weight: .bold)).foregroundColor(.white)
                     .frame(maxWidth: .infinity).padding(.vertical, 18)
                     .background(isCorrect ? Color.App.accentGreen : Color.App.accentRed)
