@@ -22,7 +22,7 @@ struct VocabularyPracticeView: View {
             if viewModel.queue.isEmpty && !viewModel.isFinished {
                 VStack(spacing: 16) {
                     ProgressView()
-                    Text(LocalizationManager.shared.t("vocab.loading"))
+                    Text("vocab.loading".localized())
                         .font(.bodyMD)
                         .foregroundColor(Color.App.textSecondary)
                 }
@@ -73,7 +73,7 @@ struct VocabularyPracticeView: View {
             .safeAreaInset(edge: .bottom) {
                 VStack {
                     VocabPrimaryButton(
-                        title: LocalizationManager.shared.t("vocab.check"),
+                        title: "vocab.check".localized(),
                         icon: "done_all",
                         isEnabled: !viewModel.currentInput.isEmpty,
                         action: checkAnswer
@@ -107,10 +107,10 @@ struct VocabularyPracticeView: View {
 
     private func stepDisplayName(for step: DrillStep) -> String {
         switch step {
-        case .meaningReview: return LocalizationManager.shared.t("vocab.meaningReview")
-        case .muscleMemory: return LocalizationManager.shared.t("vocab.muscleMemory")
-        case .dictation:    return LocalizationManager.shared.t("vocab.dictation")
-        case .context:      return LocalizationManager.shared.t("vocab.context")
+        case .meaningReview: return "vocab.meaningReview".localized()
+        case .muscleMemory: return "vocab.muscleMemory".localized()
+        case .dictation:    return "vocab.dictation".localized()
+        case .context:      return "vocab.context".localized()
         }
     }
 
@@ -141,12 +141,12 @@ struct FailStateView: View {
                 .font(.system(size: 80))
                 .foregroundColor(Color.App.error)
 
-            Text(LocalizationManager.shared.t("vocab.notAccurate"))
+            Text("vocab.notAccurate".localized())
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
             VStack(spacing: 8) {
-                Text(LocalizationManager.shared.t("vocab.correctAnswer"))
+                Text("vocab.correctAnswer".localized())
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
 
@@ -165,7 +165,7 @@ struct FailStateView: View {
 
             Spacer()
 
-            VocabPrimaryButton(title: LocalizationManager.shared.t("vocab.gotIt")) {
+            VocabPrimaryButton(title: "vocab.gotIt".localized()) {
                 onContinue()
             }
             .foregroundStyle(Color.App.error)
@@ -190,11 +190,11 @@ struct SessionCompleteView: View {
                 .font(.system(size: 80))
                 .foregroundColor(Color.App.vocabulary)
 
-            Text(LocalizationManager.shared.t("vocab.complete"))
+            Text("vocab.complete".localized())
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text(LocalizationManager.shared.t("vocab.sessionComplete"))
+            Text("vocab.sessionComplete".localized())
                 .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
                 .multilineTextAlignment(.center)
@@ -202,7 +202,7 @@ struct SessionCompleteView: View {
 
             Spacer()
 
-            VocabPrimaryButton(title: LocalizationManager.shared.t("vocab.returnBtn")) {
+            VocabPrimaryButton(title: "vocab.returnBtn".localized()) {
                 dismiss()
             }
             .padding(.horizontal, Spacing.lg)
