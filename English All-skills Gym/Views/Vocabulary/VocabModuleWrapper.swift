@@ -58,7 +58,7 @@ struct VocabReviewView: View {
 
             VStack(spacing: 0) {
                 VocabNavBar(
-                    title: LocalizationManager.shared.t("vocab.review"),
+                    title: "vocab.review".localized(),
                     showSettings: true,
                     onSettings: {}
                 )
@@ -70,7 +70,7 @@ struct VocabReviewView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: Spacing.md) {
-                            Text("\(dueWords.count) \(LocalizationManager.shared.t("vocab.wordsDue"))")
+                            Text("\(dueWords.count) ").localized() + Text("vocab.wordsDue".localized())
                                 .font(.headlineMD)
                                 .foregroundColor(Color.App.textPrimary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -95,11 +95,11 @@ struct VocabReviewView: View {
                 .font(.system(size: 64))
                 .foregroundColor(Color.App.listening)
 
-            Text(LocalizationManager.shared.t("vocab.allCaughtUp"))
+            Text("vocab.allCaughtUp".localized())
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text(LocalizationManager.shared.t("vocab.noWordsDue"))
+            Text("vocab.noWordsDue".localized())
                 .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
                 .multilineTextAlignment(.center)
@@ -114,7 +114,7 @@ struct VocabReviewView: View {
                     .font(.titleMD)
                     .foregroundColor(Color.App.textPrimary)
 
-                Text("\(LocalizationManager.shared.t("vocab.due")) \(state.nextReviewDate.formatted(.relative(presentation: .named)))")
+                Text("vocab.due".localized() + " \(state.nextReviewDate.formatted(.relative(presentation: .named)))")
                     .font(.labelSM)
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -161,7 +161,7 @@ struct VocabStatsView: View {
 
             VStack(spacing: 0) {
                 VocabNavBar(
-                    title: LocalizationManager.shared.t("vocab.stats"),
+                    title: "vocab.stats".localized(),
                     showSettings: true,
                     onSettings: {}
                 )
@@ -172,14 +172,14 @@ struct VocabStatsView: View {
                         statCard {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(LocalizationManager.shared.t("vocab.retentionRate"))
+                                    Text("vocab.retentionRate".localized())
                                         .font(.labelSM)
                                         .foregroundColor(Color.App.textSecondary)
                                         .textCase(.uppercase)
                                     Text("\(Int(avgAccuracy * 100))%")
                                         .font(.displayMD)
                                         .foregroundColor(Color.App.vocabulary)
-                                    Text(LocalizationManager.shared.t("vocab.accuracyAll"))
+                                    Text("vocab.accuracyAll".localized())
                                         .font(.bodySM)
                                         .foregroundColor(Color.App.textSecondary)
                                 }
@@ -203,7 +203,7 @@ struct VocabStatsView: View {
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Spacing.md) {
                             statCard {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(LocalizationManager.shared.t("vocab.totalWords"))
+                                    Text("vocab.totalWords".localized())
                                         .font(.labelSM)
                                         .foregroundColor(Color.App.textSecondary)
                                         .textCase(.uppercase)
@@ -216,7 +216,7 @@ struct VocabStatsView: View {
 
                             statCard {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(LocalizationManager.shared.t("dashboard.mastered"))
+                                    Text("dashboard.mastered".localized())
                                         .font(.labelSM)
                                         .foregroundColor(Color.App.textSecondary)
                                         .textCase(.uppercase)
@@ -260,7 +260,7 @@ struct VocabProfileView: View {
 
             VStack(spacing: 0) {
                 VocabNavBar(
-                    title: LocalizationManager.shared.t("vocab.profile"),
+                    title: "vocab.profile".localized(),
                     showSettings: true,
                     onSettings: {}
                 )
@@ -278,11 +278,11 @@ struct VocabProfileView: View {
                                         .foregroundColor(Color.App.textSecondary)
                                 }
 
-                            Text(LocalizationManager.shared.t("vocab.learner"))
+                            Text("vocab.learner".localized())
                                 .font(.headlineMD)
                                 .foregroundColor(Color.App.textPrimary)
 
-                            Text(LocalizationManager.shared.t("vocab.tagline"))
+                            Text("vocab.tagline".localized())
                                 .font(.bodyMD)
                                 .foregroundColor(Color.App.textSecondary)
                         }
@@ -299,13 +299,13 @@ struct VocabProfileView: View {
 
                         // Settings list
                         VStack(spacing: 0) {
-                            profileRow(icon: "gearshape.fill", title: LocalizationManager.shared.t("vocab.settings"), color: Color.App.textSecondary)
+                            profileRow(icon: "gearshape.fill", title: "vocab.settings".localized(), color: Color.App.textSecondary)
                             Divider().background(Color.Surface.containerHigh).padding(.horizontal, Spacing.lg)
-                            profileRow(icon: "bell.fill", title: LocalizationManager.shared.t("vocab.notifications"), color: Color.App.vocabulary)
+                            profileRow(icon: "bell.fill", title: "vocab.notifications".localized(), color: Color.App.vocabulary)
                             Divider().background(Color.Surface.containerHigh).padding(.horizontal, Spacing.lg)
-                            profileRow(icon: "questionmark.circle.fill", title: LocalizationManager.shared.t("vocab.help"), color: Color.App.listening)
+                            profileRow(icon: "questionmark.circle.fill", title: "vocab.help".localized(), color: Color.App.listening)
                             Divider().background(Color.Surface.containerHigh).padding(.horizontal, Spacing.lg)
-                            profileRow(icon: "info.circle.fill", title: LocalizationManager.shared.t("vocab.about"), color: Color.App.speaking)
+                            profileRow(icon: "info.circle.fill", title: "vocab.about".localized(), color: Color.App.speaking)
                         }
                         .background(Color.Surface.card)
                         .cornerRadius(CornerRadius.xl)
