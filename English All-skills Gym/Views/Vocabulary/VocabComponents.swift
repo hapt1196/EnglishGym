@@ -84,7 +84,7 @@ struct VocabStepProgress: View {
     var body: some View {
         VStack(spacing: Spacing.xs) {
             HStack {
-                Text(String(format: LocalizationManager.shared.t("vocab.stepOf"), currentStep, totalSteps))
+                Text(String(format: "vocab.stepOf".localized(), currentStep, totalSteps))
                     .font(.labelMD)
                     .foregroundColor(Color.App.vocabulary)
                     .textCase(.uppercase)
@@ -274,10 +274,10 @@ struct VocabTabBar: View {
     let onTabSelect: (Tab) -> Void
 
     enum Tab: String, CaseIterable {
-        case learn = "Learn"
-        case review = "Review"
-        case stats = "Stats"
-        case profile = "Profile"
+        case learn = "vocab.learn"
+        case review = "vocab.review"
+        case stats = "vocab.stats"
+        case profile = "vocab.profile"
 
         var icon: String {
             switch self {
@@ -336,7 +336,7 @@ struct VocabTabBar: View {
                 }
                 .frame(width: isActive ? 52 : 28, height: 32)
 
-                Text(tab.rawValue)
+                Text(tab.rawValue).localized()
                     .font(.labelSM)
                     .foregroundColor(isActive ? Color.App.speaking : Color.App.textSecondary)
             }
