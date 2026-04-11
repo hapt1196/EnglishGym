@@ -20,10 +20,10 @@ struct ReadingCategoryListView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     // Header
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("READING GYM")
+                        Text("reading.badge").localized()
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(Color.App.reading)
-                        Text("Luyện Đọc Hiểu")
+                        Text("reading.title").localized()
                             .font(.system(size: 28, weight: .bold))
                             .foregroundColor(Color.App.textPrimary)
                     }
@@ -32,8 +32,8 @@ struct ReadingCategoryListView: View {
                     if categories.isEmpty {
                         EmptyStateView(
                             icon: "book.closed",
-                            title: "Chưa có dữ liệu",
-                            message: "Đang tải bài đọc..."
+                            title: "reading.noData".localized(),
+                            message: "reading.loading".localized()
                         )
                         .frame(maxWidth: .infinity)
                         .padding(.top, 60)
@@ -53,6 +53,7 @@ struct ReadingCategoryListView: View {
         }
         .navigationBarHidden(true)
         .onAppear {
+            ScreenLogger.log("ReadingCategoryListView")
             seedReadingDataIfNeeded()
         }
     }
@@ -94,7 +95,7 @@ struct ReadingCategoryCard: View {
                 HStack(spacing: 4) {
                     Image(systemName: "doc.text")
                         .font(.system(size: 12))
-                    Text("\(category.articles.count) bài")
+                    Text("\(category.articles.count) \(LocalizationManager.shared.t("reading.articles"))")
                         .font(.system(size: 12, weight: .medium))
                 }
                 .foregroundColor(Color.App.textSecondary)
