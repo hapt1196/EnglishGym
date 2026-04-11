@@ -25,7 +25,9 @@ struct ListeningCategoryListView: View {
                 .padding(.bottom, 40)
             }
         }
-        .onAppear { print("📋 ListeningCategoryListView appeared - \(listeningCategory.title)") }
+        .onAppear {
+            ScreenLogger.log("ListeningCategoryListView", details: listeningCategory.title)
+        }
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(item: $selectedDrill) { drill in
             ListeningDrillView(
@@ -56,9 +58,9 @@ struct ListeningCategoryListView: View {
                 .multilineTextAlignment(.center)
 
             HStack(spacing: 16) {
-                metadataChip(icon: "clock", text: "Varies")
-                metadataChip(icon: "headphones", text: "\(listeningCategory.topics.count) topic(s)")
-                metadataChip(icon: "star.fill", text: "All levels")
+                metadataChip(icon: "clock", text: "listening.varies".localized())
+                metadataChip(icon: "headphones", text: "\(listeningCategory.topics.count) \(LocalizationManager.shared.t("listening.topics"))")
+                metadataChip(icon: "star.fill", text: "listening.allLevels".localized())
             }
         }
         .frame(maxWidth: .infinity)
