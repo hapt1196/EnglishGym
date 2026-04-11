@@ -104,6 +104,7 @@ final class LocalizationManager {
         "vocab.context":               "Context",
         "vocab.step":                  "Step",
         "vocab.of":                    "of",
+        "vocab.stepOf":                "Step %1$d of %2$d",
         "vocab.typePlaceholder":       "Type the word here...",
         "vocab.focusSpelling":         "Focus on the spelling: notice the unique letter pattern.",
         "vocab.complete":              "Complete!",
@@ -128,6 +129,7 @@ final class LocalizationManager {
         "vocab.accuracyAll":           "accuracy across all reviews",
         "vocab.totalWords":            "Total Words",
         "vocab.profile":               "Profile",
+        "vocab.learn":                 "Learn",
         "vocab.learner":               "English Learner",
         "vocab.tagline":               "Keep going! Consistency is key.",
         "vocab.settings":              "Settings",
@@ -141,6 +143,8 @@ final class LocalizationManager {
         "vocab.sortNewest":            "Newest",
         "vocab.sortAZ":                "A – Z",
         "vocab.sortZA":                "Z – A",
+        "vocab.nextReview":            "Next Review",
+        "vocab.sessionComplete":        "You completed your vocabulary review session today.",
 
         // MARK: - Grammar
         "grammar.title":               "Grammar Gym",
@@ -276,13 +280,16 @@ final class LocalizationManager {
 
         // MARK: - Writing
         "writing.title":               "Writing",
+        "writing.badge":              "WRITING",
         "writing.drill":               "4-Station Drill",
         "writing.desc":                "Master academic writing through Translation, Expansion, Paraphrasing, and Block-Building exercises.",
         "writing.empty":               "No writing topics available",
         "writing.checkLater":          "Check back later for new content.",
-        "writing.back":                "Back",
         "writing.precision":           "Precision & Structure",
         "writing.drills":              "Available Drills",
+        "writing.levelShort":          "Lvl",
+        "writing.min":                 "min",
+        "writing.drillsCount":        "drills",
         "writing.quitTitle":           "Quit Writing Drill?",
         "writing.cancel":               "Cancel",
         "writing.quit":                "Quit",
@@ -304,13 +311,10 @@ final class LocalizationManager {
         "writing.words":               "words",
         "writing.sampleAnswer":        "SAMPLE ANSWER",
         "writing.finish":              "Finish",
-        "writing.station1":            "Station 1: Translation",
-        "writing.station2":            "Station 2: Expansion",
-        "writing.station3":            "Station 3: Paraphrasing",
-        "writing.station4":            "Station 4: Block Building",
 
         // MARK: - Speaking
         "speaking.title":              "Speaking Drill",
+        "speaking.speakingDrill":      "SPEAKING DRILL",
         "speaking.accuracy":           "ACCURACY",
         "speaking.nextStage":          "NEXT STAGE",
         "speaking.retryMsg":           "Need >80% to pass. Try again!",
@@ -323,6 +327,7 @@ final class LocalizationManager {
         "speaking.stage1":             "Stage 1",
         "speaking.stage2":             "Stage 2",
         "speaking.stage3":             "Stage 3",
+        "speaking.stage4":             "Stage 4",
         "speaking.wordMastery":        "Word Mastery",
         "speaking.chunkPractice":      "Chunk Practice",
         "speaking.sentenceFluency":    "Sentence Fluency",
@@ -338,6 +343,8 @@ final class LocalizationManager {
         "speaking.listenPronunciation": "Listen to pronunciation",
         "speaking.playing":            "Playing...",
         "speaking.focusOn":            "Focus on",
+        "speaking.speakFor":           "Speak for",
+        "speaking.seconds":           "seconds",
 
         // MARK: - Shared
         "shared.home":                 "Home",
@@ -352,7 +359,9 @@ final class LocalizationManager {
         "shared.accurate":             "Correct!",
         "shared.notAccurate":          "Not correct",
         "shared.next":                 "Next",
-        "shared.skip":                 "Skip"
+        "shared.skip":                 "Skip",
+        "shared.level":                "Level",
+        "shared.levelShort":           "Lvl"
     ]
 
     private let viStrings: [String: String] = [
@@ -427,6 +436,7 @@ final class LocalizationManager {
         "vocab.context":              "Ngữ Cảnh",
         "vocab.step":                 "Bước",
         "vocab.of":                   "trong",
+        "vocab.stepOf":               "Bước %1$d trong %2$d",
         "vocab.typePlaceholder":      "Gõ từ vào đây...",
         "vocab.focusSpelling":        "Tập trung vào cách viết: chú ý mẫu chữ cái đặc biệt.",
         "vocab.complete":             "Hoàn Thành!",
@@ -451,6 +461,7 @@ final class LocalizationManager {
         "vocab.accuracyAll":          "độ chính xác qua tất cả bài ôn",
         "vocab.totalWords":           "Tổng Số Từ",
         "vocab.profile":              "Hồ Sơ",
+        "vocab.learn":                "Học",
         "vocab.learner":              "Người Học Tiếng Anh",
         "vocab.tagline":              "Tiếp tục nào! Kiên trì là chìa khóa.",
         "vocab.settings":             "Cài Đặt",
@@ -464,6 +475,8 @@ final class LocalizationManager {
         "vocab.sortNewest":           "Mới Nhất",
         "vocab.sortAZ":               "A – Z",
         "vocab.sortZA":               "Z – A",
+        "vocab.nextReview":           "Lần Ôn Tiếp",
+        "vocab.sessionComplete":      "Bạn đã hoàn thành phiên ôn tập từ vựng hôm nay.",
 
         // MARK: - Grammar
         "grammar.title":              "Luyện Ngữ Pháp",
@@ -599,13 +612,16 @@ final class LocalizationManager {
 
         // MARK: - Writing
         "writing.title":               "Viết Bài",
+        "writing.badge":               "VIẾT BÀI",
         "writing.drill":               "Luyện Tập 4 Trạm",
         "writing.desc":                "Thành thạo viết học thuật qua Dịch, Mở Rộng, Diễn Giải và Xây Dựng Đoạn.",
         "writing.empty":               "Chưa có chủ đề viết",
         "writing.checkLater":          " Quay lại sau để có nội dung mới.",
-        "writing.back":                "Quay Lại",
         "writing.precision":           "Chính Xác & Cấu Trúc",
         "writing.drills":             "Bài Tập Hiện Có",
+        "writing.levelShort":         "Cấp",
+        "writing.min":                "phút",
+        "writing.drillsCount":        "bài",
         "writing.quitTitle":          "Thoát Luyện Viết?",
         "writing.cancel":               "Hủy",
         "writing.quit":                "Thoát",
@@ -634,6 +650,7 @@ final class LocalizationManager {
 
         // MARK: - Speaking
         "speaking.title":              "Luyện Nói",
+        "speaking.speakingDrill":      "LUYỆN NÓI",
         "speaking.accuracy":           "ĐỘ CHÍNH XÁC",
         "speaking.nextStage":          "CHẶNG TIẾP THEO",
         "speaking.retryMsg":           "Cần đạt >80% để qua chặng. Hãy thử lại!",
@@ -646,6 +663,7 @@ final class LocalizationManager {
         "speaking.stage1":             "Chặng 1",
         "speaking.stage2":             "Chặng 2",
         "speaking.stage3":             "Chặng 3",
+        "speaking.stage4":             "Chặng 4",
         "speaking.wordMastery":         "Thành Thạo Từ Vựng",
         "speaking.chunkPractice":      "Luyện Cụm Từ",
         "speaking.sentenceFluency":    "Lưu Loát Câu",
@@ -661,6 +679,8 @@ final class LocalizationManager {
         "speaking.listenPronunciation": "Nghe phát âm mẫu",
         "speaking.playing":            "Đang phát...",
         "speaking.focusOn":            "Tập trung vào",
+        "speaking.speakFor":           "Nói trong",
+        "speaking.seconds":            "giây",
 
         // MARK: - Shared
         "shared.home":                 "Trang Chủ",
@@ -675,7 +695,9 @@ final class LocalizationManager {
         "shared.accurate":              "Chính xác!",
         "shared.notAccurate":          "Chưa đúng",
         "shared.next":                  "Tiếp",
-        "shared.skip":                  "Bỏ Qua"
+        "shared.skip":                  "Bỏ Qua",
+        "shared.level":                "Cấp",
+        "shared.levelShort":           "Cấp"
     ]
 }
 
