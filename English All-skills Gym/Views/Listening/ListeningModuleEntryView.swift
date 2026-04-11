@@ -21,9 +21,12 @@ struct ListeningModuleEntryView: View {
                 content
             }
         }
-        .navigationTitle("Listening")
+        .navigationTitle("listening.title").localized()
         .navigationBarTitleDisplayMode(.large)
-        .onAppear { loadCategories() }
+        .onAppear {
+            ScreenLogger.log("ListeningModuleEntryView")
+            loadCategories()
+        }
     }
 
     // MARK: - Content
@@ -52,7 +55,7 @@ struct ListeningModuleEntryView: View {
             HStack(spacing: 8) {
                 Image(systemName: "headphones")
                     .font(.system(size: 16, weight: .bold))
-                Text("4-Station Drill")
+                Text("listening.drill").localized()
                     .font(.system(size: 14, weight: .semibold))
             }
             .foregroundColor(Color.App.listening)
@@ -60,7 +63,7 @@ struct ListeningModuleEntryView: View {
             .background(Color.App.listening.opacity(0.1))
             .cornerRadius(20)
 
-            Text("Train your ears through Dictation, Transcript Detective, Visual Mapping, and Gap-Fill exercises.")
+            Text("listening.desc").localized()
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
                 .lineSpacing(4)
@@ -77,11 +80,11 @@ struct ListeningModuleEntryView: View {
                 .font(.system(size: 48))
                 .foregroundColor(Color.App.listening.opacity(0.4))
 
-            Text("No listening topics available")
+            Text("listening.empty").localized()
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundColor(Color.App.textSecondary)
 
-            Text("Check back later for new content.")
+            Text("listening.checkLater").localized()
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Color.App.textSecondary.opacity(0.7))
         }
