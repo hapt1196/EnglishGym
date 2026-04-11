@@ -16,7 +16,7 @@ struct GrammarTopicListView: View {
                     Button(action: { dismiss() }) {
                         HStack(spacing: 6) {
                             Image(systemName: "chevron.left").font(.system(size: 16, weight: .bold))
-                            Text("Trở về").font(.system(size: 17, weight: .semibold))
+                            Text(LocalizationManager.shared.t("grammar.back")).font(.system(size: 17, weight: .semibold))
                         }
                         .foregroundColor(Color.App.textPrimary)
                     }
@@ -27,11 +27,11 @@ struct GrammarTopicListView: View {
                 // Title
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("BỘ BÀI").font(.system(size: 13, weight: .semibold))
+                        Text(LocalizationManager.shared.t("grammar.deckBadge")).font(.system(size: 13, weight: .semibold))
                             .foregroundColor(Color.App.grammar)
                         Text(deck.title).font(.system(size: 24, weight: .bold))
                             .foregroundColor(Color.App.textPrimary)
-                        Text("\(viewModel.completedCount(in: deck))/\(deck.totalTopics) chủ đề hoàn thành")
+                        Text("\(viewModel.completedCount(in: deck))/\(deck.totalTopics) \(LocalizationManager.shared.t("grammar.topicsCompleted"))")
                             .font(.system(size: 14, weight: .medium))
                             .foregroundColor(Color.App.textSecondary)
                     }
@@ -55,6 +55,9 @@ struct GrammarTopicListView: View {
             }
         }
         .navigationBarHidden(true)
+        .onAppear {
+            ScreenLogger.log("GrammarTopicListView", details: deck.title)
+        }
     }
 }
 
@@ -88,7 +91,7 @@ struct TopicRowCard: View {
                     .foregroundColor(Color.App.textSecondary)
                 HStack(spacing: 4) {
                     Image(systemName: "clock").font(.system(size: 11))
-                    Text("~\(topic.estimatedMinutes) phút")
+                    Text("~\(topic.estimatedMinutes) \(LocalizationManager.shared.t("grammar.estimatedMinutes"))")
                         .font(.system(size: 12, weight: .medium))
                 }
                 .foregroundColor(Color.App.textSecondary.opacity(0.7))
@@ -101,7 +104,7 @@ struct TopicRowCard: View {
                     Text("\(p.bestScore)")
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(p.isCompleted ? Color.App.grammar : Color.App.vocabulary)
-                    Text("điểm").font(.system(size: 11)).foregroundColor(Color.App.textSecondary)
+                    Text(LocalizationManager.shared.t("grammar.points")).font(.system(size: 11)).foregroundColor(Color.App.textSecondary)
                 }
             } else {
                 Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold))
@@ -155,5 +158,6 @@ struct GrammarWorkoutView: View {
         }
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .tabBar)
+        .onAppear { ScreenLogger.log("GrammarWorkoutView", details: vm.topic.title) }
     }
 }
