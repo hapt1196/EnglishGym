@@ -17,7 +17,7 @@ struct WritingCategoryListView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "chevron.left")
                                 .font(.system(size: 16, weight: .bold))
-                            Text("Back")
+                            Text("shared.back").localized()
                                 .font(.system(size: 17, weight: .semibold))
                         }
                         .foregroundColor(Color.App.textPrimary)
@@ -29,11 +29,11 @@ struct WritingCategoryListView: View {
                 // Title section
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("WRITING")
+                        Text("writing.badge").localized()
                             .font(.system(size: 13, weight: .bold))
                             .foregroundColor(Color.App.writing)
 
-                        Text("Precision & Structure")
+                        Text("writing.precision").localized()
                             .font(.system(size: 24, weight: .bold))
                             .foregroundColor(Color.App.textPrimary)
                     }
@@ -56,6 +56,7 @@ struct WritingCategoryListView: View {
             }
         }
         .navigationBarHidden(true)
+        .onAppear { ScreenLogger.log("WritingCategoryListView") }
     }
 }
 
@@ -89,9 +90,18 @@ private struct WritingCategoryCard: View {
                     .lineLimit(2)
 
                 HStack(spacing: 12) {
-                    Label("\(topic.estimatedMinutes) min", systemImage: "clock")
-                    Label("Lvl \(topic.difficultyLevel)", systemImage: "star.fill")
-                    Label("\(topic.exercises.count) drills", systemImage: "list.bullet")
+                    Label {
+                        Text("\(topic.estimatedMinutes) ")
+                        Text("writing.min").localized()
+                    } icon: { Image(systemName: "clock") }
+                    Label {
+                        Text("writing.levelShort").localized()
+                        Text(" \(topic.difficultyLevel)")
+                    } icon: { Image(systemName: "star.fill") }
+                    Label {
+                        Text("\(topic.exercises.count) ")
+                        Text("writing.drillsCount").localized()
+                    } icon: { Image(systemName: "list.bullet") }
                 }
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)

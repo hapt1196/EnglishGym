@@ -23,9 +23,10 @@ struct WritingModuleEntryView: View {
                 content
             }
         }
-        .navigationTitle("Writing")
+        .navigationTitle(LocalizationManager.shared.t("writing.title"))
         .navigationBarTitleDisplayMode(.large)
         .onAppear {
+            ScreenLogger.log("WritingModuleEntryView")
             loadTopics()
         }
     }
@@ -58,7 +59,7 @@ struct WritingModuleEntryView: View {
             HStack(spacing: 8) {
                 Image(systemName: "pencil.and.outline")
                     .font(.system(size: 16, weight: .bold))
-                Text("4-Station Drill")
+                Text("writing.drill").localized()
                     .font(.system(size: 14, weight: .semibold))
             }
             .foregroundColor(Color.App.writing)
@@ -66,7 +67,7 @@ struct WritingModuleEntryView: View {
             .background(Color.App.writing.opacity(0.1))
             .cornerRadius(20)
 
-            Text("Master academic writing through Translation, Expansion, Paraphrasing, and Block-Building exercises.")
+            Text("writing.desc").localized()
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
                 .lineSpacing(4)
@@ -83,11 +84,11 @@ struct WritingModuleEntryView: View {
                 .font(.system(size: 48))
                 .foregroundColor(Color.App.writing.opacity(0.4))
 
-            Text("No writing topics available")
+            Text("writing.empty").localized()
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundColor(Color.App.textSecondary)
 
-            Text("Check back later for new content.")
+            Text("writing.checkLater").localized()
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Color.App.textSecondary.opacity(0.7))
         }
@@ -138,9 +139,24 @@ private struct WritingTopicCard: View {
 
                 // Metadata row
                 HStack(spacing: 12) {
-                    Label("\(topic.estimatedMinutes)m", systemImage: "clock")
-                    Label("Lvl \(topic.difficultyLevel)", systemImage: "star.fill")
-                    Label("\(topic.exercises.count) drills", systemImage: "list.bullet")
+                    Label {
+                        Text("\(topic.estimatedMinutes)m")
+                            .font(.system(size: 12, weight: .medium))
+                        Text("writing.min").localized()
+                            .font(.system(size: 12, weight: .medium))
+                    } icon: { Image(systemName: "clock") }
+                    Label {
+                        Text("writing.levelShort").localized()
+                            .font(.system(size: 12, weight: .medium))
+                        Text(" \(topic.difficultyLevel)")
+                            .font(.system(size: 12, weight: .medium))
+                    } icon: { Image(systemName: "star.fill") }
+                    Label {
+                        Text("\(topic.exercises.count) ")
+                            .font(.system(size: 12, weight: .medium))
+                        Text("writing.drillsCount").localized()
+                            .font(.system(size: 12, weight: .medium))
+                    } icon: { Image(systemName: "list.bullet") }
                 }
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)

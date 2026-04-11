@@ -19,7 +19,7 @@ struct WritingTopicDetailView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "chevron.left")
                                 .font(.system(size: 16, weight: .bold))
-                            Text("Back")
+                            Text("shared.back").localized()
                                 .font(.system(size: 17, weight: .semibold))
                         }
                         .foregroundColor(Color.App.textPrimary)
@@ -54,9 +54,35 @@ struct WritingTopicDetailView: View {
                                 .lineSpacing(4)
 
                             HStack(spacing: 16) {
-                                metadataChip(icon: "clock", text: "\(topic.estimatedMinutes) min")
-                                metadataChip(icon: "star.fill", text: "Level \(topic.difficultyLevel)")
-                                metadataChip(icon: "list.bullet", text: "\(topic.exercises.count) drills")
+                                HStack(spacing: 4) {
+                                    Image(systemName: "clock").font(.system(size: 12))
+                                    Text("\(topic.estimatedMinutes)m").font(.system(size: 13, weight: .medium))
+                                    Text("writing.min").localized().font(.system(size: 13, weight: .medium))
+                                }
+                                .foregroundColor(Color.App.textSecondary)
+                                .padding(.horizontal, 12).padding(.vertical, 6)
+                                .background(Color.App.background)
+                                .cornerRadius(20)
+
+                                HStack(spacing: 4) {
+                                    Image(systemName: "star.fill").font(.system(size: 12))
+                                    Text("shared.level").localized().font(.system(size: 13, weight: .medium))
+                                    Text(" \(topic.difficultyLevel)").font(.system(size: 13, weight: .medium))
+                                }
+                                .foregroundColor(Color.App.textSecondary)
+                                .padding(.horizontal, 12).padding(.vertical, 6)
+                                .background(Color.App.background)
+                                .cornerRadius(20)
+
+                                HStack(spacing: 4) {
+                                    Image(systemName: "list.bullet").font(.system(size: 12))
+                                    Text("\(topic.exercises.count) ").font(.system(size: 13, weight: .medium))
+                                    Text("writing.drillsCount").localized().font(.system(size: 13, weight: .medium))
+                                }
+                                .foregroundColor(Color.App.textSecondary)
+                                .padding(.horizontal, 12).padding(.vertical, 6)
+                                .background(Color.App.background)
+                                .cornerRadius(20)
                             }
                         }
                         .frame(maxWidth: .infinity)
@@ -67,7 +93,7 @@ struct WritingTopicDetailView: View {
 
                         // Exercise list
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Available Drills")
+                            Text("writing.drills").localized()
                                 .font(.system(size: 13, weight: .bold))
                                 .foregroundColor(Color.App.textSecondary)
                                 .textCase(.uppercase)
@@ -98,20 +124,9 @@ struct WritingTopicDetailView: View {
                 }
             )
         }
+        .onAppear { ScreenLogger.log("WritingTopicDetailView", details: topic.title) }
     }
 
-    private func metadataChip(icon: String, text: String) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: icon)
-                .font(.system(size: 12))
-            Text(text)
-                .font(.system(size: 13, weight: .medium))
-        }
-        .foregroundColor(Color.App.textSecondary)
-        .padding(.horizontal, 12).padding(.vertical, 6)
-        .background(Color.App.background)
-        .cornerRadius(20)
-    }
 }
 
 // MARK: - Exercise Row
