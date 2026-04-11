@@ -15,9 +15,9 @@ struct Station4_ComprehensionView: View {
             // Question Banner
             if let task = viewModel.currentComprehensionTask {
                 QuestionBannerView(
-                    question: "Đúng hay Sai?",
+                    question: "reading.trueOrFalse".localized(),
                     stationNumber: 4,
-                    stationName: "Comprehension"
+                    stationName: "reading.comprehension".localized()
                 )
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
@@ -27,8 +27,8 @@ struct Station4_ComprehensionView: View {
                 VStack(spacing: 24) {
                     // Comprehension Method Explanation
                     ReadingMethodCard(
-                        title: "📌 Comprehension là gì?",
-                        subtitle: "Đánh giá statement đúng/sai dựa trên văn bản",
+                        title: "reading.comprehension".localized(),
+                        subtitle: "reading.compDesc".localized(),
                         content: """
                         **Cách làm:**
                         1. Đọc statement cần đánh giá
@@ -69,13 +69,13 @@ struct Station4_ComprehensionView: View {
                     // Progress
                     if !viewModel.comprehensionTasks.isEmpty {
                         HStack {
-                            Text("Tiến độ: \(viewModel.currentComprehensionIndex + 1)/\(viewModel.comprehensionTasks.count)")
+                            Text("reading.progress".localized() + " \(viewModel.currentComprehensionIndex + 1)/\(viewModel.comprehensionTasks.count)")
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundColor(Color.App.textSecondary)
 
                             Spacer()
 
-                            Button("Kết thúc") {
+                            Button("reading.continueBtn".localized()) {
                                 viewModel.nextStation()
                             }
                             .font(.system(size: 14, weight: .bold))
@@ -90,7 +90,7 @@ struct Station4_ComprehensionView: View {
                         HStack(spacing: 8) {
                             Image(systemName: "arrow.left")
                                 .foregroundColor(Color.App.grammar)
-                            Text("Sai")
+                            Text("reading.false".localized())
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundColor(Color.App.textSecondary)
                         }
@@ -98,7 +98,7 @@ struct Station4_ComprehensionView: View {
                         Spacer()
 
                         HStack(spacing: 8) {
-                            Text("Đúng")
+                            Text("reading.true".localized())
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundColor(Color.App.textSecondary)
                             Image(systemName: "arrow.right")
@@ -112,6 +112,7 @@ struct Station4_ComprehensionView: View {
             }
         }
         .background(Color.App.background.ignoresSafeArea())
+        .onAppear { ScreenLogger.log("Station4_ComprehensionView") }
     }
 }
 
@@ -135,7 +136,7 @@ struct SwipeableCardView: View {
         VStack(spacing: 20) {
             // Statement
             VStack(alignment: .leading, spacing: 12) {
-                Text("STATEMENT")
+                Text("reading.trueOrFalse".localized())
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .tracking(1)
