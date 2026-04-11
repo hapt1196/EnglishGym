@@ -7,8 +7,8 @@ struct ErrorCorrectionView: View {
     var body: some View {
         VStack(spacing: 0) {
             GrammarStepHeader(
-                step: 1, title: "SỬA LỖI",
-                subtitle: "Chạm vào từ sai và gõ từ đúng",
+                step: 1, title: LocalizationManager.shared.t("grammar.errorCorrection"),
+                subtitle: LocalizationManager.shared.t("grammar.ecInstruction"),
                 color: Color.App.accentRed,
                 index: viewModel.ecIndex,
                 total: viewModel.topic.exercises.errorCorrections.count
@@ -37,14 +37,14 @@ struct ErrorCorrectionView: View {
                             // Input field (shown when a word is tapped)
                             if viewModel.ecTappedIndex != nil {
                                 VStack(spacing: 8) {
-                                    Text("Gõ từ đúng:")
+                                    Text(LocalizationManager.shared.t("grammar.typeCorrect"))
                                         .font(.system(size: 13, weight: .semibold))
                                         .foregroundColor(Color.App.textSecondary)
                                         .frame(maxWidth: .infinity, alignment: .leading)
 
                                     TextField("", text: $viewModel.ecTypedReplacement)
                                         .placeholder(when: viewModel.ecTypedReplacement.isEmpty) {
-                                            Text("Nhập từ đúng...").foregroundColor(Color.App.textSecondary.opacity(0.5))
+                                            Text(LocalizationManager.shared.t("grammar.placeholder")).foregroundColor(Color.App.textSecondary.opacity(0.5))
                                         }
                                         .font(.system(size: 22, weight: .bold))
                                         .foregroundColor(Color.App.accentRed)
@@ -65,7 +65,7 @@ struct ErrorCorrectionView: View {
                     Spacer()
 
                     Button(action: { viewModel.submitErrorCorrection() }) {
-                        Text("Kiểm tra")
+                        Text(LocalizationManager.shared.t("grammar.check"))
                             .font(.system(size: 18, weight: .bold))
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
@@ -80,6 +80,7 @@ struct ErrorCorrectionView: View {
                 }
             }
         }
+        .onAppear { ScreenLogger.log("ErrorCorrectionView") }
     }
 }
 
@@ -95,7 +96,7 @@ struct SentenceWordTapView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Tìm và sửa lỗi trong câu:")
+            Text(LocalizationManager.shared.t("grammar.ecInstruction"))
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundColor(Color.App.textSecondary)
 
@@ -188,14 +189,18 @@ struct ECResultPanel: View {
                 .font(.system(size: 64))
                 .foregroundColor(isCorrect ? Color.App.accentGreen : Color.App.accentRed)
 
-            Text(isCorrect ? "Chính xác! 🎉" : "Chưa đúng")
+            Text(isCorrect ? LocalizationManager.shared.t("grammar.correct") : LocalizationManager.shared.t("grammar.wrong"))
                 .font(.system(size: 24, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
 
             VStack(spacing: 8) {
-                Text("Đáp án đúng: **\(exercise.correctWord)**")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(Color.App.textPrimary)
+                HighlightedText(
+                    text: LocalizationManager.shared.t("grammar.correctAnswer") + " **\(exercise.correctWord)**",
+                    highlights: [exercise.correctWord],
+                    highlightColor: Color.App.accentGreen
+                )
+                .font(.system(size: 16, weight: .medium))
+                .foregroundColor(Color.App.textPrimary)
                 Text(exercise.explanation)
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(Color.App.textSecondary)
@@ -209,7 +214,7 @@ struct ECResultPanel: View {
             Spacer()
 
             Button(action: onContinue) {
-                Text("Tiếp tục")
+                Text(LocalizationManager.shared.t("grammar.continueBtn"))
                     .font(.system(size: 18, weight: .bold))
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
