@@ -31,7 +31,7 @@ struct VocabSpellingStepView: View {
                         Image(systemName: "lightbulb.fill")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(Color.App.vocabulary)
-                        Text(LocalizationManager.shared.t("vocab.focusSpelling"))
+                        Text("vocab.focusSpelling".localized())
                             .font(.bodySM)
                             .italic()
                             .foregroundColor(Color.App.textSecondary)
@@ -95,7 +95,7 @@ struct VocabSpellingStepView: View {
         VStack(spacing: Spacing.md) {
             VocabGlassInput(
                 text: $viewModel.currentInput,
-                placeholder: LocalizationManager.shared.t("vocab.typePlaceholder"),
+                placeholder: "vocab.typePlaceholder".localized(),
                 isFocused: isFocused,
                 hintAction: nil
             )
@@ -105,7 +105,7 @@ struct VocabSpellingStepView: View {
             // Check + Listen buttons
             HStack(spacing: Spacing.sm) {
                 VocabPrimaryButton(
-                    title: LocalizationManager.shared.t("vocab.check"),
+                    title: "vocab.check".localized(),
                     icon: "done_all",
                     isEnabled: !viewModel.currentInput.isEmpty,
                     action: {
@@ -114,7 +114,7 @@ struct VocabSpellingStepView: View {
                 )
 
                 VocabSecondaryButton(
-                    title: LocalizationManager.shared.t("vocab.listen"),
+                    title: "vocab.listen".localized(),
                     icon: "volume_up",
                     isEnabled: true,
                     action: {
@@ -134,7 +134,7 @@ struct VocabSpellingStepView: View {
             // Word Root
             if let root = task.word.wordRoot {
                 VocabStatBadge(
-                    label: LocalizationManager.shared.t("vocab.wordRoot"),
+                    label: "vocab.wordRoot".localized(),
                     value: root,
                     style: .root
                 )
@@ -142,7 +142,7 @@ struct VocabSpellingStepView: View {
 
             // Mastery level
             VocabStatBadge(
-                label: LocalizationManager.shared.t("vocab.mastery"),
+                label: "vocab.mastery".localized(),
                 value: "—",
                 style: .normal
             )
