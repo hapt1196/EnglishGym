@@ -30,7 +30,7 @@ struct ListeningResultView: View {
         .background(Color.App.background.ignoresSafeArea())
         .navigationBarHidden(true)
         .onAppear {
-            print("🏆 ListeningResultView appeared")
+            ScreenLogger.log("ListeningResultView", details: topicTitle)
             logSession()
             if result.allPassed {
                 showConfetti = true
@@ -62,7 +62,7 @@ struct ListeningResultView: View {
                     .foregroundColor(Color(hex: result.grade.colorHex))
             }
 
-            Text(result.allPassed ? "Well Done! 🎉" : result.grade.encouragementMessage)
+            Text(result.allPassed ? "listening.wellDone".localized() : result.grade.encouragementMessage)
                 .font(.system(size: 26, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
                 .multilineTextAlignment(.center)
@@ -77,7 +77,7 @@ struct ListeningResultView: View {
                     .font(.system(size: 48, weight: .black))
                     .foregroundColor(Color(hex: result.grade.colorHex))
 
-                Text("/ 100")
+                Text("listening.score".localized())
                     .font(.system(size: 20, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .padding(.top, 12)
@@ -92,12 +92,12 @@ struct ListeningResultView: View {
         VStack(spacing: 0) {
             // Header
             HStack {
-                Text("STATION BREAKDOWN")
+                Text("listening.stationBreakdown".localized())
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .textCase(.uppercase)
                 Spacer()
-                Text("\(result.passedStationsCount)/4 passed")
+                Text("\(result.passedStationsCount)/4 \(LocalizationManager.shared.t("listening.passed"))")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -107,7 +107,7 @@ struct ListeningResultView: View {
 
             stationRow(
                 icon: "waveform",
-                station: "Station 1: Micro-Dictation",
+                station: "listening.station1".localized(),
                 score: result.station1Result.score,
                 passed: result.station1Result.passed,
                 colorHex: ListeningStationType.microDictation.colorHex
@@ -117,7 +117,7 @@ struct ListeningResultView: View {
 
             stationRow(
                 icon: "magnifyingglass",
-                station: "Station 2: Transcript Detective",
+                station: "listening.station2".localized(),
                 score: result.station2Result.score,
                 passed: result.station2Result.passed,
                 colorHex: ListeningStationType.transcriptDetective.colorHex
@@ -127,7 +127,7 @@ struct ListeningResultView: View {
 
             stationRow(
                 icon: "map",
-                station: "Station 3: Visual Mapping",
+                station: "listening.station3".localized(),
                 score: result.station3Result.score,
                 passed: result.station3Result.passed,
                 colorHex: ListeningStationType.visualMapping.colorHex
@@ -137,7 +137,7 @@ struct ListeningResultView: View {
 
             stationRow(
                 icon: "text.alignleft",
-                station: "Station 4: Summary Gap-Fill",
+                station: "listening.station4".localized(),
                 score: result.station4Result.score,
                 passed: result.station4Result.passed,
                 colorHex: ListeningStationType.summaryGapfill.colorHex
@@ -178,7 +178,7 @@ struct ListeningResultView: View {
 
     private var finishButton: some View {
         Button(action: onDismiss) {
-            Text("Finish")
+            Text("listening.finish".localized())
                 .font(.system(size: 18, weight: .bold))
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
