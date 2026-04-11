@@ -59,7 +59,7 @@ struct ListeningCategoryListView: View {
 
             HStack(spacing: 16) {
                 metadataChip(icon: "clock", text: "listening.varies".localized())
-                metadataChip(icon: "headphones", text: "\(listeningCategory.topics.count) \(LocalizationManager.shared.t("listening.topics"))")
+                metadataChip(icon: "headphones", text: "\(listeningCategory.topics.count) \(LocalizationManager.shared.t("listening.topics"))".localized())
                 metadataChip(icon: "star.fill", text: "listening.allLevels".localized())
             }
         }
