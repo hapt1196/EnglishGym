@@ -9,7 +9,7 @@ struct VocabWordListView: View {
     @Query private var flashcardStates: [FlashcardState]
 
     @State private var searchText = ""
-    @State private var sortOption = "Newest"
+    @State private var sortOption = "vocab.sortNewest"
 
     var words: [VocabularyItem] {
         lesson.content.vocabulary ?? []
@@ -29,7 +29,7 @@ struct VocabWordListView: View {
 
             VStack(spacing: 0) {
                 VocabNavBar(
-                    title: LocalizationManager.shared.t("vocab.inventory"),
+                    title: "vocab.inventory".localized(),
                     showBackButton: true,
                     onBack: { dismiss() }
                 )
@@ -40,7 +40,7 @@ struct VocabWordListView: View {
                         HStack(spacing: Spacing.xs) {
                             Image(systemName: "magnifyingglass")
                                 .foregroundColor(Color.App.textSecondary)
-                            TextField(LocalizationManager.shared.t("vocab.searchPlaceholder"), text: $searchText)
+                            TextField("vocab.searchPlaceholder".localized(), text: $searchText)
                                 .font(.bodyMD)
                         }
                         .padding(Spacing.sm)
@@ -49,17 +49,17 @@ struct VocabWordListView: View {
 
                         // Sort Header
                         HStack {
-                            Text("\(filteredWords.count) \(LocalizationManager.shared.t("vocab.wordCount"))")
+                            Text("\(filteredWords.count) ").localized() + Text("vocab.wordCount".localized())
                                 .font(.labelSM)
                                 .foregroundColor(Color.App.textSecondary)
                             Spacer()
                             Menu {
-                                Button(LocalizationManager.shared.t("vocab.sortNewest")) { sortOption = "Newest" }
-                                Button(LocalizationManager.shared.t("vocab.sortAZ"))  { sortOption = "A–Z" }
-                                Button(LocalizationManager.shared.t("vocab.sortZA"))  { sortOption = "Z–A" }
+                                Button("vocab.sortNewest".localized()) { sortOption = "vocab.sortNewest" }
+                                Button("vocab.sortAZ".localized())      { sortOption = "vocab.sortAZ" }
+                                Button("vocab.sortZA".localized())      { sortOption = "vocab.sortZA" }
                             } label: {
                                 HStack(spacing: 4) {
-                                    Text("\(LocalizationManager.shared.t("vocab.sortBy")) \(sortOption)")
+                                    Text("vocab.sortBy".localized() + " \(sortOption.localized())")
                                         .font(.labelMD)
                                     Image(systemName: "chevron.down")
                                         .font(.system(size: 12, weight: .bold))
