@@ -14,8 +14,7 @@ struct ListeningDrillView: View {
     }
 
     var body: some View {
-        print("✅ ListeningDrillView appeared")
-        return ZStack {
+        ZStack {
             Color.App.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -45,7 +44,10 @@ struct ListeningDrillView: View {
             }
         }
         .navigationBarHidden(true)
-        .onAppear { viewModel.onStationAppear() }
+        .onAppear {
+            ScreenLogger.log("ListeningDrillView", details: viewModel.topic.title)
+            viewModel.onStationAppear()
+        }
         .onDisappear { viewModel.audioPlayer.stopAndCleanup() }
         .fullScreenCover(isPresented: $showResult) {
             ListeningResultView(
@@ -57,11 +59,11 @@ struct ListeningDrillView: View {
                 }
             )
         }
-        .alert("Quit Listening Drill?", isPresented: $viewModel.showQuitAlert) {
-            Button("Cancel", role: .cancel) {}
-            Button("Quit", role: .destructive) { onDismiss() }
+        .alert("listening.quitTitle".localized(), isPresented: $viewModel.showQuitAlert) {
+            Button("listening.cancel".localized(), role: .cancel) {}
+            Button("listening.quit".localized(), role: .destructive) { onDismiss() }
         } message: {
-            Text("Your progress will be lost. Are you sure?")
+            Text("listening.progressLost".localized())
         }
     }
 
