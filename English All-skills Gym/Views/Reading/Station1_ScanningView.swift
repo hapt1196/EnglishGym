@@ -14,7 +14,7 @@ struct Station1_ScanningView: View {
                 QuestionBannerView(
                     question: task.questionText ?? "",
                     stationNumber: 1,
-                    stationName: "Scanning"
+                    stationName: "reading.scanning".localized()
                 )
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
@@ -25,8 +25,8 @@ struct Station1_ScanningView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     // Scanning Method Explanation
                     ReadingMethodCard(
-                        title: "📌 Scanning là gì?",
-                        subtitle: "Kỹ thuật đọc lướt để tìm thông tin cụ thể",
+                        title: "reading.scanning".localized(),
+                        subtitle: "reading.scanDesc".localized(),
                         content: """
                         **Cách làm:**
                         1. Đọc câu hỏi trước
@@ -61,7 +61,7 @@ struct Station1_ScanningView: View {
                         HStack {
                             Image(systemName: "hand.tap.fill")
                                 .foregroundColor(Color.App.speaking)
-                            Text("Đã chọn: \"\(selectedText)\"")
+                            Text("reading.selected".localized() + " \"\(selectedText)\"")
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundColor(Color.App.textPrimary)
                         }
@@ -97,7 +97,7 @@ struct Station1_ScanningView: View {
                         viewModel.checkScanningAnswer()
                     }
                 }) {
-                    Text(viewModel.isScanningAnswerRevealed ? "Tiếp tục" : "Kiểm tra")
+                    Text(viewModel.isScanningAnswerRevealed ? "reading.continueBtn".localized() : "reading.check".localized())
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
@@ -111,6 +111,7 @@ struct Station1_ScanningView: View {
             }
         }
         .background(Color.App.background.ignoresSafeArea())
+        .onAppear { ScreenLogger.log("Station1_ScanningView") }
     }
 }
 
@@ -240,7 +241,7 @@ struct AnswerFeedbackView: View {
                     .font(.system(size: 24))
                     .foregroundColor(isCorrect ? Color.App.listening : Color.App.grammar)
 
-                Text(isCorrect ? "Chính xác!" : "Chưa đúng")
+                Text(isCorrect ? "reading.accurate".localized() : "reading.notRight".localized())
                     .font(.system(size: 18, weight: .bold))
                     .foregroundColor(isCorrect ? Color.App.listening : Color.App.grammar)
 
