@@ -33,7 +33,7 @@ struct VocabDeckDashboardView: View {
                 // Fixed NavBar at top
                 VStack(spacing: 0) {
                     VocabNavBar(
-                        title: "Vocabulary",
+                        title: LocalizationManager.shared.t("vocab.title"),
                         showSettings: true,
                         onSettings: {}
                     )
@@ -52,17 +52,18 @@ struct VocabDeckDashboardView: View {
                 }
             }
         }
+        .onAppear { ScreenLogger.log("VocabDeckDashboardView") }
     }
 
     // MARK: - Total Retention Card
 
     private var totalRetentionCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("Total Retention")
+            Text(LocalizationManager.shared.t("vocab.totalRetention"))
                 .font(.titleLG)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("\(totalWordCount.formatted()) words")
+            Text("\(totalWordCount.formatted()) \(LocalizationManager.shared.t("vocab.words"))")
                 .font(.displayMD)
                 .foregroundColor(Color.App.textPrimary)
 
@@ -79,11 +80,11 @@ struct VocabDeckDashboardView: View {
 
             // Legend
             HStack(spacing: Spacing.md) {
-                legendDot(color: Color.App.flashcardNew, label: "New")
-                legendDot(color: Color.App.flashcardLearning, label: "Learning")
-                legendDot(color: Color.App.flashcardYoung, label: "Young")
-                legendDot(color: Color.App.flashcardMature, label: "Mature")
-                legendDot(color: Color.App.flashcardMastered, label: "Mastered")
+                legendDot(color: Color.App.flashcardNew, label: LocalizationManager.shared.t("dashboard.new"))
+                legendDot(color: Color.App.flashcardLearning, label: LocalizationManager.shared.t("dashboard.learning"))
+                legendDot(color: Color.App.flashcardYoung, label: LocalizationManager.shared.t("dashboard.young"))
+                legendDot(color: Color.App.flashcardMature, label: LocalizationManager.shared.t("dashboard.mature"))
+                legendDot(color: Color.App.flashcardMastered, label: LocalizationManager.shared.t("dashboard.mastered"))
             }
         }
         .padding(Spacing.lg)
@@ -129,7 +130,7 @@ struct VocabDeckDashboardView: View {
     private var dueTodayCard: some View {
         ZStack(alignment: .topTrailing) {
             VStack(alignment: .leading, spacing: Spacing.md) {
-                Text("Action Required")
+                Text(LocalizationManager.shared.t("vocab.actionRequired"))
                     .font(.labelSM)
                     .foregroundColor(.white.opacity(0.8))
                     .padding(.horizontal, 12)
@@ -137,18 +138,18 @@ struct VocabDeckDashboardView: View {
                     .background(Color.white.opacity(0.2))
                     .cornerRadius(CornerRadius.full)
 
-                Text("\(dueCount) Words Due Today")
+                Text("\(dueCount) \(LocalizationManager.shared.t("vocab.wordsDue"))")
                     .font(.displayMD)
                     .foregroundColor(.white)
 
-                Text("Keep your streak alive!")
+                Text(LocalizationManager.shared.t("vocab.keepStreak"))
                     .font(.bodyMD)
                     .foregroundColor(.white.opacity(0.8))
 
                 Button {
                     navigateToPractice = true
                 } label: {
-                    Text("Start Review")
+                    Text(LocalizationManager.shared.t("vocab.startReview"))
                         .font(.labelLG)
                         .foregroundColor(Color.App.speaking)
                         .padding(.horizontal, Spacing.lg)
@@ -161,7 +162,7 @@ struct VocabDeckDashboardView: View {
                 Button {
                     navigateToMeaningReview = true
                 } label: {
-                    Text("Xem nghĩa")
+                    Text(LocalizationManager.shared.t("vocab.viewMeaning"))
                         .font(.labelLG)
                         .foregroundColor(Color.App.listening)
                         .padding(.horizontal, Spacing.lg)
@@ -198,7 +199,7 @@ struct VocabDeckDashboardView: View {
 
     private var recentlyLearnedSection: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("Recently Learned")
+            Text(LocalizationManager.shared.t("vocab.recentlyLearned"))
                 .font(.titleLG)
                 .foregroundColor(Color.App.textPrimary)
 
@@ -243,11 +244,11 @@ struct VocabDeckDashboardView: View {
         let statusColor: Color
         let statusLabel: String
         switch status {
-        case "mastered":  statusColor = Color.App.flashcardMastered; statusLabel = "Mastered"
-        case "mature":    statusColor = Color.App.flashcardMature; statusLabel = "Mature"
-        case "young":     statusColor = Color.App.flashcardYoung; statusLabel = "Young"
-        case "learning":  statusColor = Color.App.flashcardLearning; statusLabel = "Learning"
-        default:          statusColor = Color.App.flashcardNew; statusLabel = "New"
+        case "mastered":  statusColor = Color.App.flashcardMastered; statusLabel = LocalizationManager.shared.t("dashboard.mastered")
+        case "mature":    statusColor = Color.App.flashcardMature; statusLabel = LocalizationManager.shared.t("dashboard.mature")
+        case "young":     statusColor = Color.App.flashcardYoung; statusLabel = LocalizationManager.shared.t("dashboard.young")
+        case "learning":  statusColor = Color.App.flashcardLearning; statusLabel = LocalizationManager.shared.t("dashboard.learning")
+        default:          statusColor = Color.App.flashcardNew; statusLabel = LocalizationManager.shared.t("dashboard.new")
         }
 
         return VStack(alignment: .leading, spacing: 4) {
@@ -272,7 +273,7 @@ struct VocabDeckDashboardView: View {
 
             if let nextReview = state?.nextReviewDate {
                 HStack {
-                    Text("Next Review")
+                    Text(LocalizationManager.shared.t("vocab.due"))
                         .font(.labelSM)
                         .foregroundColor(Color.App.textSecondary)
                     Spacer()
@@ -310,11 +311,11 @@ struct VocabDeckDashboardView: View {
                         .foregroundColor(Color.App.listening)
                 }
 
-                Text("Import Words")
+                Text(LocalizationManager.shared.t("vocab.importWords"))
                     .font(.titleMD)
                     .foregroundColor(Color.App.textPrimary)
 
-                Text("Add from Kindle or CSV")
+                Text(LocalizationManager.shared.t("vocab.importSubtitle"))
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -341,11 +342,11 @@ struct VocabDeckDashboardView: View {
                         .foregroundColor(Color.App.textSecondary)
                 }
 
-                Text("Smart Reading")
+                Text(LocalizationManager.shared.t("vocab.smartReading"))
                     .font(.titleMD)
                     .foregroundColor(Color.App.textSecondary)
 
-                Text("Coming soon")
+                Text(LocalizationManager.shared.t("vocab.comingSoon"))
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
             }
