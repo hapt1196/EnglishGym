@@ -56,7 +56,7 @@ struct MeaningReviewStepView: View {
             VStack(spacing: 0) {
                 // Meaning
                 VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text(LocalizationManager.shared.t("vocab.definition"))
+                    Text("vocab.definition".localized())
                         .font(.labelSM)
                         .foregroundColor(Color.App.textSecondary)
                         .textCase(.uppercase)
@@ -71,7 +71,7 @@ struct MeaningReviewStepView: View {
                 // Example
                 if let sentence = task.word.exampleSentence {
                     VStack(alignment: .leading, spacing: Spacing.xs) {
-                        Text(LocalizationManager.shared.t("vocab.example"))
+                        Text("vocab.example".localized())
                             .font(.labelSM)
                             .foregroundColor(Color.App.textSecondary)
                             .textCase(.uppercase)
@@ -90,7 +90,7 @@ struct MeaningReviewStepView: View {
                         HStack {
                             Image(systemName: "xmark")
                                 .font(.system(size: 18, weight: .semibold))
-                            Text(LocalizationManager.shared.t("vocab.dontKnow"))
+                            Text("vocab.dontKnow".localized())
                                 .font(.labelLG)
                         }
                         .foregroundColor(Color.App.error)
@@ -105,7 +105,7 @@ struct MeaningReviewStepView: View {
                         HStack {
                             Image(systemName: "checkmark")
                                 .font(.system(size: 18, weight: .semibold))
-                            Text(LocalizationManager.shared.t("vocab.know"))
+                            Text("vocab.know".localized())
                                 .font(.labelLG)
                         }
                         .foregroundColor(.white)
