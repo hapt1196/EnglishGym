@@ -15,7 +15,7 @@ struct GrammarDeckListView: View {
                         Text("GRAMMAR GYM")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(Color.App.grammar)
-                        Text("Luyện Ngữ Pháp")
+                        Text(LocalizationManager.shared.t("grammar.title"))
                             .font(.system(size: 28, weight: .bold))
                             .foregroundColor(Color.App.textPrimary)
                     }
@@ -26,7 +26,7 @@ struct GrammarDeckListView: View {
                             Image(systemName: "books.vertical")
                                 .font(.system(size: 48))
                                 .foregroundColor(Color.App.textSecondary.opacity(0.4))
-                            Text("Chưa có bộ bài nào")
+                            Text(LocalizationManager.shared.t("grammar.noDecks"))
                                 .font(.system(size: 16, weight: .medium))
                                 .foregroundColor(Color.App.textSecondary)
                         }
@@ -50,7 +50,10 @@ struct GrammarDeckListView: View {
             }
         }
         .navigationBarHidden(true)
-        .onAppear { viewModel.loadDecks(context: modelContext) }
+        .onAppear {
+            ScreenLogger.log("GrammarDeckListView")
+            viewModel.loadDecks(context: modelContext)
+        }
     }
 }
 
