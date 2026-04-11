@@ -7,14 +7,14 @@ struct VocabWordListView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Query private var flashcardStates: [FlashcardState]
-    
+
     @State private var searchText = ""
     @State private var sortOption = "Newest"
 
     var words: [VocabularyItem] {
         lesson.content.vocabulary ?? []
     }
-    
+
     var filteredWords: [VocabularyItem] {
         if searchText.isEmpty {
             return words
@@ -22,44 +22,44 @@ struct VocabWordListView: View {
             return words.filter { $0.word.lowercased().contains(searchText.lowercased()) || $0.meaning.lowercased().contains(searchText.lowercased()) }
         }
     }
-    
+
     var body: some View {
         ZStack {
             Color.App.background.ignoresSafeArea()
-            
+
             VStack(spacing: 0) {
                 VocabNavBar(
-                    title: "Inventory",
+                    title: LocalizationManager.shared.t("vocab.inventory"),
                     showBackButton: true,
                     onBack: { dismiss() }
                 )
-                
+
                 ScrollView {
                     VStack(spacing: 20) {
                         // Search Bar
                         HStack(spacing: Spacing.xs) {
                             Image(systemName: "magnifyingglass")
                                 .foregroundColor(Color.App.textSecondary)
-                            TextField("Search words or meanings", text: $searchText)
+                            TextField(LocalizationManager.shared.t("vocab.searchPlaceholder"), text: $searchText)
                                 .font(.bodyMD)
                         }
                         .padding(Spacing.sm)
                         .background(Color.Surface.containerLow)
                         .cornerRadius(CornerRadius.lg)
-                        
+
                         // Sort Header
                         HStack {
-                            Text("\(filteredWords.count) words")
+                            Text("\(filteredWords.count) \(LocalizationManager.shared.t("vocab.wordCount"))")
                                 .font(.labelSM)
                                 .foregroundColor(Color.App.textSecondary)
                             Spacer()
                             Menu {
-                                Button("Newest") { sortOption = "Newest" }
-                                Button("A – Z")  { sortOption = "A–Z" }
-                                Button("Z – A")  { sortOption = "Z–A" }
+                                Button(LocalizationManager.shared.t("vocab.sortNewest")) { sortOption = "Newest" }
+                                Button(LocalizationManager.shared.t("vocab.sortAZ"))  { sortOption = "A–Z" }
+                                Button(LocalizationManager.shared.t("vocab.sortZA"))  { sortOption = "Z–A" }
                             } label: {
                                 HStack(spacing: 4) {
-                                    Text("Sort: \(sortOption)")
+                                    Text("\(LocalizationManager.shared.t("vocab.sortBy")) \(sortOption)")
                                         .font(.labelMD)
                                     Image(systemName: "chevron.down")
                                         .font(.system(size: 12, weight: .bold))
@@ -81,6 +81,7 @@ struct VocabWordListView: View {
             }
         }
         .navigationBarHidden(true)
+        .onAppear { ScreenLogger.log("VocabWordListView", details: lesson.title) }
     }
 }
 

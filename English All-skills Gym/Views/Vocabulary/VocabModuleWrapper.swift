@@ -21,6 +21,7 @@ struct VocabModuleWrapper: View {
             })
         }
         .ignoresSafeArea(.keyboard)
+        .onAppear { ScreenLogger.log("VocabModuleWrapper") }
     }
 
     @ViewBuilder
@@ -57,7 +58,7 @@ struct VocabReviewView: View {
 
             VStack(spacing: 0) {
                 VocabNavBar(
-                    title: "Review",
+                    title: LocalizationManager.shared.t("vocab.review"),
                     showSettings: true,
                     onSettings: {}
                 )
@@ -69,7 +70,7 @@ struct VocabReviewView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: Spacing.md) {
-                            Text("\(dueWords.count) words due for review")
+                            Text("\(dueWords.count) \(LocalizationManager.shared.t("vocab.wordsDue"))")
                                 .font(.headlineMD)
                                 .foregroundColor(Color.App.textPrimary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -85,6 +86,7 @@ struct VocabReviewView: View {
                 }
             }
         }
+        .onAppear { ScreenLogger.log("VocabReviewView") }
     }
 
     private var emptyState: some View {
@@ -93,11 +95,11 @@ struct VocabReviewView: View {
                 .font(.system(size: 64))
                 .foregroundColor(Color.App.listening)
 
-            Text("All caught up!")
+            Text(LocalizationManager.shared.t("vocab.allCaughtUp"))
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("No words due for review right now.\nCome back later!")
+            Text(LocalizationManager.shared.t("vocab.noWordsDue"))
                 .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
                 .multilineTextAlignment(.center)
@@ -112,7 +114,7 @@ struct VocabReviewView: View {
                     .font(.titleMD)
                     .foregroundColor(Color.App.textPrimary)
 
-                Text("Due: \(state.nextReviewDate.formatted(.relative(presentation: .named)))")
+                Text("\(LocalizationManager.shared.t("vocab.due")) \(state.nextReviewDate.formatted(.relative(presentation: .named)))")
                     .font(.labelSM)
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -159,7 +161,7 @@ struct VocabStatsView: View {
 
             VStack(spacing: 0) {
                 VocabNavBar(
-                    title: "Stats",
+                    title: LocalizationManager.shared.t("vocab.stats"),
                     showSettings: true,
                     onSettings: {}
                 )
@@ -170,14 +172,14 @@ struct VocabStatsView: View {
                         statCard {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("Retention Rate")
+                                    Text(LocalizationManager.shared.t("vocab.retentionRate"))
                                         .font(.labelSM)
                                         .foregroundColor(Color.App.textSecondary)
                                         .textCase(.uppercase)
                                     Text("\(Int(avgAccuracy * 100))%")
                                         .font(.displayMD)
                                         .foregroundColor(Color.App.vocabulary)
-                                    Text("accuracy across all reviews")
+                                    Text(LocalizationManager.shared.t("vocab.accuracyAll"))
                                         .font(.bodySM)
                                         .foregroundColor(Color.App.textSecondary)
                                 }
@@ -201,7 +203,7 @@ struct VocabStatsView: View {
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Spacing.md) {
                             statCard {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("Total Words")
+                                    Text(LocalizationManager.shared.t("vocab.totalWords"))
                                         .font(.labelSM)
                                         .foregroundColor(Color.App.textSecondary)
                                         .textCase(.uppercase)
@@ -214,7 +216,7 @@ struct VocabStatsView: View {
 
                             statCard {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("Mastered")
+                                    Text(LocalizationManager.shared.t("dashboard.mastered"))
                                         .font(.labelSM)
                                         .foregroundColor(Color.App.textSecondary)
                                         .textCase(.uppercase)
@@ -232,6 +234,7 @@ struct VocabStatsView: View {
                 }
             }
         }
+        .onAppear { ScreenLogger.log("VocabStatsView") }
     }
 
     private func statCard(@ViewBuilder content: () -> some View) -> some View {
@@ -257,7 +260,7 @@ struct VocabProfileView: View {
 
             VStack(spacing: 0) {
                 VocabNavBar(
-                    title: "Profile",
+                    title: LocalizationManager.shared.t("vocab.profile"),
                     showSettings: true,
                     onSettings: {}
                 )
@@ -275,11 +278,11 @@ struct VocabProfileView: View {
                                         .foregroundColor(Color.App.textSecondary)
                                 }
 
-                            Text("English Learner")
+                            Text(LocalizationManager.shared.t("vocab.learner"))
                                 .font(.headlineMD)
                                 .foregroundColor(Color.App.textPrimary)
 
-                            Text("Keep going! Consistency is key.")
+                            Text(LocalizationManager.shared.t("vocab.tagline"))
                                 .font(.bodyMD)
                                 .foregroundColor(Color.App.textSecondary)
                         }
@@ -296,13 +299,13 @@ struct VocabProfileView: View {
 
                         // Settings list
                         VStack(spacing: 0) {
-                            profileRow(icon: "gearshape.fill", title: "Settings", color: Color.App.textSecondary)
+                            profileRow(icon: "gearshape.fill", title: LocalizationManager.shared.t("vocab.settings"), color: Color.App.textSecondary)
                             Divider().background(Color.Surface.containerHigh).padding(.horizontal, Spacing.lg)
-                            profileRow(icon: "bell.fill", title: "Notifications", color: Color.App.vocabulary)
+                            profileRow(icon: "bell.fill", title: LocalizationManager.shared.t("vocab.notifications"), color: Color.App.vocabulary)
                             Divider().background(Color.Surface.containerHigh).padding(.horizontal, Spacing.lg)
-                            profileRow(icon: "questionmark.circle.fill", title: "Help & Support", color: Color.App.listening)
+                            profileRow(icon: "questionmark.circle.fill", title: LocalizationManager.shared.t("vocab.help"), color: Color.App.listening)
                             Divider().background(Color.Surface.containerHigh).padding(.horizontal, Spacing.lg)
-                            profileRow(icon: "info.circle.fill", title: "About", color: Color.App.speaking)
+                            profileRow(icon: "info.circle.fill", title: LocalizationManager.shared.t("vocab.about"), color: Color.App.speaking)
                         }
                         .background(Color.Surface.card)
                         .cornerRadius(CornerRadius.xl)
@@ -319,6 +322,7 @@ struct VocabProfileView: View {
                 }
             }
         }
+        .onAppear { ScreenLogger.log("VocabProfileView") }
     }
 
     private func profileRow(icon: String, title: String, color: Color) -> some View {

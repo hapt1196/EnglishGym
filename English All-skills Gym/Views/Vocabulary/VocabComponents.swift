@@ -84,7 +84,7 @@ struct VocabStepProgress: View {
     var body: some View {
         VStack(spacing: Spacing.xs) {
             HStack {
-                Text("Step \(currentStep) of \(totalSteps)")
+                Text(String(format: LocalizationManager.shared.t("vocab.stepOf"), currentStep, totalSteps))
                     .font(.labelMD)
                     .foregroundColor(Color.App.vocabulary)
                     .textCase(.uppercase)
