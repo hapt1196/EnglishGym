@@ -21,7 +21,10 @@ struct DashboardView: View {
             }
             .padding(.horizontal, Spacing.lg)
         }
-        .onAppear { vm.loadAll() }
+        .onAppear {
+            ScreenLogger.log("DashboardView")
+            vm.loadAll()
+        }
         .background(Color.Surface.base)
     }
 
@@ -31,6 +34,7 @@ struct DashboardView: View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Dashboard")
+                    .localized("dashboard.title")
                     .font(.headlineLG)
                     .foregroundColor(Color.App.textPrimary)
             }
@@ -75,11 +79,14 @@ struct DashboardView: View {
         VStack(spacing: Spacing.md) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("LEVEL \(vm.level)")
+                    Text(LocalizationManager.shared.t("dashboard.level"))
+                        .font(.displayMD)
+                        .foregroundColor(Color.App.speaking)
+                    + Text(" \(vm.level)")
                         .font(.displayMD)
                         .foregroundColor(Color.App.speaking)
 
-                    Text("\(vm.totalXP) XP total")
+                    Text(LocalizationManager.shared.t("dashboard.xpTotal"))
                         .font(.bodySM)
                         .foregroundColor(Color.App.textSecondary)
                 }
@@ -164,10 +171,14 @@ struct DashboardView: View {
             .frame(width: 72, height: 72)
 
             Text("Today")
+                .localized("dashboard.today")
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
 
-            Text("\(vm.todaySessions) sessions")
+            Text("\(vm.todaySessions) ")
+                .font(.labelSM)
+                .foregroundColor(Color.App.textSecondary)
+            + Text(LocalizationManager.shared.t("dashboard.sessions"))
                 .font(.labelSM)
                 .foregroundColor(Color.App.textSecondary)
         }
@@ -194,10 +205,17 @@ struct DashboardView: View {
             }
 
             Text("Streak")
+                .localized("dashboard.streak")
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
 
-            Text("Best: \(vm.longestStreak)d")
+            Text(LocalizationManager.shared.t("dashboard.bestStreak"))
+                .font(.labelSM)
+                .foregroundColor(Color.App.textSecondary)
+            + Text(" \(vm.longestStreak)")
+                .font(.labelSM)
+                .foregroundColor(Color.App.textSecondary)
+            + Text(LocalizationManager.shared.t("dashboard.days"))
                 .font(.labelSM)
                 .foregroundColor(Color.App.textSecondary)
         }
@@ -208,13 +226,13 @@ struct DashboardView: View {
 
     private var lifetimeStatsCard: some View {
         HStack(spacing: 0) {
-            statItem(value: "\(vm.totalSessionsCompleted)", label: "Sessions", icon: "flame.fill", color: Color.App.grammar)
+            statItem(value: "\(vm.totalSessionsCompleted)", label: LocalizationManager.shared.t("dashboard.lifetimeSessions"), icon: "flame.fill", color: Color.App.grammar)
             statDivider
-            statItem(value: "\(vm.totalWordsLearned)", label: "Words", icon: "star.fill", color: Color.App.vocabulary)
+            statItem(value: "\(vm.totalWordsLearned)", label: LocalizationManager.shared.t("dashboard.lifetimeWords"), icon: "star.fill", color: Color.App.vocabulary)
             statDivider
-            statItem(value: "\(Int(vm.lifetimeAccuracy * 100))%", label: "Accuracy", icon: "target", color: Color.App.listening)
+            statItem(value: "\(Int(vm.lifetimeAccuracy * 100))%", label: LocalizationManager.shared.t("dashboard.lifetimeAccuracy"), icon: "target", color: Color.App.listening)
             statDivider
-            statItem(value: "\(vm.totalTimeSpentMinutes)m", label: "Time", icon: "clock.fill", color: Color.App.reading)
+            statItem(value: "\(vm.totalTimeSpentMinutes)m", label: LocalizationManager.shared.t("dashboard.lifetimeTime"), icon: "clock.fill", color: Color.App.reading)
         }
         .cardStyle()
     }
@@ -247,6 +265,7 @@ struct DashboardView: View {
     private var skillAveragesCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             Text("SKILL AVERAGES")
+                .localized("dashboard.skillAverages")
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
                 .tracking(1)
@@ -299,13 +318,17 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack {
                 Text("VOCABULARY")
+                    .localized("dashboard.vocabulary")
                     .font(.labelMD)
                     .foregroundColor(Color.App.textSecondary)
                     .tracking(1)
 
                 Spacer()
 
-                Text("Retention: \(Int(vm.vocabRetention * 100))%")
+                Text(LocalizationManager.shared.t("dashboard.retention"))
+                    .font(.labelMD)
+                    .foregroundColor(Color.App.listening)
+                + Text(" \(Int(vm.vocabRetention * 100))%")
                     .font(.labelMD)
                     .foregroundColor(Color.App.listening)
             }
@@ -326,15 +349,16 @@ struct DashboardView: View {
                 .cornerRadius(6)
 
                 HStack(spacing: Spacing.md) {
-                    vocabLegend(label: "Mastered", count: vm.vocabMastered, color: Color.App.listening)
-                    vocabLegend(label: "Mature", count: vm.vocabMature, color: Color.App.speaking)
-                    vocabLegend(label: "Young", count: vm.vocabYoung, color: Color.App.reading)
-                    vocabLegend(label: "Learning", count: vm.vocabLearning, color: Color.App.vocabulary)
-                    vocabLegend(label: "New", count: vm.vocabNew, color: Color.App.textSecondary.opacity(0.3))
+                    vocabLegend(label: LocalizationManager.shared.t("dashboard.mastered"), count: vm.vocabMastered, color: Color.App.listening)
+                    vocabLegend(label: LocalizationManager.shared.t("dashboard.mature"), count: vm.vocabMature, color: Color.App.speaking)
+                    vocabLegend(label: LocalizationManager.shared.t("dashboard.young"), count: vm.vocabYoung, color: Color.App.reading)
+                    vocabLegend(label: LocalizationManager.shared.t("dashboard.learning"), count: vm.vocabLearning, color: Color.App.vocabulary)
+                    vocabLegend(label: LocalizationManager.shared.t("dashboard.new"), count: vm.vocabNew, color: Color.App.textSecondary.opacity(0.3))
                 }
                 .font(.labelSM)
             } else {
                 Text("Chưa có từ vựng nào. Bắt đầu luyện Vocabulary!")
+                    .localized("dashboard.emptyVocab")
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .center)
@@ -365,12 +389,14 @@ struct DashboardView: View {
     private var recentSessionsCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             Text("RECENT SESSIONS")
+                .localized("dashboard.recentSessions")
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
                 .tracking(1)
 
             if vm.recentSessions.isEmpty {
                 Text("Chưa có session nào. Hãy bắt đầu luyện tập!")
+                    .localized("dashboard.emptySessions")
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .center)
