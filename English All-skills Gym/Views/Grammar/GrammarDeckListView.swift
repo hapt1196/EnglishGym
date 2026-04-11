@@ -12,7 +12,7 @@ struct GrammarDeckListView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     // Header
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("GRAMMAR GYM")
+                        Text(LocalizationManager.shared.t("grammar.deck"))
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(Color.App.grammar)
                         Text(LocalizationManager.shared.t("grammar.title"))
