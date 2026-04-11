@@ -41,6 +41,7 @@ struct WritingResultView: View {
         .background(Color.App.background.ignoresSafeArea())
         .navigationBarHidden(true)
         .onAppear {
+            ScreenLogger.log("WritingResultView")
             if result.allPassed {
                 showConfetti = true
                 DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
@@ -71,7 +72,7 @@ struct WritingResultView: View {
                     .foregroundColor(Color(hex: result.grade.colorHex))
             }
 
-            Text(result.allPassed ? "Well Done! 🎉" : result.grade.encouragementMessage)
+            Text(result.allPassed ? "writing.wellDone".localized() : result.grade.encouragementMessage)
                 .font(.system(size: 26, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
                 .multilineTextAlignment(.center)
@@ -101,12 +102,12 @@ struct WritingResultView: View {
         VStack(spacing: 0) {
             // Header
             HStack {
-                Text("STATION BREAKDOWN")
+                Text("writing.stationBreakdown").localized()
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .textCase(.uppercase)
                 Spacer()
-                Text("\(result.passedStationsCount)/4 passed")
+                Text("\(result.passedStationsCount)/4 \(LocalizationManager.shared.t("writing.passed"))")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -117,7 +118,7 @@ struct WritingResultView: View {
             // Station rows
             stationRow(
                 icon: "textformat.abc",
-                station: "Station 1: Translation",
+                station: "writing.station1".localized(),
                 answer: result.station1Answer,
                 passed: result.station1Result.passed,
                 colorHex: WritingStationType.translation.colorHex
@@ -127,7 +128,7 @@ struct WritingResultView: View {
 
             stationRow(
                 icon: "arrow.up.right.circle",
-                station: "Station 2: Expansion",
+                station: "writing.station2".localized(),
                 answer: result.station2Answer,
                 passed: result.station2Result.passed,
                 colorHex: WritingStationType.expansion.colorHex
@@ -137,7 +138,7 @@ struct WritingResultView: View {
 
             stationRow(
                 icon: "arrow.triangle.2.circlepath",
-                station: "Station 3: Paraphrasing",
+                station: "writing.station3".localized(),
                 answer: result.station3Answer,
                 passed: result.station3Result.passed,
                 colorHex: WritingStationType.paraphrasing.colorHex
@@ -147,7 +148,7 @@ struct WritingResultView: View {
 
             stationRow(
                 icon: "square.stack.3d.up",
-                station: "Station 4: Block Building",
+                station: "writing.station4".localized(),
                 answer: result.station4Answers.joined(separator: " | "),
                 passed: result.station4Result.passed,
                 colorHex: WritingStationType.blockBuilding.colorHex
@@ -192,14 +193,14 @@ struct WritingResultView: View {
     private var paragraphSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("YOUR PARAGRAPH")
+                Text("writing.paragraph").localized()
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .textCase(.uppercase)
 
                 Spacer()
 
-                Text("\(result.combinedParagraph.wordCount) words")
+                Text("\(result.combinedParagraph.wordCount) \(LocalizationManager.shared.t("writing.words"))")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -231,7 +232,7 @@ struct WritingResultView: View {
     private func sampleAnswerSection(_ sample: String) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("SAMPLE ANSWER")
+                Text("writing.sampleAnswer").localized()
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .textCase(.uppercase)
@@ -262,7 +263,7 @@ struct WritingResultView: View {
 
     private var finishButton: some View {
         Button(action: onDismiss) {
-            Text("Finish")
+            Text("shared.finish").localized()
                 .font(.system(size: 18, weight: .bold))
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)

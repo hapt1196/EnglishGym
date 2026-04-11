@@ -62,13 +62,11 @@ struct WritingDrillView: View {
                 }
             )
         }
-        .alert("Quit Writing Drill?", isPresented: $viewModel.showQuitAlert) {
-            Button("Cancel", role: .cancel) {}
-            Button("Quit", role: .destructive) {
-                onDismiss()
-            }
+        .alert("writing.quitTitle", isPresented: $viewModel.showQuitAlert) {
+            Button("shared.cancel") { }
+            Button("shared.quit") { onDismiss() }
         } message: {
-            Text("Your progress will be lost. Are you sure?")
+            Text("writing.progressLost").localized()
         }
         .onChange(of: viewModel.feedbackState) { _, newValue in
             if newValue.isCorrect && viewModel.currentStation == .blockBuilding {
@@ -77,6 +75,7 @@ struct WritingDrillView: View {
                 }
             }
         }
+        .onAppear { ScreenLogger.log("WritingDrillView", details: viewModel.exercise.title) }
     }
 
     // MARK: - Top Bar
