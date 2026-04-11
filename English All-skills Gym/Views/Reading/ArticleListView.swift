@@ -22,7 +22,7 @@ struct ArticleListView: View {
                         Text(category.title.uppercased())
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(Color(hex: category.colorHex))
-                        Text("Danh sách bài đọc")
+                        Text("reading.articleList").localized()
                             .font(.system(size: 28, weight: .bold))
                             .foregroundColor(Color.App.textPrimary)
                         Text(category.subtitle)
@@ -34,8 +34,8 @@ struct ArticleListView: View {
                     if sortedArticles.isEmpty {
                         EmptyStateView(
                             icon: "doc.text",
-                            title: "Chưa có bài đọc",
-                            message: "Sắp có nhiều bài đọc thú vị"
+                            title: "reading.noArticles".localized(),
+                            message: "reading.moreComing".localized()
                         )
                         .frame(maxWidth: .infinity)
                         .padding(.top, 40)
@@ -52,6 +52,9 @@ struct ArticleListView: View {
             }
         }
         .navigationBarHidden(true)
+        .onAppear {
+            ScreenLogger.log("ArticleListView", details: category.title)
+        }
     }
 }
 
