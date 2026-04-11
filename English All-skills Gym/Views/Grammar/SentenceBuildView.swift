@@ -12,8 +12,8 @@ struct SentenceBuildView: View {
     var body: some View {
         VStack(spacing: 0) {
             GrammarStepHeader(
-                step: 2, title: "XẾP CÂU",
-                subtitle: "Kéo thả để xếp thành câu đúng",
+                step: 2, title: LocalizationManager.shared.t("grammar.buildSentence"),
+                subtitle: LocalizationManager.shared.t("grammar.bsInstruction"),
                 color: Color.App.accentBlue,
                 index: 0, total: 1
             )
@@ -30,7 +30,7 @@ struct SentenceBuildView: View {
                     VStack(spacing: 28) {
                         // Vietnamese meaning card
                         VStack(spacing: 8) {
-                            Text("Nghĩa tiếng Việt:")
+                            Text(LocalizationManager.shared.t("grammar.vietnamese"))
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundColor(Color.App.textSecondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -46,12 +46,12 @@ struct SentenceBuildView: View {
 
                         // Answer Row (assembled so far)
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Câu của bạn:")
+                            Text(LocalizationManager.shared.t("grammar.yourAnswer"))
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundColor(Color.App.textSecondary)
 
                             if vm.answerTokens.isEmpty {
-                                Text("Chạm vào từ bên dưới để xếp")
+                                Text(LocalizationManager.shared.t("grammar.tapToBuild"))
                                     .font(.system(size: 14))
                                     .foregroundColor(Color.App.textSecondary.opacity(0.5))
                                     .frame(maxWidth: .infinity, minHeight: 52)
@@ -73,7 +73,7 @@ struct SentenceBuildView: View {
 
                         // Bank Row (tokens to pick from)
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Từ có sẵn:")
+                            Text(LocalizationManager.shared.t("grammar.wordBank"))
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundColor(Color.App.textSecondary)
 
@@ -92,7 +92,7 @@ struct SentenceBuildView: View {
                 Spacer()
 
                 Button(action: { vm.checkAnswer() }) {
-                    Text("Kiểm tra")
+                    Text(LocalizationManager.shared.t("grammar.check"))
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
@@ -105,6 +105,7 @@ struct SentenceBuildView: View {
             }
         }
         .onAppear {
+            ScreenLogger.log("SentenceBuildView")
             vm.onAllDone = onDone
         }
     }
@@ -161,11 +162,11 @@ struct SBResultPanel: View {
             Image(systemName: isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill")
                 .font(.system(size: 64))
                 .foregroundColor(isCorrect ? Color.App.accentGreen : Color.App.accentRed)
-            Text(isCorrect ? "Hoàn hảo! 💪" : "Chưa đúng thứ tự")
+            Text(isCorrect ? LocalizationManager.shared.t("grammar.perfect") : LocalizationManager.shared.t("grammar.wrongOrder"))
                 .font(.system(size: 24, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
             VStack(spacing: 6) {
-                Text("Câu đúng:").font(.system(size: 13)).foregroundColor(Color.App.textSecondary)
+                Text(LocalizationManager.shared.t("grammar.correctSentence")).font(.system(size: 13)).foregroundColor(Color.App.textSecondary)
                 Text(correctSentence).font(.system(size: 17, weight: .semibold))
                     .foregroundColor(Color.App.accentBlue).multilineTextAlignment(.center)
             }
@@ -173,7 +174,7 @@ struct SBResultPanel: View {
             .padding(.horizontal, 20)
             Spacer()
             Button(action: onContinue) {
-                Text("Tiếp tục")
+                Text(LocalizationManager.shared.t("grammar.continueBtn"))
                     .font(.system(size: 18, weight: .bold)).foregroundColor(.white)
                     .frame(maxWidth: .infinity).padding(.vertical, 18)
                     .background(isCorrect ? Color.App.accentGreen : Color.App.accentBlue)
