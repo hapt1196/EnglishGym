@@ -26,7 +26,7 @@ struct SkillCategoriesView: View {
                                     CategoryCard(category: category)
                                 }
                             } else {
-                                NavigationLink(destination: Text("Lesson data missing")) {
+                                NavigationLink(destination: Text("Lesson data missing").localized("vocab.noWords")) {
                                     CategoryCard(category: category)
                                 }
                             }
@@ -57,10 +57,10 @@ struct SkillCategoriesView: View {
         .navigationTitle(viewModel.skill.rawValue)
         .navigationBarTitleDisplayMode(.large)
         .onAppear {
-            print("🎯 SkillCategoriesView appeared - skill=\(viewModel.skill.rawValue)")
+            ScreenLogger.log("SkillCategoriesView", details: "skill=\(viewModel.skill.rawValue)")
             if viewModel.skill == .listening {
                 let cats = ListeningDataSeedingService.shared.loadCategories()
-                print("📦 Listening categories loaded: \(cats.count)")
+                ScreenLogger.log("ListeningCategoryListView", details: "loaded=\(cats.count)")
             }
         }
     }
