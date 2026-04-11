@@ -62,9 +62,9 @@ struct WritingDrillView: View {
                 }
             )
         }
-        .alert("writing.quitTitle", isPresented: $viewModel.showQuitAlert) {
-            Button("shared.cancel") { }
-            Button("shared.quit") { onDismiss() }
+        .alert("writing.quitTitle".localized(), isPresented: $viewModel.showQuitAlert) {
+            Button("shared.cancel".localized()) { }
+            Button("shared.quit".localized()) { onDismiss() }
         } message: {
             Text("writing.progressLost").localized()
         }
