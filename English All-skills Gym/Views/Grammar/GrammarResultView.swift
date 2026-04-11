@@ -20,7 +20,7 @@ struct GrammarResultView: View {
             }
             .padding(.bottom, 24)
 
-            Text(vm.totalScore >= 70 ? "Hoàn thành! 🎉" : "Cần cố gắng hơn")
+            Text(vm.totalScore >= 70 ? LocalizationManager.shared.t("grammar.completeTitle") : LocalizationManager.shared.t("grammar.needMoreEffort"))
                 .font(.system(size: 28, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
                 .padding(.bottom, 6)
@@ -32,21 +32,21 @@ struct GrammarResultView: View {
 
             // Score breakdown card
             VStack(spacing: 0) {
-                ScoreRow(label: "Lý thuyết", icon: "book.fill",
+                ScoreRow(label: LocalizationManager.shared.t("grammar.theory"), icon: "book.fill",
                          score: vm.stepScores[0], max: 10, color: Color.App.grammar)
                 Divider().padding(.horizontal, 20)
-                ScoreRow(label: "Sửa lỗi", icon: "pencil.line",
+                ScoreRow(label: LocalizationManager.shared.t("grammar.errorCorr"), icon: "pencil.line",
                          score: vm.stepScores[1], max: 30, color: Color.App.accentRed)
                 Divider().padding(.horizontal, 20)
-                ScoreRow(label: "Xếp câu", icon: "square.grid.2x2",
+                ScoreRow(label: LocalizationManager.shared.t("grammar.buildSent"), icon: "square.grid.2x2",
                          score: vm.stepScores[2], max: 30, color: Color.App.accentBlue)
                 Divider().padding(.horizontal, 20)
-                ScoreRow(label: "Điền chỗ trống", icon: "textformat.abc",
+                ScoreRow(label: LocalizationManager.shared.t("grammar.fillBlankLabel"), icon: "textformat.abc",
                          score: vm.stepScores[3], max: 30, color: Color.App.vocabulary)
                 Divider().padding(.horizontal, 20)
                 // Total
                 HStack {
-                    Text("TỔNG ĐIỂM").font(.system(size: 13, weight: .bold))
+                    Text(LocalizationManager.shared.t("grammar.totalScore")).font(.system(size: 13, weight: .bold))
                         .foregroundColor(Color.App.textSecondary)
                     Spacer()
                     Text("\(vm.totalScore) / 100")
@@ -65,7 +65,7 @@ struct GrammarResultView: View {
             // Actions
             VStack(spacing: 12) {
                 Button(action: { dismiss() }) {
-                    Text(vm.totalScore >= 70 ? "Hoàn thành" : "Thử lại sau")
+                    Text(vm.totalScore >= 70 ? LocalizationManager.shared.t("grammar.finish") : LocalizationManager.shared.t("grammar.retryLater"))
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 18)
@@ -77,6 +77,7 @@ struct GrammarResultView: View {
             .padding(.horizontal, 20).padding(.bottom, 32)
         }
         .navigationBarHidden(true)
+        .onAppear { ScreenLogger.log("GrammarResultView", details: vm.topic.title) }
     }
 }
 
