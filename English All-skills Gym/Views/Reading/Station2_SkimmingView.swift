@@ -15,9 +15,9 @@ struct Station2_SkimmingView: View {
             // Question Banner
             if let task = viewModel.currentSkimmingTask {
                 QuestionBannerView(
-                    question: "Chọn heading phù hợp cho đoạn văn",
+                    question: "reading.chooseHeading".localized(),
                     stationNumber: 2,
-                    stationName: "Skimming"
+                    stationName: "reading.skimming".localized()
                 )
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
@@ -27,8 +27,8 @@ struct Station2_SkimmingView: View {
                 VStack(spacing: 20) {
                     // Skimming Method Explanation
                     ReadingMethodCard(
-                        title: "📌 Skimming là gì?",
-                        subtitle: "Kỹ thuật đọc lướt để hiểu ý chính của đoạn văn",
+                        title: "reading.skimming".localized(),
+                        subtitle: "reading.skimDesc".localized(),
                         content: """
                         **Cách làm:**
                         1. Đọc nhanh toàn bộ đoạn văn (30 giây)
@@ -47,7 +47,7 @@ struct Station2_SkimmingView: View {
                     // Paragraph
                     if let paragraph = viewModel.currentSkimmingParagraph {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("ĐOẠN VĂN")
+                            Text("reading.paragraph".localized())
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundColor(Color.App.textSecondary)
                                 .tracking(1)
@@ -85,7 +85,7 @@ struct Station2_SkimmingView: View {
                     // Heading options (drag & drop style)
                     if let task = viewModel.currentSkimmingTask {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("CHỌN HEADING")
+                            Text("reading.heading".localized())
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundColor(Color.App.textSecondary)
                                 .tracking(1)
@@ -118,13 +118,13 @@ struct Station2_SkimmingView: View {
                     // Progress indicator
                     if !viewModel.skimmingTasks.isEmpty {
                         HStack {
-                            Text("Tiến độ: \(viewModel.currentSkimmingIndex + 1)/\(viewModel.skimmingTasks.count)")
+                            Text("reading.progress".localized() + " \(viewModel.currentSkimmingIndex + 1)/\(viewModel.skimmingTasks.count)")
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundColor(Color.App.textSecondary)
 
                             Spacer()
 
-                            Button("Tiếp tục") {
+                            Button("reading.continueBtn".localized()) {
                                 viewModel.nextStation()
                             }
                             .font(.system(size: 14, weight: .bold))
@@ -138,6 +138,7 @@ struct Station2_SkimmingView: View {
             }
         }
         .background(Color.App.background.ignoresSafeArea())
+        .onAppear { ScreenLogger.log("Station2_SkimmingView") }
     }
 }
 
