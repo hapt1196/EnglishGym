@@ -10,9 +10,9 @@ struct Station3_ReferenceView: View {
             // Question Banner
             if let task = viewModel.referenceTask {
                 QuestionBannerView(
-                    question: "\"\(task.highlightedPronoun ?? "")\" đề cập đến điều gì?",
+                    question: "\"\(task.highlightedPronoun ?? "")\" \(LocalizationManager.shared.t("reading.refQuestion"))",
                     stationNumber: 3,
-                    stationName: "Reference"
+                    stationName: "reading.reference".localized()
                 )
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
@@ -22,8 +22,8 @@ struct Station3_ReferenceView: View {
                 VStack(spacing: 20) {
                     // Reference Method Explanation
                     ReadingMethodCard(
-                        title: "📌 Reference là gì?",
-                        subtitle: "Xác định đại từ/ngữ thay thế đề cập đến ai/what gì",
+                        title: "reading.reference".localized(),
+                        subtitle: "reading.refDesc".localized(),
                         content: """
                         **Cách làm:**
                         1. Xác định đại từ/ngữ in đậm (they, it, this, these...)
@@ -52,7 +52,7 @@ struct Station3_ReferenceView: View {
                     // Options
                     if let task = viewModel.referenceTask {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("CHỌN ĐÁP ÁN")
+                            Text("reading.chooseAnswer".localized())
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundColor(Color.App.textSecondary)
                                 .tracking(1)
@@ -100,7 +100,7 @@ struct Station3_ReferenceView: View {
                     // Next button
                     if viewModel.selectedReferenceOption != nil {
                         Button(action: { viewModel.nextStation() }) {
-                            Text("Tiếp tục")
+                            Text("reading.continueBtn".localized())
                                 .font(.system(size: 18, weight: .bold))
                                 .foregroundColor(.white)
                                 .frame(maxWidth: .infinity)
@@ -116,6 +116,7 @@ struct Station3_ReferenceView: View {
             }
         }
         .background(Color.App.background.ignoresSafeArea())
+        .onAppear { ScreenLogger.log("Station3_ReferenceView") }
     }
 }
 
@@ -142,7 +143,7 @@ struct HighlightedParagraphView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("ĐOẠN VĂN")
+            Text("reading.paragraph".localized())
                 .font(.system(size: 12, weight: .bold))
                 .foregroundColor(Color.App.textSecondary)
                 .tracking(1)
