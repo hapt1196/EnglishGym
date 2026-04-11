@@ -26,7 +26,10 @@ struct HomeView: View {
             .padding(.horizontal, Spacing.lg)
         }
         .background(Color.Surface.base.ignoresSafeArea())
-        .onAppear { viewModel.fetchDailyProgress() }
+        .onAppear {
+            ScreenLogger.log("HomeView")
+            viewModel.fetchDailyProgress()
+        }
     }
 
     // MARK: - Header Section
@@ -39,6 +42,7 @@ struct HomeView: View {
                     .foregroundColor(Color.App.textSecondary)
 
                 Text("English Gym")
+                    .localized("home.title")
                     .font(.displayLG)
                     .foregroundColor(Color.App.textPrimary)
             }
@@ -100,10 +104,13 @@ struct HomeView: View {
                     .font(.titleMD)
                     .foregroundColor(Color.App.textPrimary)
 
-                Text("\(viewModel.trainedMinutesToday) mins trained today.\nKeep going strong!")
+                Text("\(viewModel.trainedMinutesToday) mins trained today.\n")
                     .font(.bodyMD)
                     .foregroundColor(Color.App.textSecondary)
                     .lineLimit(2)
+                + Text(LocalizationManager.shared.t("home.keepGoing"))
+                    .font(.bodyMD)
+                    .foregroundColor(Color.App.textSecondary)
             }
 
             Spacer()
@@ -116,6 +123,7 @@ struct HomeView: View {
     private var skillsSection: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             Text("6 Core Skills")
+                .localized("home.skills")
                 .font(.titleLG)
                 .foregroundColor(Color.App.textPrimary)
 
@@ -135,6 +143,7 @@ struct HomeView: View {
     private var recentActivitySection: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             Text("Weekly Milestone")
+                .localized("home.milestone")
                 .font(.titleLG)
                 .foregroundColor(Color.App.textPrimary)
 
@@ -166,6 +175,7 @@ struct HomeView: View {
                     .foregroundColor(Color.App.grammar)
 
                 Text("You're on fire! 3 sessions more to hit your goal.")
+                    .localized("home.milestoneMotivation")
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
             }
