@@ -38,7 +38,7 @@ struct MeaningReviewView: View {
 
                         Spacer()
 
-                        Text("\(viewModel.currentIndex + 1) / \(viewModel.totalCount)")
+                        Text("\(viewModel.currentIndex + 1) \(LocalizationManager.shared.t("vocab.of")) \(viewModel.totalCount)")
                             .font(.labelMD)
                             .foregroundColor(Color.App.textSecondary)
                     }
@@ -75,6 +75,7 @@ struct MeaningReviewView: View {
             }
         }
         .toolbar(.hidden, for: .tabBar)
+        .onAppear { ScreenLogger.log("MeaningReviewView", details: lesson.title) }
     }
 
     private var completionView: some View {
@@ -85,18 +86,18 @@ struct MeaningReviewView: View {
                 .font(.system(size: 80))
                 .foregroundColor(Color.App.vocabulary)
 
-            Text("Hoàn thành!")
+            Text(LocalizationManager.shared.t("vocab.complete"))
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("Bạn đã xem \(viewModel.totalCount) từ.")
+            (Text(LocalizationManager.shared.t("vocab.completedCount")) + Text(" \(viewModel.totalCount) ") + Text(LocalizationManager.shared.t("vocab.words")))
                 .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
                 .multilineTextAlignment(.center)
 
             Spacer()
 
-            VocabPrimaryButton(title: "Trở về") {
+            VocabPrimaryButton(title: LocalizationManager.shared.t("vocab.returnBtn")) {
                 dismiss()
             }
             .padding(.horizontal, Spacing.lg)
@@ -112,18 +113,18 @@ struct MeaningReviewView: View {
                 .font(.system(size: 64))
                 .foregroundColor(Color.App.vocabulary)
 
-            Text("Không có từ nào")
+            Text(LocalizationManager.shared.t("vocab.noWords"))
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("Hãy thêm từ mới để bắt đầu xem nghĩa.")
+            Text(LocalizationManager.shared.t("vocab.addNewWords"))
                 .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
                 .multilineTextAlignment(.center)
 
             Spacer()
 
-            VocabPrimaryButton(title: "Trở về") {
+            VocabPrimaryButton(title: LocalizationManager.shared.t("vocab.returnBtn")) {
                 dismiss()
             }
             .padding(.horizontal, Spacing.lg)

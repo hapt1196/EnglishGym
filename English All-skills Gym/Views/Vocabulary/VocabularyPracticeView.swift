@@ -22,7 +22,7 @@ struct VocabularyPracticeView: View {
             if viewModel.queue.isEmpty && !viewModel.isFinished {
                 VStack(spacing: 16) {
                     ProgressView()
-                    Text("Đang tải dữ liệu...")
+                    Text(LocalizationManager.shared.t("vocab.loading"))
                         .font(.bodyMD)
                         .foregroundColor(Color.App.textSecondary)
                 }
@@ -47,6 +47,7 @@ struct VocabularyPracticeView: View {
         }
         .toolbar(.hidden, for: .tabBar)
         .onAppear {
+            ScreenLogger.log("VocabularyPracticeView", details: lesson.title)
             if viewModel.queue.isEmpty {
                 viewModel.generateQueue()
             }
@@ -72,7 +73,7 @@ struct VocabularyPracticeView: View {
             .safeAreaInset(edge: .bottom) {
                 VStack {
                     VocabPrimaryButton(
-                        title: "Check",
+                        title: LocalizationManager.shared.t("vocab.check"),
                         icon: "done_all",
                         isEnabled: !viewModel.currentInput.isEmpty,
                         action: checkAnswer
@@ -106,10 +107,10 @@ struct VocabularyPracticeView: View {
 
     private func stepDisplayName(for step: DrillStep) -> String {
         switch step {
-        case .meaningReview: return "Meaning Review"
-        case .muscleMemory: return "Muscle Memory"
-        case .dictation:    return "Dictation"
-        case .context:      return "Context"
+        case .meaningReview: return LocalizationManager.shared.t("vocab.meaningReview")
+        case .muscleMemory: return LocalizationManager.shared.t("vocab.muscleMemory")
+        case .dictation:    return LocalizationManager.shared.t("vocab.dictation")
+        case .context:      return LocalizationManager.shared.t("vocab.context")
         }
     }
 
@@ -140,12 +141,12 @@ struct FailStateView: View {
                 .font(.system(size: 80))
                 .foregroundColor(Color.App.error)
 
-            Text("Chưa chính xác")
+            Text(LocalizationManager.shared.t("vocab.notAccurate"))
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
             VStack(spacing: 8) {
-                Text("Đáp án đúng là:")
+                Text(LocalizationManager.shared.t("vocab.correctAnswer"))
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
 
@@ -164,7 +165,7 @@ struct FailStateView: View {
 
             Spacer()
 
-            VocabPrimaryButton(title: "Đã hiểu") {
+            VocabPrimaryButton(title: LocalizationManager.shared.t("vocab.gotIt")) {
                 onContinue()
             }
             .foregroundStyle(Color.App.error)
@@ -189,11 +190,11 @@ struct SessionCompleteView: View {
                 .font(.system(size: 80))
                 .foregroundColor(Color.App.vocabulary)
 
-            Text("Hoàn thành!")
+            Text(LocalizationManager.shared.t("vocab.complete"))
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("Bạn đã hoàn thành phiên ôn tập từ vựng hôm nay.")
+            Text(LocalizationManager.shared.t("vocab.sessionComplete"))
                 .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
                 .multilineTextAlignment(.center)
@@ -201,7 +202,7 @@ struct SessionCompleteView: View {
 
             Spacer()
 
-            VocabPrimaryButton(title: "Trở về") {
+            VocabPrimaryButton(title: LocalizationManager.shared.t("vocab.returnBtn")) {
                 dismiss()
             }
             .padding(.horizontal, Spacing.lg)
