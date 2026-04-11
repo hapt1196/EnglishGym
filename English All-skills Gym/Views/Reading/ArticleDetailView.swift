@@ -55,6 +55,7 @@ struct ArticleDetailView: View {
             currentTab = newValue
         }
         .onAppear {
+            ScreenLogger.log("ArticleDetailView", details: article.title)
             let vm = ReadingViewModel(modelContext: modelContext)
             vm.loadArticle(article)
             viewModel = vm
@@ -76,7 +77,7 @@ struct CustomNavBar: View {
                 HStack(spacing: 6) {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 16, weight: .bold))
-                    Text("Back")
+                    Text("reading.back").localized()
                         .font(.system(size: 16, weight: .semibold))
                 }
                 .foregroundColor(Color.App.textPrimary)
@@ -84,7 +85,7 @@ struct CustomNavBar: View {
 
             Spacer()
 
-            Text("READING")
+            Text("reading.badge").localized()
                 .font(.system(size: 14, weight: .bold))
                 .foregroundColor(Color.App.reading)
                 .tracking(1)
@@ -107,7 +108,7 @@ struct CustomNavBar: View {
 struct StationProgressBar: View {
     let currentStation: Int
 
-    private let stationNames = ["Scan", "Skim", "Ref", "Comp"]
+    private let stationNames = ["reading.scan", "reading.skim", "reading.ref", "reading.comp"].map { LocalizationManager.shared.t($0) }
 
     var body: some View {
         HStack(spacing: 8) {
@@ -177,13 +178,13 @@ struct ReadingCompleteView: View {
             }
 
             // Title
-            Text("Hoàn thành!")
+            Text("reading.complete").localized()
                 .font(.system(size: 28, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
 
             // Score
             VStack(spacing: 8) {
-                Text("Điểm số")
+                Text("reading.score").localized()
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(Color.App.textSecondary)
 
@@ -194,15 +195,15 @@ struct ReadingCompleteView: View {
 
             // Stats
             HStack(spacing: 30) {
-                StatItem(value: "\(article.paragraphs.count)", label: "Đoạn văn")
-                StatItem(value: "\(article.tasks.count)", label: "Câu hỏi")
+                StatItem(value: "\(article.paragraphs.count)", label: "reading.paragraphs".localized())
+                StatItem(value: "\(article.tasks.count)", label: "reading.questions".localized())
             }
 
             Spacer()
 
             // Button
             Button(action: onDismiss) {
-                Text("Trở về")
+                Text("reading.returnBtn").localized()
                     .font(.system(size: 18, weight: .bold))
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
