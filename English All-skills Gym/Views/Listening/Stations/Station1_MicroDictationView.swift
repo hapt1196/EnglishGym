@@ -34,18 +34,20 @@ struct Station1_MicroDictationView: View {
             .padding(.top, 8)
             .padding(.bottom, 16)
         }
-        .onAppear { print("🎤 Station1_MicroDictationView appeared") }
+        .onAppear {
+            ScreenLogger.log("Station1_MicroDictationView")
+        }
     }
 
     // MARK: - Instruction Header
 
     private var instructionHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Micro-Dictation")
+            Text("listening.microDictation".localized())
                 .font(.system(size: 22, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("Listen carefully and type exactly what you hear.")
+            Text("listening.mdInstruction".localized())
                 .font(.system(size: 15, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
         }
@@ -112,7 +114,7 @@ struct Station1_MicroDictationView: View {
             }
 
             // Time label
-            Text("Tap play to start listening")
+            Text("listening.tapPlay".localized())
                 .font(.system(size: 13, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
         }
@@ -126,7 +128,7 @@ struct Station1_MicroDictationView: View {
 
     private var textInputSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Your Answer")
+            Text("listening.yourAnswer".localized())
                 .font(.system(size: 13, weight: .bold))
                 .foregroundColor(Color.App.textSecondary)
                 .textCase(.uppercase)
@@ -153,7 +155,7 @@ struct Station1_MicroDictationView: View {
                     }
 
                 if inputText.isEmpty {
-                    Text("Type what you hear...")
+                    Text("listening.typeHear".localized())
                         .font(.system(size: 16, weight: .medium))
                         .foregroundColor(Color.App.textSecondary.opacity(0.5))
                         .padding(.horizontal, 16)
@@ -171,7 +173,7 @@ struct Station1_MicroDictationView: View {
             HStack {
                 Image(systemName: "lightbulb.fill")
                     .foregroundColor(Color.App.accentYellow)
-                Text("Hint")
+                Text("listening.hint".localized())
                     .font(.system(size: 13, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .textCase(.uppercase)
