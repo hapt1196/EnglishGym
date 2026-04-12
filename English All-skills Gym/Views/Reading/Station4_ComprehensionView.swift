@@ -184,7 +184,7 @@ struct SwipeableCardView: View {
 
             // Related paragraph
             VStack(alignment: .leading, spacing: 8) {
-                Text("DỰA TRÊN ĐOẠN VĂN")
+                Text("reading.basedOn".localized())
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .tracking(1)

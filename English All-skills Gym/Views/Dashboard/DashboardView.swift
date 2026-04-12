@@ -33,8 +33,7 @@ struct DashboardView: View {
     private var headerSection: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Dashboard")
-                    .localized("dashboard.title")
+                    Text("dashboard.title".localized())
                     .font(.headlineLG)
                     .foregroundColor(Color.App.textPrimary)
             }
@@ -133,11 +132,11 @@ struct DashboardView: View {
                 .frame(height: 10)
 
                 HStack {
-                    Text("Level \(vm.level)")
+                    Text(String(format: LocalizationManager.shared.t("dashboard.levelN"), vm.level))
                         .font(.labelSM)
                         .foregroundColor(Color.App.textSecondary)
                     Spacer()
-                    Text("\(vm.xpForNextLevel - vm.totalXP) XP to Level \(vm.level + 1)")
+                    Text(String(format: LocalizationManager.shared.t("dashboard.xpToNext"), vm.xpForNextLevel - vm.totalXP, vm.level + 1))
                         .font(.labelSM)
                         .foregroundColor(Color.App.speaking)
                 }
@@ -163,15 +162,14 @@ struct DashboardView: View {
                 VStack(spacing: 2) {
                     Text("\(vm.todayXP)")
                         .font(.titleMD)
-                    Text("XP")
+                    Text(LocalizationManager.shared.t("dashboard.xp"))
                         .font(.labelSM)
                         .foregroundColor(Color.App.textSecondary)
                 }
             }
             .frame(width: 72, height: 72)
 
-            Text("Today")
-                .localized("dashboard.today")
+            Text(LocalizationManager.shared.t("dashboard.today"))
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
 
@@ -264,8 +262,7 @@ struct DashboardView: View {
 
     private var skillAveragesCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("SKILL AVERAGES")
-                .localized("dashboard.skillAverages")
+            Text("SKILL AVERAGES").localized("dashboard.skillAverages")
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
                 .tracking(1)
@@ -317,8 +314,7 @@ struct DashboardView: View {
     private var vocabBreakdownCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack {
-                Text("VOCABULARY")
-                    .localized("dashboard.vocabulary")
+                Text("VOCABULARY").localized("dashboard.vocabulary")
                     .font(.labelMD)
                     .foregroundColor(Color.App.textSecondary)
                     .tracking(1)
@@ -357,7 +353,7 @@ struct DashboardView: View {
                 }
                 .font(.labelSM)
             } else {
-                Text("Chưa có từ vựng nào. Bắt đầu luyện Vocabulary!")
+                Text("No vocabulary yet").localized("dashboard.emptyVocab")
                     .localized("dashboard.emptyVocab")
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
@@ -395,7 +391,7 @@ struct DashboardView: View {
                 .tracking(1)
 
             if vm.recentSessions.isEmpty {
-                Text("Chưa có session nào. Hãy bắt đầu luyện tập!")
+                Text("No sessions yet").localized("dashboard.emptySessions")
                     .localized("dashboard.emptySessions")
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)

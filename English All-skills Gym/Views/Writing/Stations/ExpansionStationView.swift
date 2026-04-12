@@ -76,7 +76,7 @@ struct ExpansionStationView: View {
                             }
 
                         if inputText.isEmpty {
-                            Text("Expand the sentence here...")
+                            Text("writing.expand").localized()
                                 .font(.system(size: 17, weight: .medium))
                                 .foregroundColor(Color.App.textSecondary.opacity(0.5))
                                 .padding(.horizontal, 20).padding(.vertical, 24)
@@ -89,5 +89,6 @@ struct ExpansionStationView: View {
 
             Spacer()
         }
+        .onAppear { ScreenLogger.log("ExpansionStationView") }
     }
 }

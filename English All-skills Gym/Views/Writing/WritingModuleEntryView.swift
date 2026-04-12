@@ -23,7 +23,7 @@ struct WritingModuleEntryView: View {
                 content
             }
         }
-        .navigationTitle(LocalizationManager.shared.t("writing.title"))
+        .navigationTitle("writing.title")
         .navigationBarTitleDisplayMode(.large)
         .onAppear {
             ScreenLogger.log("WritingModuleEntryView")
@@ -140,22 +140,16 @@ private struct WritingTopicCard: View {
                 // Metadata row
                 HStack(spacing: 12) {
                     Label {
-                        Text("\(topic.estimatedMinutes)m")
-                            .font(.system(size: 12, weight: .medium))
+                        Text("\(topic.estimatedMinutes) m")
                         Text("writing.min").localized()
-                            .font(.system(size: 12, weight: .medium))
                     } icon: { Image(systemName: "clock") }
                     Label {
                         Text("writing.levelShort").localized()
-                            .font(.system(size: 12, weight: .medium))
-                        Text(" \(topic.difficultyLevel)")
-                            .font(.system(size: 12, weight: .medium))
+                        Text("\(topic.difficultyLevel)")
                     } icon: { Image(systemName: "star.fill") }
                     Label {
                         Text("\(topic.exercises.count) ")
-                            .font(.system(size: 12, weight: .medium))
                         Text("writing.drillsCount").localized()
-                            .font(.system(size: 12, weight: .medium))
                     } icon: { Image(systemName: "list.bullet") }
                 }
                 .font(.system(size: 12, weight: .medium))

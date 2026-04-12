@@ -11,7 +11,7 @@ struct MainTabView: View {
             }
             .navigationBarHidden(true)
             .tabItem {
-                Label("Home", systemImage: "house.fill")
+                Label("shared.home".localized(), systemImage: "house.fill")
             }
 
             NavigationStack {
@@ -19,7 +19,7 @@ struct MainTabView: View {
             }
             .navigationBarHidden(true)
             .tabItem {
-                Label("Dashboard", systemImage: "chart.bar.xaxis")
+                Label("shared.dashboard".localized(), systemImage: "chart.bar.xaxis")
             }
 
             NavigationStack {
@@ -27,7 +27,7 @@ struct MainTabView: View {
             }
             .navigationBarHidden(true)
             .tabItem {
-                Label("Settings", systemImage: "gearshape.fill")
+                Label("shared.settings".localized(), systemImage: "gearshape.fill")
             }
         }
         .tint(Color.App.speaking)

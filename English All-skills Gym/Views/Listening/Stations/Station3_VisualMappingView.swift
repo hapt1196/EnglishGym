@@ -29,18 +29,20 @@ struct Station3_VisualMappingView: View {
             .padding(.top, 8)
             .padding(.bottom, 16)
         }
-        .onAppear { print("🗺️ Station3_VisualMappingView appeared") }
+        .onAppear {
+            ScreenLogger.log("Station3_VisualMappingView")
+        }
     }
 
     // MARK: - Instruction Header
 
     private var instructionHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Visual Mapping")
+            Text("listening.visualMapping").localized()
                 .font(.system(size: 22, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("Drag each label to the correct zone on the map.")
+            Text("listening.vmInstruction".localized())
                 .font(.system(size: 15, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
         }
@@ -100,7 +102,7 @@ struct Station3_VisualMappingView: View {
 
     private var mapSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Map")
+            Text("listening.map").localized()
                 .font(.system(size: 13, weight: .bold))
                 .foregroundColor(Color.App.textSecondary)
                 .textCase(.uppercase)
@@ -150,7 +152,7 @@ struct Station3_VisualMappingView: View {
 
     private var labelsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Labels")
+            Text("listening.labels").localized()
                 .font(.system(size: 13, weight: .bold))
                 .foregroundColor(Color.App.textSecondary)
                 .textCase(.uppercase)

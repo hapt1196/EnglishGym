@@ -58,9 +58,9 @@ struct ListeningCategoryListView: View {
                 .multilineTextAlignment(.center)
 
             HStack(spacing: 16) {
-                metadataChip(icon: "clock", text: "listening.varies".localized())
-                metadataChip(icon: "headphones", text: "\(listeningCategory.topics.count) \(LocalizationManager.shared.t("listening.topics"))".localized())
-                metadataChip(icon: "star.fill", text: "listening.allLevels".localized())
+                metadataChip(icon: "clock", text: LocalizationManager.shared.t("listening.varies"))
+                metadataChip(icon: "headphones", text: "\(listeningCategory.topics.count) \(LocalizationManager.shared.t("listening.topics"))")
+                metadataChip(icon: "star.fill", text: LocalizationManager.shared.t("listening.allLevels"))
             }
         }
         .frame(maxWidth: .infinity)

@@ -100,15 +100,15 @@ struct HomeView: View {
             .frame(width: 72, height: 72)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Daily Goal")
+                Text("home.dailyGoal".localized())
                     .font(.titleMD)
                     .foregroundColor(Color.App.textPrimary)
 
-                Text("\(viewModel.trainedMinutesToday) mins trained today.\n")
+                Text("\(viewModel.trainedMinutesToday) ")
                     .font(.bodyMD)
                     .foregroundColor(Color.App.textSecondary)
                     .lineLimit(2)
-                + Text(LocalizationManager.shared.t("home.keepGoing"))
+                + Text("home.minsTrained".localized())
                     .font(.bodyMD)
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -142,8 +142,7 @@ struct HomeView: View {
 
     private var recentActivitySection: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("Weekly Milestone")
-                .localized("home.milestone")
+            Text("home.milestone".localized())
                 .font(.titleLG)
                 .foregroundColor(Color.App.textPrimary)
 
@@ -174,8 +173,9 @@ struct HomeView: View {
                 Image(systemName: "flame.fill")
                     .foregroundColor(Color.App.grammar)
 
-                Text("You're on fire! 3 sessions more to hit your goal.")
-                    .localized("home.milestoneMotivation")
+                Text("home.milestoneMotivation".localized())
+                    .font(.bodySM)
+                    .foregroundColor(Color.App.textSecondary)
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
             }

@@ -49,6 +49,7 @@ struct BlockBuildingStationView: View {
                 }
             }
         }
+        .onAppear { ScreenLogger.log("BlockBuildingStationView") }
     }
 
     private func blockBinding(for index: Int) -> Binding<String> {
@@ -93,7 +94,7 @@ private struct BlockInputView: View {
     }
 
     private var blockLabel: String {
-        ["Topic Sentence", "Explanation", "Example"][blockIndex]
+        ["writing.topicSentence", "writing.explanation", "writing.example"].map { LocalizationManager.shared.t($0) }[blockIndex]
     }
 
     private var blockColor: Color {
@@ -104,7 +105,7 @@ private struct BlockInputView: View {
         VStack(alignment: .leading, spacing: 10) {
             // Block header
             HStack {
-                Text("Block \(blockIndex + 1)")
+                Text("\(LocalizationManager.shared.t("writing.block")) \(blockIndex + 1)")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundColor(.white)
                     .padding(.horizontal, 8).padding(.vertical, 4)
@@ -123,9 +124,10 @@ private struct BlockInputView: View {
                         .font(.system(size: 12))
                         .foregroundColor(meetsMinimum ? Color.App.accentGreen : Color.App.textSecondary)
 
-                    Text("\(wordCount) words")
+                    Text("\(wordCount) ")
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(meetsMinimum ? Color.App.accentGreen : Color.App.textSecondary)
+                    Text("writing.words").localized()
                 }
             }
 
@@ -155,7 +157,7 @@ private struct BlockInputView: View {
                     }
 
                 if inputText.isEmpty {
-                    Text("Start typing...")
+                    Text("writing.startTyping").localized()
                         .font(.system(size: 16, weight: .medium))
                         .foregroundColor(Color.App.textSecondary.opacity(0.5))
                         .padding(.horizontal, 18).padding(.vertical, 22)

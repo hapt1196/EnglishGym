@@ -11,9 +11,9 @@ struct GlassmorphismTabBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            tabItem(index: 0, icon: "house.fill", label: "Home")
-            tabItem(index: 1, icon: "chart.bar.xaxis", label: "Dashboard")
-            tabItem(index: 2, icon: "gearshape.fill", label: "Settings")
+            tabItem(index: 0, icon: "house.fill", label: "shared.home".localized())
+            tabItem(index: 1, icon: "chart.bar.xaxis", label: "shared.dashboard".localized())
+            tabItem(index: 2, icon: "gearshape.fill", label: "shared.settings".localized())
         }
         .padding(.horizontal, Spacing.lg)
         .padding(.top, Spacing.sm)

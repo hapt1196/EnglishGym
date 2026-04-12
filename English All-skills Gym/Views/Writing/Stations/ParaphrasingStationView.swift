@@ -22,7 +22,7 @@ struct ParaphrasingStationView: View {
                 VStack(spacing: 24) {
                     // Original sentence card
                     VStack(spacing: 16) {
-                        Text("Original:")
+                        Text("writing.original").localized()
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundColor(Color.App.textSecondary)
                             .textCase(.uppercase)
@@ -66,7 +66,6 @@ struct ParaphrasingStationView: View {
                             RoundedRectangle(cornerRadius: 16)
                                 .stroke(borderColor, lineWidth: feedbackState.isCorrect || feedbackState.isError ? 2 : 1.5)
                         )
-                        .onAppear { isFocused = true }
 
                         if inputText.isEmpty {
                             HStack(spacing: 0) {
@@ -74,7 +73,7 @@ struct ParaphrasingStationView: View {
                                     .font(.system(size: 18, weight: .bold))
                                     .foregroundColor(Color.App.writingOrange.opacity(0.6))
 
-                                Text("type your paraphrase...")
+                                Text("writing.typeParaphrase").localized()
                                     .font(.system(size: 18, weight: .medium))
                                     .foregroundColor(Color.App.textSecondary.opacity(0.5))
                             }
@@ -87,6 +86,10 @@ struct ParaphrasingStationView: View {
             }
 
             Spacer()
+        }
+        .onAppear {
+            ScreenLogger.log("ParaphrasingStationView")
+            isFocused = true
         }
     }
 }

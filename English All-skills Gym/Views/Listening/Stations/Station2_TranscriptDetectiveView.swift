@@ -23,7 +23,7 @@ struct Station2_TranscriptDetectiveView: View {
             .padding(.bottom, 16)
         }
         .onAppear {
-            print("🔍 Station2_TranscriptDetectiveView appeared")
+            ScreenLogger.log("Station2_TranscriptDetectiveView")
             parseTranscript()
         }
     }
@@ -32,11 +32,11 @@ struct Station2_TranscriptDetectiveView: View {
 
     private var instructionHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Transcript Detective")
+            Text("listening.transcriptDetective".localized())
                 .font(.system(size: 22, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("Listen carefully. Tap the words that are WRONG compared to what you hear.")
+            Text("listening.tdInstruction".localized())
                 .font(.system(size: 15, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
         }
@@ -97,12 +97,12 @@ struct Station2_TranscriptDetectiveView: View {
     private var transcriptSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Transcript")
+                Text("listening.transcript".localized())
                     .font(.system(size: 13, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .textCase(.uppercase)
                 Spacer()
-                Text("Tap wrong words")
+                Text("listening.tapWrong".localized())
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -129,7 +129,13 @@ struct Station2_TranscriptDetectiveView: View {
         let foundCount = words.filter { tappedIDs.contains($0.id) && $0.isWrong }.count
 
         return HStack {
-            Text("Found: \(foundCount)/\(wrongCount) wrong word(s)")
+            Text(LocalizationManager.shared.t("listening.found"))
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundColor(Color.App.textPrimary)
+            + Text(" \(foundCount)/\(wrongCount) ")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundColor(Color.App.textPrimary)
+            + Text(LocalizationManager.shared.t("listening.wrongWords"))
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundColor(Color.App.textPrimary)
 

@@ -49,7 +49,7 @@ struct TranslationStationView: View {
                     // Input field
                     TextField("", text: $inputText)
                         .placeholder(when: inputText.isEmpty) {
-                            Text("Type your translation here...")
+                            Text("writing.typeTranslation").localized()
                                 .foregroundColor(Color.App.textSecondary.opacity(0.5))
                         }
                         .font(.system(size: 18, weight: .medium))
@@ -67,7 +67,10 @@ struct TranslationStationView: View {
                         .onChange(of: inputText) { _, _ in
                             onInputChanged()
                         }
-                        .onAppear { isFocused = true }
+                        .onAppear {
+                            ScreenLogger.log("TranslationStationView")
+                            isFocused = true
+                        }
                 }
                 .padding(.horizontal, 20).padding(.top, 8)
             }

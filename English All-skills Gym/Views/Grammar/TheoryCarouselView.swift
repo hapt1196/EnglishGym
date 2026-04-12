@@ -53,7 +53,7 @@ struct TheoryCarouselView: View {
                 Button(action: onDone) {
                     HStack {
                         Image(systemName: "bolt.fill")
-                        Text("GOT IT — BẮT ĐẦU LUYỆN TẬP")
+                        Text(LocalizationManager.shared.t("grammar.gotIt"))
                             .font(.system(size: 17, weight: .bold))
                     }
                     .foregroundColor(.white)
@@ -68,7 +68,7 @@ struct TheoryCarouselView: View {
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             } else {
                 Button(action: goNext) {
-                    Text("Tiếp theo →")
+                    Text(LocalizationManager.shared.t("grammar.next"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(Color.App.grammar)
                         .frame(maxWidth: .infinity)
@@ -80,6 +80,7 @@ struct TheoryCarouselView: View {
                 .padding(.bottom, 32)
             }
         }
+        .onAppear { ScreenLogger.log("TheoryCarouselView", details: topic.title) }
     }
 
     private func goNext() {

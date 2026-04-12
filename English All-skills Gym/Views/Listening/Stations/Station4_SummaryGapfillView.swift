@@ -37,18 +37,20 @@ struct Station4_SummaryGapfillView: View {
             .padding(.top, 8)
             .padding(.bottom, 16)
         }
-        .onAppear { print("📝 Station4_SummaryGapfillView appeared") }
+        .onAppear {
+            ScreenLogger.log("Station4_SummaryGapfillView")
+        }
     }
 
     // MARK: - Instruction Header
 
     private var instructionHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Summary Gap-Fill")
+            Text("listening.gapFill".localized())
                 .font(.system(size: 22, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("Listen again and fill in each blank with the keyword you heard.")
+            Text("listening.gfInstruction".localized())
                 .font(.system(size: 15, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
         }
@@ -108,7 +110,7 @@ struct Station4_SummaryGapfillView: View {
 
     private var gapFillSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Summary")
+            Text("listening.summary".localized())
                 .font(.system(size: 13, weight: .bold))
                 .foregroundColor(Color.App.textSecondary)
                 .textCase(.uppercase)
@@ -133,7 +135,7 @@ struct Station4_SummaryGapfillView: View {
         HStack(spacing: 8) {
             Image(systemName: "info.circle")
                 .foregroundColor(Color.App.textSecondary)
-            Text("Type the keyword you heard in each blank.")
+            Text("listening.typeKeyword".localized())
                 .font(.system(size: 13, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
         }

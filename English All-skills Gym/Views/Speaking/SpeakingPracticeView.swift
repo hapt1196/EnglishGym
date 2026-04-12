@@ -48,6 +48,7 @@ struct SpeakingPracticeView: View {
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .tabBar)
         .onAppear {
+            ScreenLogger.log("SpeakingPracticeView", details: lesson.title)
             viewModel.speechManager.requestAuthorization { granted in
                 hasAuthorization = granted
             }
@@ -65,7 +66,7 @@ struct SpeakingPracticeView: View {
                         .foregroundColor(Color.App.textSecondary)
                 }
                 Spacer()
-                Text("SPEAKING DRILL")
+                Text("speaking.speakingDrill").localized()
                     .font(.system(size: 16, weight: .bold))
                     .foregroundColor(Color.App.speaking)
                     .tracking(1)
@@ -143,7 +144,7 @@ struct SpeakingPracticeView: View {
     @ViewBuilder
     private var scoreIndicatorView: some View {
         VStack(spacing: 12) {
-            Text("ĐỘ CHÍNH XÁC")
+            Text("speaking.accuracy").localized()
                 .font(.system(size: 14, weight: .bold))
                 .foregroundColor(Color.App.textSecondary)
 
@@ -154,7 +155,7 @@ struct SpeakingPracticeView: View {
 
                 if viewModel.hasPassedCurrentStage {
                     Button(action: { viewModel.moveToNextStage() }) {
-                        Text("CHẶNG TIẾP THEO")
+                        Text("speaking.nextStage").localized()
                             .font(.system(size: 18, weight: .bold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
@@ -164,7 +165,7 @@ struct SpeakingPracticeView: View {
                     }
                     .padding(.top, 16)
                 } else {
-                    Text("Cần đạt >80% để qua chặng. Hãy thử lại!")
+                    Text("speaking.retryMsg").localized()
                         .font(.system(size: 15, weight: .medium))
                         .foregroundColor(Color.App.grammar)
                 }
@@ -172,7 +173,7 @@ struct SpeakingPracticeView: View {
                 Text("--%")
                     .font(.system(size: 48, weight: .heavy))
                     .foregroundColor(Color.App.textSecondary.opacity(0.3))
-                Text("Sẵn sàng lắng nghe...")
+                Text("speaking.ready").localized()
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -186,7 +187,7 @@ struct SpeakingPracticeView: View {
     private var micButtonLayer: some View {
         if !viewModel.hasPassedCurrentStage {
             VStack(spacing: 16) {
-                Text(viewModel.speechManager.isRecording ? "Đang nghe... (chạm để dừng)" : "Chạm để bắt đầu nói")
+                Text(viewModel.speechManager.isRecording ? "speaking.recording".localized() : "speaking.tapSpeak".localized())
                     .font(.system(size: 14, weight: .bold))
                     .foregroundColor(viewModel.speechManager.isRecording ? Color.App.grammar : Color.App.textSecondary)
                     .opacity(isPulsing ? 0.8 : 1.0)
@@ -229,13 +230,13 @@ struct SpeakingPracticeView: View {
             Image(systemName: "mic.slash.fill")
                 .font(.system(size: 64))
                 .foregroundColor(Color.App.textSecondary)
-            Text("Cần cấp quyền Microphone")
+            Text("speaking.micDenied").localized()
                 .font(.system(size: 20, weight: .bold))
-            Text("Để phân tích giọng nói offline, Gym cần truy cập Microphone trực tiếp.")
+            Text("speaking.micDeniedMsg").localized()
                 .multilineTextAlignment(.center)
                 .foregroundColor(Color.App.textSecondary)
                 .padding(.horizontal, 32)
-            Button("Cấp quyền") {
+            Button("speaking.grantPermission").localized() {
                 viewModel.speechManager.requestAuthorization { granted in
                     hasAuthorization = granted
                 }

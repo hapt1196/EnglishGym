@@ -72,7 +72,7 @@ struct WritingResultView: View {
                     .foregroundColor(Color(hex: result.grade.colorHex))
             }
 
-            Text(result.allPassed ? "writing.wellDone".localized() : result.grade.encouragementMessage)
+            Text(result.allPassed ? "writing.wellDone".localized() : Text(result.grade.encouragementMessage))
                 .font(.system(size: 26, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
                 .multilineTextAlignment(.center)
@@ -82,12 +82,20 @@ struct WritingResultView: View {
                 .foregroundColor(Color.App.textSecondary)
 
             // Score badge
-            HStack(spacing: 8) {
+            HStack(spacing: 4) {
                 Text("\(result.totalScore)")
                     .font(.system(size: 48, weight: .black))
                     .foregroundColor(Color(hex: result.grade.colorHex))
 
-                Text("/ 100")
+                Text(" / ")
+                    .font(.system(size: 48, weight: .black))
+                    .foregroundColor(Color(hex: result.grade.colorHex))
+
+                Text("100")
+                    .font(.system(size: 48, weight: .black))
+                    .foregroundColor(Color(hex: result.grade.colorHex))
+
+                Text("writing.score").localized()
                     .font(.system(size: 20, weight: .bold))
                     .foregroundColor(Color.App.textSecondary)
                     .padding(.top, 12)
@@ -107,7 +115,10 @@ struct WritingResultView: View {
                     .foregroundColor(Color.App.textSecondary)
                     .textCase(.uppercase)
                 Spacer()
-                Text("\(result.passedStationsCount)/4 \(LocalizationManager.shared.t("writing.passed"))")
+                Text("\(result.passedStationsCount)/4 ")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(Color.App.textSecondary)
+                Text("writing.passed").localized()
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -200,7 +211,10 @@ struct WritingResultView: View {
 
                 Spacer()
 
-                Text("\(result.combinedParagraph.wordCount) \(LocalizationManager.shared.t("writing.words"))")
+                Text(" \(result.combinedParagraph.wordCount) ")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(Color.App.textSecondary)
+                Text("writing.words").localized()
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(Color.App.textSecondary)
             }

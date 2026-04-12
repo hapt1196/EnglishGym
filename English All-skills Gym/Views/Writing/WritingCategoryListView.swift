@@ -91,12 +91,12 @@ private struct WritingCategoryCard: View {
 
                 HStack(spacing: 12) {
                     Label {
-                        Text("\(topic.estimatedMinutes) ")
+                        Text("\(topic.estimatedMinutes) m")
                         Text("writing.min").localized()
                     } icon: { Image(systemName: "clock") }
                     Label {
                         Text("writing.levelShort").localized()
-                        Text(" \(topic.difficultyLevel)")
+                        Text("\(topic.difficultyLevel)")
                     } icon: { Image(systemName: "star.fill") }
                     Label {
                         Text("\(topic.exercises.count) ")
