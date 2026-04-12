@@ -77,7 +77,7 @@ struct CustomNavBar: View {
                 HStack(spacing: 6) {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 16, weight: .bold))
-                    Text("reading.back").localized()
+                    Text("reading.back".localized())
                         .font(.system(size: 16, weight: .semibold))
                 }
                 .foregroundColor(Color.App.textPrimary)
@@ -85,7 +85,7 @@ struct CustomNavBar: View {
 
             Spacer()
 
-            Text("reading.badge").localized()
+            Text("reading.badge".localized())
                 .font(.system(size: 14, weight: .bold))
                 .foregroundColor(Color.App.reading)
                 .tracking(1)
@@ -178,13 +178,13 @@ struct ReadingCompleteView: View {
             }
 
             // Title
-            Text("reading.complete").localized()
+            Text("reading.complete".localized())
                 .font(.system(size: 28, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
 
             // Score
             VStack(spacing: 8) {
-                Text("reading.score").localized()
+                Text("reading.score".localized())
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(Color.App.textSecondary)
 
@@ -203,7 +203,7 @@ struct ReadingCompleteView: View {
 
             // Button
             Button(action: onDismiss) {
-                Text("reading.returnBtn").localized()
+                Text("reading.returnBtn".localized())
                     .font(.system(size: 18, weight: .bold))
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)

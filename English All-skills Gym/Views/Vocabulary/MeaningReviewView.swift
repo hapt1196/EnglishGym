@@ -38,7 +38,7 @@ struct MeaningReviewView: View {
 
                         Spacer()
 
-                        Text("\(viewModel.currentIndex + 1) ").localized() + Text("vocab.of".localized()) + Text(" \(viewModel.totalCount)")
+                        Text("\(viewModel.currentIndex + 1) ".localized()) + Text("vocab.of".localized()) + Text(" \(viewModel.totalCount)")
                             .font(.labelMD)
                             .foregroundColor(Color.App.textSecondary)
                     }
@@ -90,7 +90,7 @@ struct MeaningReviewView: View {
                 .font(.headlineMD)
                 .foregroundColor(Color.App.textPrimary)
 
-            (Text("vocab.completedCount".localized()) + Text(" \(viewModel.totalCount) ").localized() + Text("vocab.words".localized()))
+            (Text("vocab.completedCount".localized()) + Text(" \(viewModel.totalCount) ".localized()) + Text("vocab.words".localized()))
                 .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
                 .multilineTextAlignment(.center)

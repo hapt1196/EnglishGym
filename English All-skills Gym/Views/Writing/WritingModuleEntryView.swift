@@ -59,7 +59,7 @@ struct WritingModuleEntryView: View {
             HStack(spacing: 8) {
                 Image(systemName: "pencil.and.outline")
                     .font(.system(size: 16, weight: .bold))
-                Text("writing.drill").localized()
+                Text("writing.drill".localized())
                     .font(.system(size: 14, weight: .semibold))
             }
             .foregroundColor(Color.App.writing)
@@ -67,7 +67,7 @@ struct WritingModuleEntryView: View {
             .background(Color.App.writing.opacity(0.1))
             .cornerRadius(20)
 
-            Text("writing.desc").localized()
+            Text("writing.desc".localized())
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
                 .lineSpacing(4)
@@ -84,11 +84,11 @@ struct WritingModuleEntryView: View {
                 .font(.system(size: 48))
                 .foregroundColor(Color.App.writing.opacity(0.4))
 
-            Text("writing.empty").localized()
+            Text("writing.empty".localized())
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundColor(Color.App.textSecondary)
 
-            Text("writing.checkLater").localized()
+            Text("writing.checkLater".localized())
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Color.App.textSecondary.opacity(0.7))
         }
@@ -141,15 +141,15 @@ private struct WritingTopicCard: View {
                 HStack(spacing: 12) {
                     Label {
                         Text("\(topic.estimatedMinutes) m")
-                        Text("writing.min").localized()
+                        Text("writing.min".localized())
                     } icon: { Image(systemName: "clock") }
                     Label {
-                        Text("writing.levelShort").localized()
+                        Text("writing.levelShort".localized())
                         Text("\(topic.difficultyLevel)")
                     } icon: { Image(systemName: "star.fill") }
                     Label {
                         Text("\(topic.exercises.count) ")
-                        Text("writing.drillsCount").localized()
+                        Text("writing.drillsCount".localized())
                     } icon: { Image(systemName: "list.bullet") }
                 }
                 .font(.system(size: 12, weight: .medium))

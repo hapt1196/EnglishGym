@@ -49,7 +49,7 @@ struct TranslationStationView: View {
                     // Input field
                     TextField("", text: $inputText)
                         .placeholder(when: inputText.isEmpty) {
-                            Text("writing.typeTranslation").localized()
+                            Text("writing.typeTranslation".localized())
                                 .foregroundColor(Color.App.textSecondary.opacity(0.5))
                         }
                         .font(.system(size: 18, weight: .medium))

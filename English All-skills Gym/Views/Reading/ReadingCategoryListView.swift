@@ -20,10 +20,10 @@ struct ReadingCategoryListView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     // Header
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("reading.badge").localized()
+                        Text("reading.badge".localized())
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(Color.App.reading)
-                        Text("reading.title").localized()
+                        Text("reading.title".localized())
                             .font(.system(size: 28, weight: .bold))
                             .foregroundColor(Color.App.textPrimary)
                     }

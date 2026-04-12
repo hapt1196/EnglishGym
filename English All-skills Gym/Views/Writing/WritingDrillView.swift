@@ -66,7 +66,7 @@ struct WritingDrillView: View {
             Button("shared.cancel".localized()) { }
             Button("shared.quit".localized()) { onDismiss() }
         } message: {
-            Text("writing.progressLost").localized()
+            Text("writing.progressLost".localized())
         }
         .onChange(of: viewModel.feedbackState) { _, newValue in
             if newValue.isCorrect && viewModel.currentStation == .blockBuilding {

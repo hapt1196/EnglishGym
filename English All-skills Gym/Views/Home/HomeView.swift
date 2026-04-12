@@ -107,7 +107,6 @@ struct HomeView: View {
                 Text("\(viewModel.trainedMinutesToday) ")
                     .font(.bodyMD)
                     .foregroundColor(Color.App.textSecondary)
-                    .lineLimit(2)
                 + Text("home.minsTrained".localized())
                     .font(.bodyMD)
                     .foregroundColor(Color.App.textSecondary)

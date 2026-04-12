@@ -19,7 +19,7 @@ struct WritingTopicDetailView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "chevron.left")
                                 .font(.system(size: 16, weight: .bold))
-                            Text("shared.back").localized()
+                            Text("shared.back".localized())
                                 .font(.system(size: 17, weight: .semibold))
                         }
                         .foregroundColor(Color.App.textPrimary)
@@ -57,7 +57,7 @@ struct WritingTopicDetailView: View {
                                 HStack(spacing: 4) {
                                     Image(systemName: "clock").font(.system(size: 12))
                                     Text("\(topic.estimatedMinutes)m").font(.system(size: 13, weight: .medium))
-                                    Text("writing.min").localized().font(.system(size: 13, weight: .medium))
+                                    Text("writing.min".localized()).font(.system(size: 13, weight: .medium))
                                 }
                                 .foregroundColor(Color.App.textSecondary)
                                 .padding(.horizontal, 12).padding(.vertical, 6)
@@ -66,7 +66,7 @@ struct WritingTopicDetailView: View {
 
                                 HStack(spacing: 4) {
                                     Image(systemName: "star.fill").font(.system(size: 12))
-                                    Text("shared.level").localized().font(.system(size: 13, weight: .medium))
+                                    Text("shared.level".localized()).font(.system(size: 13, weight: .medium))
                                     Text(" \(topic.difficultyLevel)").font(.system(size: 13, weight: .medium))
                                 }
                                 .foregroundColor(Color.App.textSecondary)
@@ -77,7 +77,7 @@ struct WritingTopicDetailView: View {
                                 HStack(spacing: 4) {
                                     Image(systemName: "list.bullet").font(.system(size: 12))
                                     Text("\(topic.exercises.count) ").font(.system(size: 13, weight: .medium))
-                                    Text("writing.drillsCount").localized().font(.system(size: 13, weight: .medium))
+                                    Text("writing.drillsCount".localized()).font(.system(size: 13, weight: .medium))
                                 }
                                 .foregroundColor(Color.App.textSecondary)
                                 .padding(.horizontal, 12).padding(.vertical, 6)
@@ -93,7 +93,7 @@ struct WritingTopicDetailView: View {
 
                         // Exercise list
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("writing.drills").localized()
+                            Text("writing.drills".localized())
                                 .font(.system(size: 13, weight: .bold))
                                 .foregroundColor(Color.App.textSecondary)
                                 .textCase(.uppercase)

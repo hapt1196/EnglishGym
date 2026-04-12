@@ -21,7 +21,7 @@ struct ListeningModuleEntryView: View {
                 content
             }
         }
-        .navigationTitle("listening.title").localized()
+        .navigationTitle("listening.title".localized())
         .navigationBarTitleDisplayMode(.large)
         .onAppear {
             ScreenLogger.log("ListeningModuleEntryView")
@@ -55,7 +55,7 @@ struct ListeningModuleEntryView: View {
             HStack(spacing: 8) {
                 Image(systemName: "headphones")
                     .font(.system(size: 16, weight: .bold))
-                Text("listening.drill").localized()
+                Text("listening.drill".localized())
                     .font(.system(size: 14, weight: .semibold))
             }
             .foregroundColor(Color.App.listening)
@@ -63,7 +63,7 @@ struct ListeningModuleEntryView: View {
             .background(Color.App.listening.opacity(0.1))
             .cornerRadius(20)
 
-            Text("listening.desc").localized()
+            Text("listening.desc".localized())
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Color.App.textSecondary)
                 .lineSpacing(4)
@@ -80,11 +80,11 @@ struct ListeningModuleEntryView: View {
                 .font(.system(size: 48))
                 .foregroundColor(Color.App.listening.opacity(0.4))
 
-            Text("listening.empty").localized()
+            Text("listening.empty".localized())
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundColor(Color.App.textSecondary)
 
-            Text("listening.checkLater").localized()
+            Text("listening.checkLater".localized())
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Color.App.textSecondary.opacity(0.7))
         }

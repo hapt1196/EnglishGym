@@ -22,7 +22,7 @@ struct ParaphrasingStationView: View {
                 VStack(spacing: 24) {
                     // Original sentence card
                     VStack(spacing: 16) {
-                        Text("writing.original").localized()
+                        Text("writing.original".localized())
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundColor(Color.App.textSecondary)
                             .textCase(.uppercase)
@@ -73,7 +73,7 @@ struct ParaphrasingStationView: View {
                                     .font(.system(size: 18, weight: .bold))
                                     .foregroundColor(Color.App.writingOrange.opacity(0.6))
 
-                                Text("writing.typeParaphrase").localized()
+                                Text("writing.typeParaphrase".localized())
                                     .font(.system(size: 18, weight: .medium))
                                     .foregroundColor(Color.App.textSecondary.opacity(0.5))
                             }

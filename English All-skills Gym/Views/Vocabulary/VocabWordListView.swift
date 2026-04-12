@@ -49,7 +49,7 @@ struct VocabWordListView: View {
 
                         // Sort Header
                         HStack {
-                            Text("\(filteredWords.count) ").localized() + Text("vocab.wordCount".localized())
+                            Text("\(filteredWords.count) ".localized()) + Text("vocab.wordCount".localized())
                                 .font(.labelSM)
                                 .foregroundColor(Color.App.textSecondary)
                             Spacer()

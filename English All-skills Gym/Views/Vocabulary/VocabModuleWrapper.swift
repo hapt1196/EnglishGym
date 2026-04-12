@@ -70,7 +70,7 @@ struct VocabReviewView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: Spacing.md) {
-                            Text("\(dueWords.count) ").localized() + Text("vocab.wordsDue".localized())
+                            (Text("\(dueWords.count) ") + Text("vocab.wordsDue".localized()))
                                 .font(.headlineMD)
                                 .foregroundColor(Color.App.textPrimary)
                                 .frame(maxWidth: .infinity, alignment: .leading)

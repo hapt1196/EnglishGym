@@ -66,7 +66,7 @@ struct SpeakingPracticeView: View {
                         .foregroundColor(Color.App.textSecondary)
                 }
                 Spacer()
-                Text("speaking.speakingDrill").localized()
+                Text("speaking.speakingDrill".localized())
                     .font(.system(size: 16, weight: .bold))
                     .foregroundColor(Color.App.speaking)
                     .tracking(1)
@@ -144,7 +144,7 @@ struct SpeakingPracticeView: View {
     @ViewBuilder
     private var scoreIndicatorView: some View {
         VStack(spacing: 12) {
-            Text("speaking.accuracy").localized()
+            Text("speaking.accuracy".localized())
                 .font(.system(size: 14, weight: .bold))
                 .foregroundColor(Color.App.textSecondary)
 
@@ -155,7 +155,7 @@ struct SpeakingPracticeView: View {
 
                 if viewModel.hasPassedCurrentStage {
                     Button(action: { viewModel.moveToNextStage() }) {
-                        Text("speaking.nextStage").localized()
+                        Text("speaking.nextStage".localized())
                             .font(.system(size: 18, weight: .bold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
@@ -165,7 +165,7 @@ struct SpeakingPracticeView: View {
                     }
                     .padding(.top, 16)
                 } else {
-                    Text("speaking.retryMsg").localized()
+                    Text("speaking.retryMsg".localized())
                         .font(.system(size: 15, weight: .medium))
                         .foregroundColor(Color.App.grammar)
                 }
@@ -173,7 +173,7 @@ struct SpeakingPracticeView: View {
                 Text("--%")
                     .font(.system(size: 48, weight: .heavy))
                     .foregroundColor(Color.App.textSecondary.opacity(0.3))
-                Text("speaking.ready").localized()
+                Text("speaking.ready".localized())
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -230,13 +230,13 @@ struct SpeakingPracticeView: View {
             Image(systemName: "mic.slash.fill")
                 .font(.system(size: 64))
                 .foregroundColor(Color.App.textSecondary)
-            Text("speaking.micDenied").localized()
+            Text("speaking.micDenied".localized())
                 .font(.system(size: 20, weight: .bold))
-            Text("speaking.micDeniedMsg").localized()
+            Text("speaking.micDeniedMsg".localized())
                 .multilineTextAlignment(.center)
                 .foregroundColor(Color.App.textSecondary)
                 .padding(.horizontal, 32)
-            Button("speaking.grantPermission").localized() {
+            Button("speaking.grantPermission".localized()) {
                 viewModel.speechManager.requestAuthorization { granted in
                     hasAuthorization = granted
                 }

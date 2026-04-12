@@ -63,7 +63,7 @@ struct VocabDeckDashboardView: View {
                 .font(.titleLG)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("\(totalWordCount.formatted()) ").localized() + Text("vocab.words".localized())
+            Text("\(totalWordCount.formatted()) ".localized()) + Text("vocab.words".localized())
                 .font(.displayMD)
                 .foregroundColor(Color.App.textPrimary)
 
@@ -138,7 +138,7 @@ struct VocabDeckDashboardView: View {
                     .background(Color.white.opacity(0.2))
                     .cornerRadius(CornerRadius.full)
 
-                Text("\(dueCount) ").localized() + Text("vocab.wordsDue".localized())
+                Text("\(dueCount) ".localized()) + Text("vocab.wordsDue".localized())
                     .font(.displayMD)
                     .foregroundColor(.white)
 

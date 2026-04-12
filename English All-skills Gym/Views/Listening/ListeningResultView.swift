@@ -62,7 +62,7 @@ struct ListeningResultView: View {
                     .foregroundColor(Color(hex: result.grade.colorHex))
             }
 
-            Text(result.allPassed ? "listening.wellDone".localized() : Text(result.grade.encouragementMessage))
+            Text(result.allPassed ? "listening.wellDone".localized() : result.grade.encouragementMessage)
                 .font(.system(size: 26, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
                 .multilineTextAlignment(.center)

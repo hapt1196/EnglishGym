@@ -76,7 +76,7 @@ struct ExpansionStationView: View {
                             }
 
                         if inputText.isEmpty {
-                            Text("writing.expand").localized()
+                            Text("writing.expand".localized())
                                 .font(.system(size: 17, weight: .medium))
                                 .foregroundColor(Color.App.textSecondary.opacity(0.5))
                                 .padding(.horizontal, 20).padding(.vertical, 24)

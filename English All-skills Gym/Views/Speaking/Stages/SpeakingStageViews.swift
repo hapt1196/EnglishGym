@@ -22,7 +22,7 @@ struct WordStageView: View {
         return AnyView(
             VStack(spacing: Spacing.lg) {
                 // Stage label badge
-                stageBadge(text: "speaking.stage1".localized(), subtitle: "speaking.wordMastery".localized())
+                stageBadge(text: "speaking.stage1".localized(), subtitle: Text("speaking.wordMastery".localized()))
 
                 // Main card with decorative blur element
                 VStack(spacing: Spacing.md) {
@@ -76,12 +76,12 @@ struct ChunkStageView: View {
         return AnyView(
             VStack(spacing: Spacing.lg) {
                 // Stage label badge
-                stageBadge(text: "speaking.stage2".localized(), subtitle: "speaking.chunkPractice".localized())
+                stageBadge(text: "speaking.stage2".localized(), subtitle: Text("speaking.chunkPractice".localized()))
 
                 // Phrase display card
                 VStack(spacing: Spacing.md) {
                     // "Repeat the Phrase" pill
-                    Text("speaking.repeatPhrase").localized()
+                    Text("speaking.repeatPhrase".localized())
                         .font(.labelMD)
                         .foregroundColor(Color.App.listening)
                         .padding(.horizontal, 12)
@@ -120,7 +120,7 @@ struct ChunkStageView: View {
                 .foregroundColor(Color.App.accentOrange)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("speaking.focusOn").localized()
+                Text("speaking.focusOn".localized())
                     .font(.labelMD)
                     .foregroundColor(Color.App.textSecondary)
 
@@ -170,12 +170,12 @@ struct SentenceStageView: View {
         return AnyView(
             VStack(spacing: Spacing.lg) {
                 // Stage label badge
-                stageBadge(text: "speaking.stage3".localized(), subtitle: "speaking.sentenceFluency".localized())
+                stageBadge(text: "speaking.stage3".localized(), subtitle: Text("speaking.sentenceFluency".localized()))
 
                 // Sentence card
                 VStack(spacing: Spacing.md) {
                     // "Perfect Your Sentence" pill
-                    Text("speaking.perfectSentence").localized()
+                    Text("speaking.perfectSentence".localized())
                         .font(.labelMD)
                         .foregroundColor(Color.App.writing)
                         .padding(.horizontal, 12)
@@ -216,7 +216,7 @@ struct MonologueStageView: View {
         return AnyView(
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 // Stage label badge
-                stageBadge(text: "speaking.finalChallenge".localized(), subtitle: Text("speaking.stage4".localized()) + " / " + Text("4"))
+                stageBadge(text: "speaking.finalChallenge".localized(), subtitle: Text("speaking.stage4".localized()) + Text(" / 4"))
 
                 // Prompt card
                 VStack(alignment: .leading, spacing: Spacing.md) {
@@ -225,11 +225,7 @@ struct MonologueStageView: View {
                         .foregroundColor(Color.App.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    Text {
-                        Text("speaking.speakFor").localized()
-                        Text(" \(stage.timeLimitSec)+ ")
-                        Text("speaking.seconds").localized()
-                    }
+                    Text("speaking.speakFor".localized()) + Text(" \(stage.timeLimitSec)+ ") + Text("speaking.seconds".localized())
                         .font(.bodySM)
                         .foregroundColor(Color.App.textSecondary)
                 }
@@ -291,7 +287,7 @@ struct MonologueStageView: View {
 
     private func keywordSpottingGrid(keywords: [String]) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("speaking.keywordSpotting").localized()
+            Text("speaking.keywordSpotting".localized())
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
 
@@ -330,11 +326,11 @@ struct MonologueStageView: View {
                 .foregroundColor(Color.App.accentOrange)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("speaking.transitions").localized()
+                Text("speaking.transitions".localized())
                     .font(.labelMD)
                     .foregroundColor(Color.App.textPrimary)
 
-                Text("speaking.transitionTip").localized()
+                Text("speaking.transitionTip".localized())
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
             }
@@ -397,11 +393,11 @@ struct SpeakingCompleteView: View {
             }
 
             VStack(spacing: Spacing.sm) {
-                Text("speaking.complete").localized()
+                Text("speaking.complete".localized())
                     .font(.headlineLG)
                     .foregroundColor(Color.App.textPrimary)
 
-                Text("speaking.completeMsg").localized()
+                Text("speaking.completeMsg".localized())
                     .font(.bodyMD)
                     .foregroundColor(Color.App.textSecondary)
                     .multilineTextAlignment(.center)
@@ -412,7 +408,7 @@ struct SpeakingCompleteView: View {
 
             // CTA Button
             Button(action: { dismiss() }) {
-                Text("speaking.returnBtn").localized()
+                Text("speaking.returnBtn".localized())
                     .font(.labelLG)
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)

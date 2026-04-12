@@ -22,7 +22,7 @@ struct ArticleListView: View {
                         Text(category.title.uppercased())
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(Color(hex: category.colorHex))
-                        Text("reading.articleList").localized()
+                        Text("reading.articleList".localized())
                             .font(.system(size: 28, weight: .bold))
                             .foregroundColor(Color.App.textPrimary)
                         Text(category.subtitle)

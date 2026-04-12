@@ -127,7 +127,7 @@ private struct BlockInputView: View {
                     Text("\(wordCount) ")
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(meetsMinimum ? Color.App.accentGreen : Color.App.textSecondary)
-                    Text("writing.words").localized()
+                    Text("writing.words".localized())
                 }
             }
 
@@ -157,7 +157,7 @@ private struct BlockInputView: View {
                     }
 
                 if inputText.isEmpty {
-                    Text("writing.startTyping").localized()
+                    Text("writing.startTyping".localized())
                         .font(.system(size: 16, weight: .medium))
                         .foregroundColor(Color.App.textSecondary.opacity(0.5))
                         .padding(.horizontal, 18).padding(.vertical, 22)

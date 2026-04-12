@@ -336,7 +336,7 @@ struct VocabTabBar: View {
                 }
                 .frame(width: isActive ? 52 : 28, height: 32)
 
-                Text(tab.rawValue).localized()
+                Text(tab.rawValue.localized())
                     .font(.labelSM)
                     .foregroundColor(isActive ? Color.App.speaking : Color.App.textSecondary)
             }

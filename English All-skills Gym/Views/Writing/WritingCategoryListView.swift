@@ -17,7 +17,7 @@ struct WritingCategoryListView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "chevron.left")
                                 .font(.system(size: 16, weight: .bold))
-                            Text("shared.back").localized()
+                            Text("shared.back".localized())
                                 .font(.system(size: 17, weight: .semibold))
                         }
                         .foregroundColor(Color.App.textPrimary)
@@ -29,11 +29,11 @@ struct WritingCategoryListView: View {
                 // Title section
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("writing.badge").localized()
+                        Text("writing.badge".localized())
                             .font(.system(size: 13, weight: .bold))
                             .foregroundColor(Color.App.writing)
 
-                        Text("writing.precision").localized()
+                        Text("writing.precision".localized())
                             .font(.system(size: 24, weight: .bold))
                             .foregroundColor(Color.App.textPrimary)
                     }
@@ -92,15 +92,15 @@ private struct WritingCategoryCard: View {
                 HStack(spacing: 12) {
                     Label {
                         Text("\(topic.estimatedMinutes) m")
-                        Text("writing.min").localized()
+                        Text("writing.min".localized())
                     } icon: { Image(systemName: "clock") }
                     Label {
-                        Text("writing.levelShort").localized()
+                        Text("writing.levelShort".localized())
                         Text("\(topic.difficultyLevel)")
                     } icon: { Image(systemName: "star.fill") }
                     Label {
                         Text("\(topic.exercises.count) ")
-                        Text("writing.drillsCount").localized()
+                        Text("writing.drillsCount".localized())
                     } icon: { Image(systemName: "list.bullet") }
                 }
                 .font(.system(size: 12, weight: .medium))

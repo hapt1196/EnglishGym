@@ -33,7 +33,7 @@ struct GrammarStepHeader: View {
             // Step badge + title
             HStack(alignment: .top, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(LocalizationManager.shared.t("grammar.step")) + Text(" \(step)")
+                    Text(LocalizationManager.shared.t("grammar.step") + " \(step)")
                         .font(.system(size: 11, weight: .bold))
                         .foregroundColor(color)
                         .tracking(1)

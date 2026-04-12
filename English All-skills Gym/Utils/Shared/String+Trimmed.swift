@@ -13,4 +13,11 @@ extension String {
     var trimmed: String {
         trimmingCharacters(in: .whitespacesAndNewlines)
     }
+
+    /// Translate một localization key string → localized string.
+    /// Shorthand cho LocalizationManager.shared.t(self).
+    /// - Example: `"settings.title".localized()` → "Settings" hoặc "Cài đặt"
+    func localized() -> String {
+        LocalizationManager.shared.t(self)
+    }
 }

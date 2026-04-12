@@ -38,7 +38,7 @@ struct Station3_VisualMappingView: View {
 
     private var instructionHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("listening.visualMapping").localized()
+            Text("listening.visualMapping".localized())
                 .font(.system(size: 22, weight: .bold))
                 .foregroundColor(Color.App.textPrimary)
 
@@ -102,7 +102,7 @@ struct Station3_VisualMappingView: View {
 
     private var mapSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("listening.map").localized()
+            Text("listening.map".localized())
                 .font(.system(size: 13, weight: .bold))
                 .foregroundColor(Color.App.textSecondary)
                 .textCase(.uppercase)
@@ -152,7 +152,7 @@ struct Station3_VisualMappingView: View {
 
     private var labelsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("listening.labels").localized()
+            Text("listening.labels".localized())
                 .font(.system(size: 13, weight: .bold))
                 .foregroundColor(Color.App.textSecondary)
                 .textCase(.uppercase)
