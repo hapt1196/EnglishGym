@@ -1,3 +1,4 @@
+
 # Settings Module Design — 2026-04-09
 
 ## 1. Overview

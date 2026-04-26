@@ -1,4 +1,5 @@
 import SwiftUI
+import Foundation
 
 // MARK: - Station 2: Skimming View
 

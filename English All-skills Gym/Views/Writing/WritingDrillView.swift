@@ -7,6 +7,7 @@ struct WritingDrillView: View {
     let onDismiss: () -> Void
 
     @State private var showResult = false
+    @State private var showQuitSheet = false
 
     init(exercise: WritingExercise, onDismiss: @escaping () -> Void = {}) {
         _viewModel = State(initialValue: WritingDrillViewModel(exercise: exercise))
@@ -51,8 +52,7 @@ struct WritingDrillView: View {
                     .allowsHitTesting(false)
             }
         }
-        .navigationBarHidden(true)
-        .navigationDestination(isPresented: $showResult) {
+        .fullScreenCover(isPresented: $showResult) {
             WritingResultView(
                 result: viewModel.buildDrillResult(),
                 exercise: viewModel.exercise,
@@ -62,11 +62,28 @@ struct WritingDrillView: View {
                 }
             )
         }
-        .alert("writing.quitTitle".localized(), isPresented: $viewModel.showQuitAlert) {
-            Button("shared.cancel".localized()) { }
-            Button("shared.quit".localized()) { onDismiss() }
-        } message: {
-            Text("writing.progressLost".localized())
+        .sheet(isPresented: $showQuitSheet) {
+            VStack(spacing: 20) {
+                Text("writing.quitTitle".localized())
+                    .font(.headline)
+                Text("writing.progressLost".localized())
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                HStack(spacing: 16) {
+                    Button("shared.cancel".localized()) {
+                        showQuitSheet = false
+                    }
+                    .buttonStyle(.bordered)
+
+                    Button("shared.quit".localized()) {
+                        showQuitSheet = false
+                        onDismiss()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.red)
+                }
+            }
+            .padding(30)
         }
         .onChange(of: viewModel.feedbackState) { _, newValue in
             if newValue.isCorrect && viewModel.currentStation == .blockBuilding {
@@ -82,7 +99,13 @@ struct WritingDrillView: View {
 
     private var writingTopBar: some View {
         HStack {
-            Button(action: { viewModel.quitButtonTapped() }) {
+            Button(action: {
+                if viewModel.hasAnyInput {
+                    showQuitSheet = true
+                } else {
+                    onDismiss()
+                }
+            }) {
                 Image(systemName: "xmark")
                     .font(.system(size: 16, weight: .bold))
                     .foregroundColor(Color.App.textPrimary)
@@ -137,11 +160,9 @@ struct WritingDrillView: View {
     private var stationContent: some View {
         switch viewModel.currentStation {
         case .translation:
-            TranslationStationView(
-                exercise: viewModel.exercise.translation,
-                inputText: $viewModel.translationInput,
-                feedbackState: $viewModel.feedbackState,
-                onInputChanged: { viewModel.onInputChanged() }
+            WordBankStationView(
+                viewModel: viewModel,
+                exercise: viewModel.exercise.translation
             )
 
         case .expansion:
@@ -157,7 +178,12 @@ struct WritingDrillView: View {
                 exercise: viewModel.exercise.paraphrasing,
                 inputText: $viewModel.paraphrasingInput,
                 feedbackState: $viewModel.feedbackState,
-                onInputChanged: { viewModel.onInputChanged() }
+                onInputChanged: { viewModel.onInputChanged() },
+                showAnswerHighlighted: viewModel.showAnswerHighlighted,
+                onShowAnswer: {
+                    viewModel.consecutiveFails = 0
+                    viewModel.showAnswerHighlighted = false
+                }
             )
 
         case .blockBuilding:
@@ -175,14 +201,14 @@ struct WritingDrillView: View {
 
     private var feedbackView: some View {
         HStack(spacing: 12) {
-            Image(systemName: viewModel.feedbackState.isCorrect ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
+            Image(systemName: feedbackIcon)
                 .font(.system(size: 18))
-                .foregroundColor(viewModel.feedbackState.isCorrect ? Color.App.accentGreen : Color.App.accentRed)
+                .foregroundColor(feedbackColor)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(viewModel.feedbackMessage)
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(viewModel.feedbackState.isCorrect ? Color.App.accentGreen : Color.App.accentRed)
+                    .foregroundColor(feedbackColor)
 
                 if !viewModel.detailedFeedback.isEmpty {
                     Text(viewModel.detailedFeedback.joined(separator: " "))
@@ -194,12 +220,23 @@ struct WritingDrillView: View {
             Spacer()
         }
         .padding(.horizontal, 20).padding(.vertical, 12)
-        .background(
-            (viewModel.feedbackState.isCorrect ? Color.App.accentGreen : Color.App.accentRed)
-                .opacity(0.08)
-        )
+        .background(feedbackColor.opacity(0.08))
         .cornerRadius(12)
         .padding(.horizontal, 20)
+    }
+
+    private var feedbackIcon: String {
+        if viewModel.feedbackState.isSoftPass {
+            return "exclamationmark.circle.fill"
+        }
+        return viewModel.feedbackState.isCorrect ? "checkmark.circle.fill" : "exclamationmark.circle.fill"
+    }
+
+    private var feedbackColor: Color {
+        if viewModel.feedbackState.isSoftPass {
+            return Color.App.writingOrange
+        }
+        return viewModel.feedbackState.isCorrect ? Color.App.accentGreen : Color.App.accentRed
     }
 
     // MARK: - CTA Button

@@ -202,7 +202,7 @@ struct DashboardView: View {
                 }
             }
 
-            Text("Streak")
+            Text("dashboard.streak")
                 .localized("dashboard.streak")
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
@@ -262,7 +262,8 @@ struct DashboardView: View {
 
     private var skillAveragesCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("SKILL AVERAGES").localized("dashboard.skillAverages")
+            Text("dashboard.skillAverages")
+                .localized("dashboard.skillAverages")
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
                 .tracking(1)
@@ -314,7 +315,8 @@ struct DashboardView: View {
     private var vocabBreakdownCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack {
-                Text("VOCABULARY").localized("dashboard.vocabulary")
+                Text("dashboard.vocabulary")
+                    .localized("dashboard.vocabulary")
                     .font(.labelMD)
                     .foregroundColor(Color.App.textSecondary)
                     .tracking(1)
@@ -353,7 +355,7 @@ struct DashboardView: View {
                 }
                 .font(.labelSM)
             } else {
-                Text("No vocabulary yet").localized("dashboard.emptyVocab")
+                Text("dashboard.emptyVocab")
                     .localized("dashboard.emptyVocab")
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)
@@ -384,14 +386,14 @@ struct DashboardView: View {
 
     private var recentSessionsCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("RECENT SESSIONS")
+            Text("dashboard.recentSessions")
                 .localized("dashboard.recentSessions")
                 .font(.labelMD)
                 .foregroundColor(Color.App.textSecondary)
                 .tracking(1)
 
             if vm.recentSessions.isEmpty {
-                Text("No sessions yet").localized("dashboard.emptySessions")
+                Text("dashboard.emptySessions")
                     .localized("dashboard.emptySessions")
                     .font(.bodySM)
                     .foregroundColor(Color.App.textSecondary)

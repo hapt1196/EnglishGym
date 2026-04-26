@@ -4,7 +4,42 @@ import Foundation
 /// Stateless struct — fully unit-testable, no SwiftUI dependencies.
 struct WritingScorer {
 
-    // MARK: - Station 1: Precision Translation
+    // MARK: - Station 1: Precision Translation (Word Bank)
+
+    /// Kiểm tra câu dịch từ Word Bank exercise.
+    /// User phải chọn đúng tất cả các từ theo đúng thứ tự.
+    static func checkWordBankAnswer(
+        selectedTokenIds: [UUID],
+        allTokens: [WritingWordToken],
+        correctSentence: String
+    ) -> WritingScoreResult {
+        // Build answer from selected tokens in order
+        let selectedTokens = selectedTokenIds.compactMap { id in
+            allTokens.first { $0.id == id }
+        }
+
+        let userAnswer = selectedTokens
+            .sorted { $0.originalIndex < $1.originalIndex }
+            .map { $0.text }
+            .joined(separator: " ")
+
+        let normalizedUser = normalize(userAnswer)
+        let normalizedCorrect = normalize(correctSentence)
+
+        let isCorrect = normalizedUser == normalizedCorrect
+
+        return WritingScoreResult(
+            stationType: .translation,
+            passed: isCorrect,
+            score: isCorrect ? 100 : 0,
+            feedbackMessage: isCorrect
+                ? WritingFeedbackMessage.translationCorrect
+                : WritingFeedbackMessage.translationError(missingKeywords: [], hasWrongStructure: true),
+            detailedFeedback: isCorrect
+                ? []
+                : ["Arrange the words in the correct order."]
+        )
+    }
 
     /// Kiểm tra câu dịch có chứa đủ keywords và đúng cấu trúc
     static func checkTranslation(
@@ -54,16 +89,10 @@ struct WritingScorer {
         input: String,
         exercise: ExpansionExercise
     ) -> WritingScoreResult {
-        let normalized = normalize(input)
+        let normalizedInput = normalize(input)
+        let normalizedResult = normalize(exercise.resultSentence)
 
-        var missingKeywords: [String] = []
-        for keyword in exercise.targetKeywords {
-            if !containsExact(normalized, keyword: keyword) {
-                missingKeywords.append(keyword)
-            }
-        }
-
-        let passed = missingKeywords.isEmpty
+        let passed = normalizedInput == normalizedResult
 
         return WritingScoreResult(
             stationType: .expansion,
@@ -71,16 +100,15 @@ struct WritingScorer {
             score: passed ? 100 : 0,
             feedbackMessage: passed
                 ? WritingFeedbackMessage.expansionCorrect
-                : WritingFeedbackMessage.expansionError(missingKeywords: missingKeywords),
-            detailedFeedback: passed
-                ? []
-                : missingKeywords.map { "Add the word: [\($0)]" }
+                : WritingFeedbackMessage.expansionIncorrect,
+            detailedFeedback: passed ? [] : []
         )
     }
 
-    // MARK: - Station 3: Paraphrasing
+    // MARK: - Station 3: Paraphrasing (with Soft Pass)
 
     /// Kiểm tra câu paraphrase — so khớp với danh sách accepted answers
+    /// Hỗ trợ soft-pass cho phép sai 1-2 ký tự.
     static func checkParaphrasing(
         input: String,
         exercise: ParaphrasingExercise
@@ -88,9 +116,24 @@ struct WritingScorer {
         let normalized = normalize(input)
 
         // So khớp với accepted answers (đã loại prefix cố định)
-        let isCorrect = exercise.acceptedAnswers.contains { accepted in
-            normalize(accepted) == normalized ||
-            normalized.contains(normalize(accepted))
+        var isExactMatch = false
+        var softPassResult: SoftPassResult?
+
+        for accepted in exercise.acceptedAnswers {
+            let normalizedAccepted = normalize(accepted)
+
+            // Exact match
+            if normalized == normalizedAccepted {
+                isExactMatch = true
+                break
+            }
+
+            // Soft pass check
+            let result = SoftPassChecker.check(userAnswer: normalized, correctAnswer: normalizedAccepted)
+            if result.isPassable {
+                softPassResult = result
+                break
+            }
         }
 
         // Kiểm tra thêm: nếu có prefixText trong exercise, user phải bắt đầu đúng
@@ -99,18 +142,34 @@ struct WritingScorer {
             hasWrongPrefix = !normalized.hasPrefix(normalize(exercise.prefixText))
         }
 
-        let finalPassed = isCorrect && !hasWrongPrefix
+        let finalPassed = isExactMatch || (softPassResult?.isPassable == true && !hasWrongPrefix)
+
+        if isExactMatch {
+            return WritingScoreResult(
+                stationType: .paraphrasing,
+                passed: true,
+                score: 100,
+                feedbackMessage: WritingFeedbackMessage.paraphrasingCorrect,
+                detailedFeedback: []
+            )
+        } else if let softPass = softPassResult, softPass.isPassable {
+            if case .softPass(let diff) = softPass {
+                return WritingScoreResult(
+                    stationType: .paraphrasing,
+                    passed: true,
+                    score: 85,
+                    feedbackMessage: "Almost correct! (\(diff) character difference)",
+                    detailedFeedback: ["Minor typo detected, but accepted."]
+                )
+            }
+        }
 
         return WritingScoreResult(
             stationType: .paraphrasing,
-            passed: finalPassed,
-            score: finalPassed ? 100 : 0,
-            feedbackMessage: finalPassed
-                ? WritingFeedbackMessage.paraphrasingCorrect
-                : WritingFeedbackMessage.paraphrasingError(),
-            detailedFeedback: finalPassed
-                ? []
-                : ["Consider: \"Due to [reason], [consequence].\""]
+            passed: false,
+            score: 0,
+            feedbackMessage: WritingFeedbackMessage.paraphrasingError(),
+            detailedFeedback: ["Consider: \"Due to [reason], [consequence].\""]
         )
     }
 

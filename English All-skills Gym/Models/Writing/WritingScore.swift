@@ -6,6 +6,7 @@ enum StationFeedbackState: Equatable {
     case none
     case error(message: String)
     case correct
+    case softPass(charDifference: Int)
 
     var isCorrect: Bool {
         if case .correct = self { return true }
@@ -14,6 +15,11 @@ enum StationFeedbackState: Equatable {
 
     var isError: Bool {
         if case .error = self { return true }
+        return false
+    }
+
+    var isSoftPass: Bool {
+        if case .softPass = self { return true }
         return false
     }
 }

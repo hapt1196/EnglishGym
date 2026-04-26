@@ -1,4 +1,5 @@
 import SwiftUI
+import Foundation
 
 // MARK: - Station 4: Comprehension View
 

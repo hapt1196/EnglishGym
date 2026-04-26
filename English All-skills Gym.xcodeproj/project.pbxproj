@@ -8,8 +8,6 @@
 
 /* Begin PBXFileReference section */
 		040237092F5C8CC8009105A4 /* English All-skills Gym.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "English All-skills Gym.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		04C3D2AC2F898B6A00F58C20 /* vi.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = vi.json; path = "English All-skills Gym/Resources/Localization/vi.json"; sourceTree = "<group>"; };
-		04C3D2AD2F898B8100F58C20 /* en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = en.json; path = "English All-skills Gym/Resources/Localization/en.json"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -34,8 +32,6 @@
 		040237002F5C8CC8009105A4 = {
 			isa = PBXGroup;
 			children = (
-				04C3D2AD2F898B8100F58C20 /* en.json */,
-				04C3D2AC2F898B6A00F58C20 /* vi.json */,
 				0402370B2F5C8CC8009105A4 /* English All-skills Gym */,
 				0402370A2F5C8CC8009105A4 /* Products */,
 			);

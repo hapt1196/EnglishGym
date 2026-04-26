@@ -26,9 +26,12 @@ struct VocabModuleWrapper: View {
 
     @ViewBuilder
     private func TabContent(for tab: VocabTabBar.Tab) -> some View {
+        let lesson = JSONLoader.shared.getLessons(for: "vocab").first
         switch tab {
         case .learn:
-            VocabDeckDashboardView()
+            if let lesson = lesson {
+                VocabDeckDashboardView(lesson: lesson)
+            }
         case .review:
             VocabReviewView()
         case .stats:

@@ -12,6 +12,7 @@ struct TranslationStationView: View {
         switch feedbackState {
         case .correct: return Color.App.accentGreen
         case .error: return Color.App.accentRed
+        case .softPass: return Color.App.writingOrange
         case .none: return Color.App.textSecondary.opacity(0.3)
         }
     }

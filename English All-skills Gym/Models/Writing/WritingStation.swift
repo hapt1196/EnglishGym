@@ -62,15 +62,17 @@ struct TranslationExercise: Codable, Identifiable {
 
 struct ExpansionExercise: Codable, Identifiable {
     let id: String
-    let basicSentence: String
+    let resultSentence: String
     let targetKeywords: [String]
     let hint: String?
+    let vietnameseMeaning: String
 
     enum CodingKeys: String, CodingKey {
         case id
-        case basicSentence = "basic_sentence"
+        case resultSentence = "result_sentence"
         case targetKeywords = "target_keywords"
         case hint
+        case vietnameseMeaning = "vietnamese_meaning"
     }
 }
 
@@ -99,6 +101,7 @@ struct BlockBuildingExercise: Codable, Identifiable {
     let explanationHint: String
     let exampleHint: String
     let minimumWordsPerBlock: Int
+    let sampleAnswer: String?
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -107,6 +110,7 @@ struct BlockBuildingExercise: Codable, Identifiable {
         case explanationHint = "explanation_hint"
         case exampleHint = "example_hint"
         case minimumWordsPerBlock = "minimum_words_per_block"
+        case sampleAnswer = "sample_answer"
     }
 }
 

@@ -3,6 +3,9 @@ import SwiftData
 
 struct VocabDeckDashboardView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+
+    let lesson: Lesson
 
     @Query(sort: \FlashcardState.lastReviewDate, order: .reverse)
     private var allFlashcardStates: [FlashcardState]
@@ -11,7 +14,7 @@ struct VocabDeckDashboardView: View {
 
     /// Drives NavigationLink to practice view
     @State private var navigateToPractice = false
-    @State private var navigateToMeaningReview = false
+    @State private var showMeaningReview = false
 
     var body: some View {
         NavigationStack {
@@ -22,8 +25,7 @@ struct VocabDeckDashboardView: View {
                     VStack(spacing: Spacing.lg) {
                         totalRetentionCard
                         dueTodayCard
-                        recentlyLearnedSection
-                        quickActionsSection
+                        vocabularyListSection
                     }
                     .padding(.horizontal, Spacing.lg)
                     .padding(.top, 56 + Spacing.md)
@@ -33,24 +35,20 @@ struct VocabDeckDashboardView: View {
                 // Fixed NavBar at top
                 VStack(spacing: 0) {
                     VocabNavBar(
-                        title: "vocab.title".localized(),
-                        showSettings: true,
-                        onSettings: {}
+                        title: lesson.title,
+                        showBackButton: true,
+                        onBack: { dismiss() }
                     )
                     Spacer()
                 }
             }
             .navigationBarHidden(true)
             .navigationDestination(isPresented: $navigateToPractice) {
-                if let lesson = JSONLoader.shared.getLessons(for: "vocab").first {
-                    VocabularyPracticeView(lesson: lesson, modelContext: modelContext)
-                }
+                VocabularyPracticeView(lesson: lesson, modelContext: modelContext)
             }
-            .navigationDestination(isPresented: $navigateToMeaningReview) {
-                if let lesson = JSONLoader.shared.getLessons(for: "vocab").first {
-                    MeaningReviewView(lesson: lesson, modelContext: modelContext)
-                }
-            }
+        }
+        .fullScreenCover(isPresented: $showMeaningReview) {
+            MeaningReviewView(lesson: lesson, modelContext: modelContext)
         }
         .onAppear { ScreenLogger.log("VocabDeckDashboardView") }
     }
@@ -63,9 +61,14 @@ struct VocabDeckDashboardView: View {
                 .font(.titleLG)
                 .foregroundColor(Color.App.textPrimary)
 
-            Text("\(totalWordCount.formatted()) ".localized()) + Text("vocab.words".localized())
-                .font(.displayMD)
-                .foregroundColor(Color.App.textPrimary)
+            HStack(alignment: .lastTextBaseline, spacing: 4) {
+                Text("\(totalWordCount)")
+                    .font(.system(size: 48, weight: .bold))
+                    .foregroundColor(Color.App.textPrimary)
+                Text("vocab.words".localized())
+                    .font(.titleLG)
+                    .foregroundColor(Color.App.textSecondary)
+            }
 
             // Stacked bar chart
             HStack(spacing: 0) {
@@ -138,9 +141,13 @@ struct VocabDeckDashboardView: View {
                     .background(Color.white.opacity(0.2))
                     .cornerRadius(CornerRadius.full)
 
-                Text("\(dueCount) ".localized()) + Text("vocab.wordsDue".localized())
-                    .font(.displayMD)
-                    .foregroundColor(.white)
+                HStack(alignment: .lastTextBaseline, spacing: 4) {
+                    Text("\(dueCount)")
+                        .font(.system(size: 48, weight: .bold))
+                    Text("vocab.wordsDue".localized())
+                        .font(.titleLG)
+                        .foregroundColor(.white.opacity(0.8))
+                }
 
                 Text("vocab.keepStreak".localized())
                     .font(.bodyMD)
@@ -160,7 +167,7 @@ struct VocabDeckDashboardView: View {
                 .buttonStyle(.plain)
 
                 Button {
-                    navigateToMeaningReview = true
+                    showMeaningReview = true
                 } label: {
                     Text("vocab.viewMeaning".localized())
                         .font(.labelLG)
@@ -195,51 +202,26 @@ struct VocabDeckDashboardView: View {
         )
     }
 
-    // MARK: - Recently Learned
+    // MARK: - Vocabulary List
 
-    private var recentlyLearnedSection: some View {
+    private var vocabularyListSection: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("vocab.recentlyLearned".localized())
+            Text("vocab.inventory".localized())
                 .font(.titleLG)
                 .foregroundColor(Color.App.textPrimary)
 
-            ForEach(recentWordSamples, id: \.word) { item in
-                recentlyLearnedCard(for: item)
+            ForEach(allVocabularyItems, id: \.id) { item in
+                vocabularyCard(for: item)
             }
         }
     }
 
-    private var recentWordSamples: [VocabularyItem] {
-        [
-            VocabularyItem(
-                word: "Effervescent",
-                ipa: "/ˌefərˈvesənt/",
-                meaning: "Bubbling, vivacious, enthusiastic",
-                exampleSentence: nil,
-                partOfSpeech: "Adjective",
-                wordRoot: "ef-"
-            ),
-            VocabularyItem(
-                word: "Labyrinthine",
-                ipa: "/ˌlæbəˈrɪnθaɪn/",
-                meaning: "Intricate and confusing; like a maze",
-                exampleSentence: nil,
-                partOfSpeech: "Adjective",
-                wordRoot: "labyrinth"
-            ),
-            VocabularyItem(
-                word: "Ephemeral",
-                ipa: "/ɪˈfemərəl/",
-                meaning: "Lasting for a very short time",
-                exampleSentence: nil,
-                partOfSpeech: "Adjective",
-                wordRoot: "ephemeros"
-            ),
-        ]
+    private var allVocabularyItems: [VocabularyItem] {
+        lesson.content.vocabulary ?? []
     }
 
-    private func recentlyLearnedCard(for item: VocabularyItem) -> some View {
-        let state = allFlashcardStates.first { $0.wordId == item.word }
+    private func vocabularyCard(for item: VocabularyItem) -> some View {
+        let state = allFlashcardStates.first { $0.wordId == item.id }
         let status = state?.status ?? "new"
         let statusColor: Color
         let statusLabel: String
@@ -267,9 +249,8 @@ struct VocabDeckDashboardView: View {
             }
 
             Text(item.meaning)
-                .font(.bodySM)
+                .font(.bodyMD)
                 .foregroundColor(Color.App.textSecondary)
-                .italic()
 
             if let nextReview = state?.nextReviewDate {
                 HStack {
@@ -293,73 +274,6 @@ struct VocabDeckDashboardView: View {
             x: AppShadow.small.x,
             y: AppShadow.small.y
         )
-    }
-
-    // MARK: - Quick Actions
-
-    private var quickActionsSection: some View {
-        HStack(spacing: Spacing.md) {
-            // Import Words
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: CornerRadius.lg)
-                        .fill(Color.App.listening.opacity(0.10))
-                        .frame(width: 48, height: 48)
-
-                    Image(systemName: "plus.circle.fill")
-                        .font(.system(size: 24))
-                        .foregroundColor(Color.App.listening)
-                }
-
-                Text("vocab.importWords".localized())
-                    .font(.titleMD)
-                    .foregroundColor(Color.App.textPrimary)
-
-                Text("vocab.importSubtitle".localized())
-                    .font(.bodySM)
-                    .foregroundColor(Color.App.textSecondary)
-            }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.Surface.card)
-            .cornerRadius(CornerRadius.xl)
-            .shadow(
-                color: AppShadow.small.color,
-                radius: AppShadow.small.radius,
-                x: AppShadow.small.x,
-                y: AppShadow.small.y
-            )
-
-            // Smart Reading
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: CornerRadius.lg)
-                        .fill(Color.Surface.containerHigh)
-                        .frame(width: 48, height: 48)
-
-                    Image(systemName: "books.vertical.fill")
-                        .font(.system(size: 24))
-                        .foregroundColor(Color.App.textSecondary)
-                }
-
-                Text("vocab.smartReading".localized())
-                    .font(.titleMD)
-                    .foregroundColor(Color.App.textSecondary)
-
-                Text("vocab.comingSoon".localized())
-                    .font(.bodySM)
-                    .foregroundColor(Color.App.textSecondary)
-            }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.Surface.card)
-            .cornerRadius(CornerRadius.xl)
-            .overlay {
-                RoundedRectangle(cornerRadius: CornerRadius.xl)
-                    .strokeBorder(style: StrokeStyle(lineWidth: 1, dash: [6]))
-                    .foregroundColor(Color.App.outlineVariant)
-            }
-        }
     }
 
     // MARK: - Computed Stats

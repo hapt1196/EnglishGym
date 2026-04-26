@@ -44,20 +44,20 @@ extension Color {
 
 extension Color {
     struct Surface {
-        /// Base page background (Level 0)
-        static let base = Color(hex: "#f9f9fe")
+        /// Base page background (Level 0) — adapts to light/dark mode
+        static let base = Color(uiColor: .systemBackground)
 
         /// Section background (Level 1) — groups of related content
-        static let containerLow = Color(hex: "#f3f3f8")
+        static let containerLow = Color(uiColor: .secondarySystemBackground)
 
         /// Interactive card surface (Level 2) — tappable elements
-        static let card = Color.white
+        static let card = Color(uiColor: .secondarySystemGroupedBackground)
 
         /// Highest surface for nested cards
-        static let containerHigh = Color(hex: "#ececf2")
+        static let containerHigh = Color(uiColor: .tertiarySystemBackground)
 
         /// Floating glass surface — use with .ultraThinMaterial
-        static let glass = Color.white.opacity(0.80)
+        static let glass = Color(uiColor: .systemBackground).opacity(0.80)
     }
 }
 
@@ -65,13 +65,13 @@ extension Color {
 
 extension Color {
     struct App {
-        // MARK: Text Colors
-        /// Primary text — NOT pure black (#000000)
-        static let textPrimary = Color(hex: "#1a1c1f")
+        // MARK: Text Colors — adapts to light/dark mode
+        /// Primary text
+        static let textPrimary = Color(uiColor: .label)
         /// Secondary/muted text
-        static let textSecondary = Color(hex: "#636366")
+        static let textSecondary = Color(uiColor: .secondaryLabel)
         /// Tertiary text — very subtle
-        static let textTertiary = Color(hex: "#8e8e93")
+        static let textTertiary = Color(uiColor: .tertiaryLabel)
 
         // MARK: Surface Colors (Backward compatible)
         static let background = Color.Surface.base
@@ -128,10 +128,10 @@ extension Color {
         /// Info — informational hints
         static let info = Color(hex: "#ff9500")
 
-        // MARK: Divider / Outline (Ghost Border — 10% opacity)
+        // MARK: Divider / Outline (Ghost Border — adapts to mode)
         /// Use for subtle outlines, NOT 1px solid dividers
-        static let outlineGhost = Color(hex: "#1a1c1f").opacity(0.10)
-        static let outlineVariant = Color(hex: "#1a1c1f").opacity(0.08)
+        static let outlineGhost = Color(uiColor: .separator)
+        static let outlineVariant = Color(uiColor: .separator)
 
         // MARK: Dark Theme (defined but not active)
         static let darkBackground = Color(hex: "#121212")
@@ -142,6 +142,7 @@ extension Color {
         // MARK: Legacy Accent Colors (kept for backward compat)
         static let writingAmber = Color(hex: "#F59E0B")
         static let writingOrange = Color(hex: "#F97316")
+        static let writingBlue = Color(hex: "#3B82F6")
         static let neonOrange = Color(hex: "#FF4500")
         static let neonBlue = Color(hex: "#00E5FF")
         static let neonGreen = Color(hex: "#39FF14")
@@ -285,14 +286,14 @@ enum CornerRadius {
 // MARK: - Shadow Presets
 
 struct AppShadow {
-    /// Card shadow — subtle lift for interactive cards
-    static let card = (color: Color.black.opacity(0.04), radius: CGFloat(12), x: CGFloat(0), y: CGFloat(8))
+    /// Card shadow — adapts to dark mode (higher opacity on dark backgrounds)
+    static let card = (color: Color.black.opacity(0.10), radius: CGFloat(12), x: CGFloat(0), y: CGFloat(8))
 
     /// Small card shadow — compact elements
-    static let small = (color: Color.black.opacity(0.03), radius: CGFloat(8), x: CGFloat(0), y: CGFloat(4))
+    static let small = (color: Color.black.opacity(0.08), radius: CGFloat(8), x: CGFloat(0), y: CGFloat(4))
 
     /// Floating shadow — active CTAs, FAB buttons
-    static let floating = (color: Color.black.opacity(0.06), radius: CGFloat(32), x: CGFloat(0), y: CGFloat(12))
+    static let floating = (color: Color.black.opacity(0.15), radius: CGFloat(32), x: CGFloat(0), y: CGFloat(12))
 
     /// Skill icon shadow — colored icon badges
     static func skillIcon(color: Color) -> (color: Color, radius: CGFloat, x: CGFloat, y: CGFloat) {

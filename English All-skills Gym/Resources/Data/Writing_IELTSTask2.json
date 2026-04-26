@@ -23,9 +23,10 @@
       },
       "expansion": {
         "id": "ep-ielts-01",
-        "basic_sentence": "Technology has improved education.",
+        "result_sentence": "Technology has improved education.",
         "target_keywords": ["access", "resources"],
-        "hint": "Expand by giving an example of improved access."
+        "hint": "Expand by giving an example of improved access.",
+        "vietnamese_meaning": "Công nghệ đã cải thiện giáo dục."
       },
       "paraphrasing": {
         "id": "pa-ielts-01",
@@ -63,9 +64,10 @@
       },
       "expansion": {
         "id": "ep-ielts-02",
-        "basic_sentence": "Remote work saves commuting time.",
+        "result_sentence": "Remote work saves commuting time.",
         "target_keywords": ["productivity", "environment"],
-        "hint": "Expand by connecting commuting time to other benefits."
+        "hint": "Expand by connecting commuting time to other benefits.",
+        "vietnamese_meaning": "Làm việc từ xa tiết kiệm thời gian đi lại."
       },
       "paraphrasing": {
         "id": "pa-ielts-02",
@@ -103,9 +105,10 @@
       },
       "expansion": {
         "id": "ep-ielts-03",
-        "basic_sentence": "Vehicles emit harmful gases.",
+        "result_sentence": "Vehicles emit harmful gases.",
         "target_keywords": ["carbon", "climate"],
-        "hint": "Expand by connecting vehicle emissions to broader impacts."
+        "hint": "Expand by connecting vehicle emissions to broader impacts.",
+        "vietnamese_meaning": "Các phương tiện phát thải khí độc hại."
       },
       "paraphrasing": {
         "id": "pa-ielts-03",
@@ -143,9 +146,10 @@
       },
       "expansion": {
         "id": "ep-ielts-04",
-        "basic_sentence": "Tourism creates employment.",
+        "result_sentence": "Tourism creates employment.",
         "target_keywords": ["hospitality", "local"],
-        "hint": "Expand by mentioning specific job types created."
+        "hint": "Expand by mentioning specific job types created.",
+        "vietnamese_meaning": "Du lịch tạo ra việc làm."
       },
       "paraphrasing": {
         "id": "pa-ielts-04",

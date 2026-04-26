@@ -29,6 +29,16 @@ final class WritingDrillViewModel {
     var paraphrasingInput: String = ""
     var blockBuildingInputs: [String] = ["", "", ""]
 
+    // MARK: - Word Bank State (Station 1)
+
+    var wordBankTokens: [WritingWordToken] = []
+    var selectedTokenOrder: [UUID] = []
+
+    // MARK: - Consecutive Fails (for auto-show answer)
+
+    var consecutiveFails: Int = 0
+    var showAnswerHighlighted: Bool = false
+
     // MARK: - Feedback
 
     var feedbackMessage: String = ""
@@ -58,7 +68,7 @@ final class WritingDrillViewModel {
     var hasAnyInput: Bool {
         switch currentStation {
         case .translation:
-            return !translationInput.trimmed.isEmpty
+            return !selectedTokenOrder.isEmpty
         case .expansion:
             return !expansionInput.trimmed.isEmpty
         case .paraphrasing:
@@ -76,7 +86,37 @@ final class WritingDrillViewModel {
 
     init(exercise: WritingExercise) {
         self.exercise = exercise
+        initializeWordBank()
         updateCTAState()
+    }
+
+    // MARK: - Word Bank Initialization
+
+    func initializeWordBank() {
+        guard let correctSentence = exercise.translation.acceptableAnswers?.first else {
+            return
+        }
+        let allTokens = WordBankTokenizer.tokenize(correctSentence)
+        wordBankTokens = WordBankTokenizer.shuffle(allTokens)
+    }
+
+    // MARK: - Word Bank Actions
+
+    func addTokenToWordBank(_ tokenId: UUID) {
+        guard !selectedTokenOrder.contains(tokenId) else { return }
+        selectedTokenOrder.append(tokenId)
+        translationInput = WordBankTokenizer.buildAnswer(from: wordBankTokens)
+        onInputChanged()
+    }
+
+    func removeTokenFromWordBank(_ tokenId: UUID) {
+        selectedTokenOrder.removeAll { $0 == tokenId }
+        translationInput = WordBankTokenizer.buildAnswer(from: wordBankTokens)
+        onInputChanged()
+    }
+
+    var allTokensSelected: Bool {
+        selectedTokenOrder.count == wordBankTokens.count
     }
 
     // MARK: - CTA Button Action
@@ -90,15 +130,22 @@ final class WritingDrillViewModel {
         }
     }
 
-    // MARK: - Station 1: Translation Check
+    // MARK: - Station 1: Translation Check (Word Bank)
 
     private func checkTranslation() {
         guard !isChecking else { return }
         isChecking = true
 
-        let result = WritingScorer.checkTranslation(
-            input: translationInput,
-            exercise: exercise.translation
+        guard let correctSentence = exercise.translation.acceptableAnswers?.first else {
+            feedbackState = .error(message: "No correct answer defined")
+            isChecking = false
+            return
+        }
+
+        let result = WritingScorer.checkWordBankAnswer(
+            selectedTokenIds: selectedTokenOrder,
+            allTokens: wordBankTokens,
+            correctSentence: correctSentence
         )
 
         handleResult(result)
@@ -167,6 +214,10 @@ final class WritingDrillViewModel {
             showConfetti = true
             WritingHaptic.success()
 
+            // Reset consecutive fails on success
+            consecutiveFails = 0
+            showAnswerHighlighted = false
+
             Task { @MainActor in
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
                 self.showConfetti = false
@@ -177,6 +228,14 @@ final class WritingDrillViewModel {
             ctaButtonText = "Try Again"
             isCTADisabled = false
             WritingHaptic.error()
+
+            // Increment consecutive fails
+            consecutiveFails += 1
+
+            // Auto-highlight show answer after 3 fails (for paraphrasing)
+            if currentStation == .paraphrasing && consecutiveFails >= 3 {
+                showAnswerHighlighted = true
+            }
         }
     }
 
@@ -226,6 +285,16 @@ final class WritingDrillViewModel {
         inputBorderColor = .gray
         ctaButtonText = "Check"
         isCTADisabled = true
+
+        // Reset consecutive fails
+        consecutiveFails = 0
+        showAnswerHighlighted = false
+
+        // Reset Word Bank for Station 1
+        if currentStation == .translation {
+            initializeWordBank()
+        }
+
         updateCTAState()
     }
 

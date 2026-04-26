@@ -23,9 +23,10 @@
       },
       "expansion": {
         "id": "ep-av-01",
-        "basic_sentence": "The graph shows the data.",
-        "target_keywords": ["illustrate", "significantly"],
-        "hint": "Expand by adding how it changes over time."
+        "result_sentence": "The graph shows the data.",
+        "target_keywords": ["graph", "data"],
+        "hint": "Expand by adding how it changes over time.",
+        "vietnamese_meaning": "Biểu đồ minh họa các dữ liệu."
       },
       "paraphrasing": {
         "id": "pa-av-01",
@@ -63,9 +64,10 @@
       },
       "expansion": {
         "id": "ep-av-02",
-        "basic_sentence": "Technology changed society.",
+        "result_sentence": "Technology changed society.",
         "target_keywords": ["profoundly", "communication"],
-        "hint": "Expand by mentioning specific areas of impact."
+        "hint": "Expand by mentioning specific areas of impact.",
+        "vietnamese_meaning": "Công nghệ đã thay đổi xã hội."
       },
       "paraphrasing": {
         "id": "pa-av-02",
@@ -103,9 +105,10 @@
       },
       "expansion": {
         "id": "ep-av-03",
-        "basic_sentence": "Online learning is popular.",
+        "result_sentence": "Online learning is popular.",
         "target_keywords": ["flexibility", "accessible"],
-        "hint": "Expand by contrasting with traditional learning."
+        "hint": "Expand by contrasting with traditional learning.",
+        "vietnamese_meaning": "Học trực tuyến đang trở nên phổ biến."
       },
       "paraphrasing": {
         "id": "pa-av-03",

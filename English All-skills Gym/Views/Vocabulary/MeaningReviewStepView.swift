@@ -7,9 +7,11 @@ struct MeaningReviewStepView: View {
     let onKnow: () -> Void
     let onDontKnow: () -> Void
 
+    @State private var isPlayingAudio = false
+
     var body: some View {
         VStack(spacing: Spacing.lg) {
-            // Card phần trên — word + IPA + placeholder
+            // Card phần trên — word + IPA + audio button
             VStack(spacing: Spacing.md) {
                 // Part of speech pill
                 if let pos = task.word.partOfSpeech {
@@ -31,16 +33,27 @@ struct MeaningReviewStepView: View {
                     .italic()
                     .foregroundColor(Color.App.textSecondary)
 
-                // Placeholder icon
-                ZStack {
-                    RoundedRectangle(cornerRadius: CornerRadius.xl)
-                        .fill(Color.Surface.containerLow)
-                        .frame(width: 96, height: 96)
+                // Audio button with feedback
+                Button {
+                    isPlayingAudio = true
+                    TextToSpeechService.shared.speak(task.word.word, speed: .slow)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                        isPlayingAudio = false
+                    }
+                } label: {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: CornerRadius.xl)
+                            .fill(isPlayingAudio ? Color.App.vocabulary.opacity(0.20) : Color.Surface.containerLow)
+                            .frame(width: 96, height: 96)
 
-                    Image(systemName: "speaker.wave.2.fill")
-                        .font(.system(size: 40))
-                        .foregroundColor(Color.App.vocabulary)
+                        Image(systemName: isPlayingAudio ? "speaker.wave.3.fill" : "speaker.wave.2.fill")
+                            .font(.system(size: 40))
+                            .foregroundColor(Color.App.vocabulary)
+                            .scaleEffect(isPlayingAudio ? 1.1 : 1.0)
+                            .animation(.spring(response: 0.3), value: isPlayingAudio)
+                    }
                 }
+                .buttonStyle(ScaleButtonStyle())
             }
             .padding(Spacing.xl)
             .background(Color.Surface.card)
@@ -62,8 +75,7 @@ struct MeaningReviewStepView: View {
                         .textCase(.uppercase)
 
                     Text(task.word.meaning)
-                        .font(.titleLG)
-                        .fontWeight(.semibold)
+                        .font(.system(size: 22, weight: .semibold))
                         .foregroundColor(Color.App.textPrimary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -77,10 +89,11 @@ struct MeaningReviewStepView: View {
                             .textCase(.uppercase)
 
                         Text("\"\(sentence)\"")
-                            .font(.bodyMD)
+                            .font(.bodyLG)
                             .foregroundColor(Color.App.textSecondary)
                             .italic()
                     }
+                    .padding(.top, Spacing.lg)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
@@ -116,6 +129,7 @@ struct MeaningReviewStepView: View {
                     }
                     .buttonStyle(ScaleButtonStyle())
                 }
+                .padding(.top, Spacing.xl)
             }
             .padding(Spacing.lg)
             .background(Color.Surface.containerLow)

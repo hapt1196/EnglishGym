@@ -13,7 +13,7 @@ struct TappableParagraphView: View {
     }
 
     var body: some View {
-        FlowLayout(spacing: 2) {
+        ReadingFlowLayout(spacing: 2) {
             ForEach(tokens) { token in
                 TokenView(
                     token: token,

@@ -17,33 +17,16 @@ struct SkillCategoriesView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     ForEach(viewModel.categories) { category in
                         if viewModel.skill == .vocabulary {
-                            NavigationLink(destination: VocabDeckDashboardView()) {
-                                CategoryCard(category: category)
-                            }
-                        } else if viewModel.skill == .speaking {
-                            if let lesson = JSONLoader.shared.getLessons(for: "speaking").first {
-                                NavigationLink(destination: SpeakingPracticeView(lesson: lesson, modelContext: modelContext)) {
+                            let lesson = JSONLoader.shared.getLessons(for: "vocab").first
+                            if let lesson = lesson {
+                                NavigationLink(destination: VocabDeckDashboardView(lesson: lesson)) {
                                     CategoryCard(category: category)
                                 }
                             } else {
-                                NavigationLink(destination: Text("Lesson data missing").localized("vocab.noWords")) {
-                                    CategoryCard(category: category)
-                                }
-                            }
-                        } else if viewModel.skill == .grammar {
-                            NavigationLink(destination: GrammarDeckListView()) {
                                 CategoryCard(category: category)
                             }
-                        } else if viewModel.skill == .reading {
-                            NavigationLink(destination: ReadingCategoryListView()) {
-                                CategoryCard(category: category)
-                            }
-                        } else if viewModel.skill == .listening {
-                            NavigationLink(destination: ListeningModuleEntryView()) {
-                                CategoryCard(category: category)
-                            }
-                        } else if viewModel.skill == .writing {
-                            NavigationLink(destination: WritingModuleEntryView()) {
+                        } else {
+                            NavigationLink(destination: Text("Category").localized("shared.back")) {
                                 CategoryCard(category: category)
                             }
                         }
@@ -58,10 +41,6 @@ struct SkillCategoriesView: View {
         .navigationBarTitleDisplayMode(.large)
         .onAppear {
             ScreenLogger.log("SkillCategoriesView", details: "skill=\(viewModel.skill.rawValue)")
-            if viewModel.skill == .listening {
-                let cats = ListeningDataSeedingService.shared.loadCategories()
-                ScreenLogger.log("ListeningCategoryListView", details: "loaded=\(cats.count)")
-            }
         }
     }
 }

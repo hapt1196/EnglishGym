@@ -4,9 +4,12 @@ import SwiftUI
 
 /// Entry point cho Writing module — hiển thị danh sách topics từ JSON.
 /// Hoạt động độc lập với SwiftData (dùng Codable models).
+/// UX: Quick Start 1-tap + topic cards mở rộng inline.
 struct WritingModuleEntryView: View {
     @State private var topics: [WritingTopic] = []
     @State private var isLoading = true
+    @State private var expandedTopicID: String?
+    @State private var selectedExercise: WritingExercise?
 
     private let seedingService = WritingDataSeedingService.shared
 
@@ -23,8 +26,14 @@ struct WritingModuleEntryView: View {
                 content
             }
         }
-        .navigationTitle("writing.title")
+        .navigationTitle("writing.title".localized())
         .navigationBarTitleDisplayMode(.large)
+        .fullScreenCover(item: $selectedExercise) { exercise in
+            WritingDrillView(
+                exercise: exercise,
+                onDismiss: { selectedExercise = nil }
+            )
+        }
         .onAppear {
             ScreenLogger.log("WritingModuleEntryView")
             loadTopics()
@@ -36,15 +45,27 @@ struct WritingModuleEntryView: View {
     private var content: some View {
         ScrollView {
             LazyVStack(spacing: 16) {
-                // Header
-                writingHeader
+                // Quick Start button
+                quickStartButton
 
                 // Topic cards
                 ForEach(topics) { topic in
-                    NavigationLink(destination: WritingTopicDetailView(topic: topic)) {
-                        WritingTopicCard(topic: topic)
-                    }
-                    .buttonStyle(PlainButtonStyle())
+                    WritingTopicExpandableCard(
+                        topic: topic,
+                        isExpanded: expandedTopicID == topic.id,
+                        onToggle: {
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                                if expandedTopicID == topic.id {
+                                    expandedTopicID = nil
+                                } else {
+                                    expandedTopicID = topic.id
+                                }
+                            }
+                        },
+                        onSelectExercise: { exercise in
+                            selectedExercise = exercise
+                        }
+                    )
                 }
             }
             .padding(.horizontal, 20)
@@ -52,28 +73,26 @@ struct WritingModuleEntryView: View {
         }
     }
 
-    // MARK: - Header
+    // MARK: - Quick Start Button
 
-    private var writingHeader: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                Image(systemName: "pencil.and.outline")
+    private var quickStartButton: some View {
+        Button(action: startQuickExercise) {
+            HStack(spacing: 10) {
+                Image(systemName: "play.fill")
+                    .font(.system(size: 14, weight: .bold))
+                Text("writing.quickStart".localized())
                     .font(.system(size: 16, weight: .bold))
-                Text("writing.drill".localized())
+                Spacer()
+                Image(systemName: "arrow.right")
                     .font(.system(size: 14, weight: .semibold))
             }
-            .foregroundColor(Color.App.writing)
-            .padding(.horizontal, 12).padding(.vertical, 6)
-            .background(Color.App.writing.opacity(0.1))
-            .cornerRadius(20)
-
-            Text("writing.desc".localized())
-                .font(.system(size: 14, weight: .medium))
-                .foregroundColor(Color.App.textSecondary)
-                .lineSpacing(4)
+            .foregroundColor(.white)
+            .padding(.vertical, 16)
+            .padding(.horizontal, 20)
+            .background(Color.App.writing)
+            .cornerRadius(16)
+            .shadow(color: Color.App.writing.opacity(0.3), radius: 8, x: 0, y: 4)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.bottom, 8)
     }
 
     // MARK: - Empty State
@@ -106,66 +125,147 @@ struct WritingModuleEntryView: View {
             }
         }
     }
+
+    // MARK: - Quick Start
+
+    private func startQuickExercise() {
+        // Lấy bài đầu tiên của topic đầu tiên
+        guard let firstTopic = topics.first,
+              let firstExercise = firstTopic.exercises.first else { return }
+        selectedExercise = firstExercise
+    }
 }
 
-// MARK: - Topic Card
+// MARK: - Topic Expandable Card
 
-private struct WritingTopicCard: View {
+private struct WritingTopicExpandableCard: View {
     let topic: WritingTopic
+    let isExpanded: Bool
+    let onToggle: () -> Void
+    let onSelectExercise: (WritingExercise) -> Void
 
     var body: some View {
-        HStack(spacing: 16) {
-            // Icon
-            ZStack {
-                Circle()
-                    .fill(Color(hex: topic.colorHex).opacity(0.12))
-                    .frame(width: 56, height: 56)
+        VStack(spacing: 0) {
+            // Card header (always visible)
+            Button(action: onToggle) {
+                HStack(spacing: 16) {
+                    // Icon
+                    ZStack {
+                        Circle()
+                            .fill(Color(hex: topic.colorHex).opacity(0.12))
+                            .frame(width: 56, height: 56)
 
-                Image(systemName: topic.iconName)
-                    .font(.system(size: 24))
-                    .foregroundColor(Color(hex: topic.colorHex))
-            }
+                        Image(systemName: topic.iconName)
+                            .font(.system(size: 24))
+                            .foregroundColor(Color(hex: topic.colorHex))
+                    }
 
-            // Info
-            VStack(alignment: .leading, spacing: 4) {
-                Text(topic.title)
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundColor(Color.App.textPrimary)
+                    // Info
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(topic.title)
+                            .font(.system(size: 17, weight: .bold))
+                            .foregroundColor(Color.App.textPrimary)
 
-                Text(topic.subtitle)
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(Color.App.textSecondary)
-                    .lineLimit(2)
+                        Text(topic.subtitle)
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundColor(Color.App.textSecondary)
+                            .lineLimit(2)
 
-                // Metadata row
-                HStack(spacing: 12) {
-                    Label {
-                        Text("\(topic.estimatedMinutes) m")
-                        Text("writing.min".localized())
-                    } icon: { Image(systemName: "clock") }
-                    Label {
-                        Text("writing.levelShort".localized())
-                        Text("\(topic.difficultyLevel)")
-                    } icon: { Image(systemName: "star.fill") }
-                    Label {
-                        Text("\(topic.exercises.count) ")
-                        Text("writing.drillsCount".localized())
-                    } icon: { Image(systemName: "list.bullet") }
+                        HStack(spacing: 16) {
+                            Label {
+                                Text("\(topic.estimatedMinutes) ").fontWeight(.medium) + Text("phút")
+                            } icon: { Image(systemName: "clock") }
+                            Label {
+                                Text("\(topic.exercises.count) ").fontWeight(.medium) + Text("bài")
+                            } icon: { Image(systemName: "list.bullet") }
+                        }
+                        .font(.system(size: 12))
+                        .foregroundColor(Color.App.textSecondary)
+                    }
+
+                    Spacer()
+
+                    Image(systemName: isExpanded ? "chevron.up" : "chevron.right")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(Color.App.textSecondary)
+                        .rotationEffect(.degrees(isExpanded ? 0 : 0))
                 }
-                .font(.system(size: 12, weight: .medium))
-                .foregroundColor(Color.App.textSecondary)
+                .padding(20)
+                .background(Color.App.surface)
+                .cornerRadius(20, corners: isExpanded ? [.topLeft, .topRight] : .allCorners)
             }
+            .buttonStyle(PlainButtonStyle())
 
-            Spacer()
-
-            Image(systemName: "chevron.right")
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundColor(Color.App.textSecondary)
+            // Expanded exercise list
+            if isExpanded {
+                VStack(spacing: 0) {
+                    ForEach(Array(topic.exercises.enumerated()), id: \.element.id) { index, exercise in
+                        VStack(spacing: 0) {
+                            ExerciseRowView(
+                                exercise: exercise,
+                                colorHex: topic.colorHex,
+                                stationColors: WritingStationType.allCases.map { $0.colorHex },
+                                isLast: index == topic.exercises.count - 1,
+                                onTap: { onSelectExercise(exercise) }
+                            )
+                        }
+                    }
+                }
+                .background(Color.App.surface.opacity(0.5))
+                .cornerRadius(20, corners: [.bottomLeft, .bottomRight])
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
         }
-        .padding(20)
-        .frame(maxWidth: .infinity)
-        .background(Color.App.surface)
-        .cornerRadius(20)
-        .shadow(color: Color.black.opacity(0.04), radius: 10, x: 0, y: 4)
+    }
+}
+
+// MARK: - Exercise Row
+
+private struct ExerciseRowView: View {
+    let exercise: WritingExercise
+    let colorHex: String
+    let stationColors: [String]
+    let isLast: Bool
+    let onTap: () -> Void
+
+    var body: some View {
+        Button(action: onTap) {
+            HStack(spacing: 16) {
+                // Station dots
+                VStack(spacing: 5) {
+                    ForEach(0..<4, id: \.self) { i in
+                        Circle()
+                            .fill(Color(hex: stationColors[i]))
+                            .frame(width: 6, height: 6)
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(exercise.title)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(Color.App.textPrimary)
+
+                    Text(exercise.prompt)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundColor(Color.App.textSecondary)
+                        .lineLimit(2)
+                }
+
+                Spacer()
+
+                Image(systemName: "play.circle.fill")
+                    .font(.system(size: 28))
+                    .foregroundColor(Color(hex: colorHex))
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 14)
+        }
+        .buttonStyle(PlainButtonStyle())
+
+        if !isLast {
+            Divider()
+                .padding(.leading, 52)
+                .padding(.horizontal, 20)
+        }
     }
 }

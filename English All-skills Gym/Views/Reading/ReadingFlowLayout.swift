@@ -1,8 +1,8 @@
 import SwiftUI
 
-// MARK: - Flow Layout (iOS 16+)
+// MARK: - Flow Layout for Reading (iOS 16+)
 
-struct FlowLayout: Layout {
+struct ReadingFlowLayout: Layout {
     var spacing: CGFloat = 4
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {

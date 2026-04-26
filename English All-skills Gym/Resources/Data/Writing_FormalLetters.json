@@ -23,9 +23,10 @@
       },
       "expansion": {
         "id": "ep-fl-01",
-        "basic_sentence": "The product stopped working.",
+        "result_sentence": "The product stopped working.",
         "target_keywords": ["within", "warranty"],
-        "hint": "Expand by mentioning when the problem occurred."
+        "hint": "Expand by mentioning when the problem occurred.",
+        "vietnamese_meaning": "Sản phẩm đã ngừng hoạt động."
       },
       "paraphrasing": {
         "id": "pa-fl-01",
@@ -63,9 +64,10 @@
       },
       "expansion": {
         "id": "ep-fl-02",
-        "basic_sentence": "I have five years of experience.",
+        "result_sentence": "I have five years of experience.",
         "target_keywords": ["marketing", "digital"],
-        "hint": "Expand by specifying the industries you've worked in."
+        "hint": "Expand by specifying the industries you've worked in.",
+        "vietnamese_meaning": "Tôi có năm năm kinh nghiệm."
       },
       "paraphrasing": {
         "id": "pa-fl-02",
@@ -103,9 +105,10 @@
       },
       "expansion": {
         "id": "ep-fl-03",
-        "basic_sentence": "I was hospitalized last week.",
+        "result_sentence": "I was hospitalized last week.",
         "target_keywords": ["doctor", "advised"],
-        "hint": "Expand by mentioning your recovery timeline."
+        "hint": "Expand by mentioning your recovery timeline.",
+        "vietnamese_meaning": "Tôi đã nhập viện tuần trước."
       },
       "paraphrasing": {
         "id": "pa-fl-03",

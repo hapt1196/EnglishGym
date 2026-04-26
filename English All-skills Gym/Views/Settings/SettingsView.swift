@@ -27,10 +27,12 @@ struct RealSettingsView: View {
                                 get: { vm.selectedLanguage },
                                 set: { vm.selectedLanguage = $0 }
                             )) {
-                                Text("settings.language.en").localized("settings.language.en")
-                                    .tag("en")
-                                Text("settings.language.vi").localized("settings.language.vi")
-                                    .tag("vi")
+                            Text("settings.language.en")
+                                .localized("settings.language.en")
+                                .tag("en")
+                            Text("settings.language.vi")
+                                .localized("settings.language.vi")
+                                .tag("vi")
                             }
                             .pickerStyle(.segmented)
                             .padding(.horizontal, Spacing.md)

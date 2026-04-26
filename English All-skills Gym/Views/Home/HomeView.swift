@@ -41,7 +41,7 @@ struct HomeView: View {
                     .font(.labelMD)
                     .foregroundColor(Color.App.textSecondary)
 
-                Text("English Gym")
+                Text("home.title")
                     .localized("home.title")
                     .font(.displayLG)
                     .foregroundColor(Color.App.textPrimary)
@@ -121,7 +121,7 @@ struct HomeView: View {
 
     private var skillsSection: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("6 Core Skills")
+            Text("home.skills")
                 .localized("home.skills")
                 .font(.titleLG)
                 .foregroundColor(Color.App.textPrimary)
@@ -200,6 +200,22 @@ struct SkillCard: View {
         Group {
             if skill == .listening {
                 NavigationLink(destination: ListeningModuleEntryView()) {
+                    cardContent
+                }
+            } else if skill == .writing {
+                NavigationLink(destination: WritingModuleEntryView()) {
+                    cardContent
+                }
+            } else if skill == .reading {
+                NavigationLink(destination: ReadingModuleEntryView()) {
+                    cardContent
+                }
+            } else if skill == .grammar {
+                NavigationLink(destination: GrammarModuleEntryView()) {
+                    cardContent
+                }
+            } else if skill == .speaking {
+                NavigationLink(destination: SpeakingModuleEntryView()) {
                     cardContent
                 }
             } else {

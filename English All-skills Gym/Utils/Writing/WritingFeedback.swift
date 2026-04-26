@@ -26,6 +26,7 @@ enum WritingFeedbackMessage {
     }
 
     static let expansionCorrect = "Great expansion! 🌟"
+    static let expansionIncorrect = "Not quite right. Check the spelling, capitalization, and punctuation."
 
     static func paraphrasingError(missingKeywords: [String] = []) -> String {
         if !missingKeywords.isEmpty {
